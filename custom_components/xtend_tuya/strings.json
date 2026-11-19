@@ -674,6 +674,9 @@
                     }
                 }
             },
+            "hijack_alarm": {
+                "name": "Hijack alarm"
+            },
             "lock_record": {
                 "name": "Lock record"
             },

@@ -96,6 +96,9 @@
             }
         },
         "event": {
+            "hijack_alarm": {
+                "name": "\u0422\u0440\u0435\u0432\u043e\u0433\u0430 \u00abHijack\u00bb"
+            },
             "numbered_button": {
                 "name": "\u041a\u043d\u043e\u043f\u043a\u0430 {button_number}",
                 "state_attributes": {
