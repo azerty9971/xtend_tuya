@@ -11,6 +11,12 @@ from homeassistant.const import EntityCategory, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from .binary_sensor import (
+    BINARY_SENSORS,
+)
+from .event import (
+    EVENTS,
+)
 from .util import (
     restrict_descriptor_category,
 )
@@ -490,8 +496,8 @@ async def async_setup_entry(
         device_ids = [*device_map]
         for device_id in device_ids:
             if device := hass_data.manager.device_map.get(device_id):
-                generic_dpcodes = XTEntity.get_generic_dpcodes_for_this_platform(
-                    device, this_platform
+                generic_dpcodes = XTEntity.filter_generic_dpcodes(
+                    device, this_platform, (BINARY_SENSORS, EVENTS)
                 )
                 for dpcode in generic_dpcodes:
                     description = XTSwitchEntityDescription(

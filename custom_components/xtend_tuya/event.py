@@ -120,6 +120,22 @@ class XTDoorbellBooleanEventWrapper(XTBooleanEventWrapper):
         self.options = [f"{self.dpcode}", DoorbellEventType.RING]
 
 
+class XTHijackBooleanEventWrapper(XTBooleanEventWrapper):
+    """Fires only when the latched hijack flag is reported as True.
+
+    The lock sets this flag on a hijack unlock and never reports it back
+    to False (the cloud keeps it False as well), so there is no "cleared"
+    event — every True report is a new hijack unlock.
+    """
+
+    def read_device_status(
+        self, device: TuyaCustomerDevice
+    ) -> tuple[str, dict[str, Any]] | None:
+        if self._read_dpcode_value(device) is not True:
+            return None
+        return super().read_device_status(device)
+
+
 class XTRawEventWrapper(DPCodeRawWrapper[tuple[str, dict[str, Any]]]):
     def __init__(self, dpcode: str, type_information: Any) -> None:
         super().__init__(dpcode, type_information)
@@ -460,6 +476,21 @@ EVENTS: dict[str, tuple[XTEventEntityDescription, ...]] = {
         ),
     ),
 }
+
+# Lock duplicates
+EVENTS["videolock"] = (
+    *EVENTS[CROSS_CATEGORY_DEVICE_DESCRIPTOR],
+    # dp98 (videolock, e.g. LEZN-D12): "Hijack Alarm" — door opened by a
+    # credential (fingerprint/password) marked as hijack in the Tuya app.
+    # The lock latches the flag and never reports it back to False, so no
+    # state is kept — every True report is emitted as an event.
+    XTEventEntityDescription(
+        key=XTDPCode.HIJACK,
+        translation_key="hijack_alarm",
+        device_class=None,
+        wrapper_class=XTHijackBooleanEventWrapper,
+    ),
+)
 
 
 async def async_setup_entry(
