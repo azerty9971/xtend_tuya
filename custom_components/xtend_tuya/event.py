@@ -1,7 +1,7 @@
 """Support for Tuya event entities."""
 
 from __future__ import annotations
-from typing import Any, cast
+from typing import Any, ClassVar, cast
 from datetime import datetime
 from dataclasses import dataclass
 from homeassistant.const import Platform
@@ -134,6 +134,35 @@ class XTHijackBooleanEventWrapper(XTBooleanEventWrapper):
         if self._read_dpcode_value(device) is not True:
             return None
         return super().read_device_status(device)
+
+
+class XTAlarmReminderEventWrapper(XTIntegerEventWrapper):
+    """dp59 alarm_reminder: map integer alarm codes to distinct events.
+
+    The lock reports an integer code per alarm condition:
+      13 = suspicious presence
+      4119 = door left open (door-open sensor warning)
+    Unknown codes fall back to a generic "alarm_reminder" event so they are
+    never silently dropped (the raw code stays in the value attribute).
+    """
+
+    VALUE_TO_EVENT: ClassVar[dict[int, str]] = {
+        13: "suspicious_presence",
+        4119: "door_open",
+    }
+    FALLBACK_EVENT: ClassVar[str] = "alarm_reminder"
+
+    def __init__(self, dpcode: str, type_information: Any) -> None:
+        super().__init__(dpcode, type_information)
+        self.options = [*self.VALUE_TO_EVENT.values(), self.FALLBACK_EVENT]
+
+    def read_device_status(
+        self, device: TuyaCustomerDevice
+    ) -> tuple[str, dict[str, Any]] | None:
+        if (status := self._read_dpcode_value(device)) is None:
+            return None
+        event_type = self.VALUE_TO_EVENT.get(status, self.FALLBACK_EVENT)
+        return (event_type, {"value": status, "changed_time": datetime.now()})
 
 
 class XTRawEventWrapper(DPCodeRawWrapper[tuple[str, dict[str, Any]]]):
@@ -270,7 +299,7 @@ EVENTS: dict[str, tuple[XTEventEntityDescription, ...]] = {
             key=XTDPCode.ALARM_REMINDER,
             translation_key="lockout_alarm",
             device_class=None,
-            wrapper_class=XTIntegerEventWrapper,
+            wrapper_class=XTAlarmReminderEventWrapper,
         ),
         XTEventEntityDescription(
             key=XTDPCode.FACE_UNLOCK_USER,
