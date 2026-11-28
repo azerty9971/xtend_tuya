@@ -390,6 +390,7 @@ class FakeStream:
         self._outputs = {name: object() for name in (outputs or [])}
         self.available = available
         self.updated_sources: list[str] = []
+        self.stopped = False
 
     def outputs(self):
         return self._outputs
@@ -397,6 +398,10 @@ class FakeStream:
     def update_source(self, new_source: str) -> None:
         self.source = new_source
         self.updated_sources.append(new_source)
+
+    async def stop(self) -> None:
+        self.stopped = True
+        self._outputs = {}
 
 
 _MISSING = object()
@@ -419,6 +424,7 @@ def make_entity(
     entity.stream = None
     entity._create_stream_lock = None
     entity._stream_refresh_unsub = None
+    entity._last_viewer_request = 0
     entity.wait_for_candidates = None
     entity.wait_for_candidates_session = None
     entity.wait_for_resolution = None
