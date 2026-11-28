@@ -3,6 +3,7 @@
 from __future__ import annotations
 import json
 import functools
+import time
 from typing import Any, Callable, cast
 from webrtc_models import (
     RTCIceCandidateInit,
@@ -18,6 +19,7 @@ from homeassistant.helpers.event import async_call_later
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.components.camera.const import (
+    CameraEntityFeature,
     StreamType,
 )
 from homeassistant.components.camera.webrtc import (
@@ -166,7 +168,7 @@ async def async_setup_entry(
 # is allocated when a viewer reconnects to an idle stream and whenever a
 # stream with active viewers becomes unavailable; a healthy stream is never
 # touched, so battery cameras are not polled while idle.
-STREAM_SOURCE_REFRESH_INTERVAL = 30
+STREAM_SOURCE_REFRESH_INTERVAL = 10
 
 
 class XTCameraEntity(XTEntity, TuyaCameraEntity):
@@ -228,6 +230,8 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
         # routed to a registered provider, e.g. go2rtc)
         self._tuya_sessions: set[str] = set()
         self._stream_refresh_unsub: Callable[[], None] | None = None
+        self._last_viewer_request: float = 0
+        self._attr_supported_features = CameraEntityFeature.STREAM
 
     @staticmethod
     def should_entity_be_added(
@@ -457,6 +461,7 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
         stream = await super().async_create_stream()
         if stream is None:
             return None
+        self._last_viewer_request = time.monotonic()
         if self._stream_refresh_unsub is None:
             self._schedule_stream_source_refresh()
         if had_stream and not stream.outputs():
@@ -474,19 +479,49 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
     async def _refresh_stream_source(self, force: bool = False) -> None:
         self._stream_refresh_unsub = None
         stream = self.stream
-        if stream is not None and (
-            force or (stream.outputs() and not stream.available)
-        ):
-            source = await self.stream_source()
-            if source and source != stream.source:
-                self.device_manager.device_watcher.report_message(
-                    self.device.id,
-                    f"Refreshing stream source for device {self.device.id}",
-                    XTDeviceWatcherCategory.PLATFORM_CAMERA,
-                    self.device,
+        if stream is not None:
+            if (
+                self._last_viewer_request > 0
+                and time.monotonic() - self._last_viewer_request > 120
+            ):
+                LOGGER.debug(
+                    "XT camera %s: viewer timeout, stopping stream",
+                    self.unique_id,
                 )
-                stream.update_source(source)
+                await self._async_stop_realtime_video()
+                await stream.stop()
+                self._last_viewer_request = 0
+            elif force or (stream.outputs() and not stream.available):
+                source = await self.stream_source()
+                if source and source != stream.source:
+                    LOGGER.debug(
+                        "XT camera %s: refresh source: old=%r new=%r",
+                        self.unique_id,
+                        stream.source,
+                        source,
+                    )
+                    stream.update_source(source)
         self._schedule_stream_source_refresh()
+
+    async def _async_stop_realtime_video(self) -> None:
+        """Tell the device to stop streaming so it can go back to sleep."""
+        try:
+            result = await self._hass.async_add_executor_job(
+                self.device_manager.send_commands,
+                self.device.id,
+                [{"code": XTDPCode.VIDEO_REQUEST_REALTIME, "value": False}],
+            )
+            LOGGER.info(
+                "XT camera %s: stopping realtime video (result=%s)",
+                self.device.id,
+                result,
+            )
+        except Exception as err:
+            LOGGER.warning(
+                "XT camera %s: failed to stop realtime video: %s",
+                self.device.id,
+                err,
+            )
 
     @callback
     async def async_will_remove_from_hass(self) -> None:
