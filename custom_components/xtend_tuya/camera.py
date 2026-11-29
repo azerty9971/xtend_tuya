@@ -13,6 +13,7 @@ from tuya_device_handlers.definition.camera import (
     CameraDefinition,
     get_default_definition,
 )
+from homeassistant.components import ffmpeg
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback, HassJob, HassJobType
 from homeassistant.helpers.event import async_call_later
@@ -449,6 +450,30 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
                 True,
             )
             return None
+
+    async def async_camera_image(
+        self, width: int | None = None, height: int | None = None
+    ) -> bytes | None:
+        """Return a still image from the stream source.
+
+        Only fetches via RTSP if the stream was recently active (viewer
+        connected within the last 120s). Otherwise returns None to avoid
+        waking a sleeping battery-powered device for periodic snapshots.
+        """
+        if (
+            self._last_viewer_request == 0
+            or time.monotonic() - self._last_viewer_request > 120
+        ):
+            return None
+        stream_source = await self.stream_source()
+        if not stream_source:
+            return None
+        return await ffmpeg.async_get_image(
+            self.hass,
+            stream_source,
+            width=width,
+            height=height,
+        )
 
     async def async_create_stream(self) -> Stream | None:
         """Create the stream and refresh its source when a viewer reconnects.
