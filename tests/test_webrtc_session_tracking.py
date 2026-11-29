@@ -21,6 +21,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
@@ -515,6 +516,7 @@ def test_periodic_refresh_updates_unavailable_stream_with_viewers():
     stream = FakeStream("rtsps://host/stale", outputs=["hls"], available=False)
     entity = make_entity()
     entity.stream = stream
+    entity._last_viewer_request = time.monotonic()
     sources = []
 
     async def fresh_source():

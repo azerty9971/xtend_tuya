@@ -491,7 +491,12 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
                 await self._async_stop_realtime_video()
                 await stream.stop()
                 self._last_viewer_request = 0
-            elif force is True or (stream.outputs() and not stream.available):
+            elif force is True or (
+                stream.outputs()
+                and not stream.available
+                and self._last_viewer_request > 0
+                and time.monotonic() - self._last_viewer_request < 120
+            ):
                 source = await self.stream_source()
                 if source and source != stream.source:
                     LOGGER.debug(
