@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Ponovna avtentikacija je bila uspe\u0161na"
-        },
         "error": {
             "invalid_auth": "Neveljavna avtentikacija",
             "login_error": "Napaka pri prijavi ({code}): {msg}"
@@ -297,14 +294,6 @@
                 "state": {
                     "1": "Samo snemanje dogodkov",
                     "2": "Neprekinjeno snemanje"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Izklju\u010deno",
-                    "on": "Vklopljeno",
-                    "power_off": "Izklopljeno",
-                    "power_on": "Vklopljeno"
                 }
             },
             "target_humidity": {

@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Uudelleentodennus onnistui"
-        },
         "error": {
             "invalid_auth": "Virheellinen todennus",
             "login_error": "Kirjautumisvirhe ({code}): {msg}"
@@ -295,14 +292,6 @@
                 "state": {
                     "1": "Tallenna vain tapahtumat",
                     "2": "Jatkuva tallennus"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Pois",
-                    "on": "P\u00e4\u00e4ll\u00e4",
-                    "power_off": "Pois",
-                    "power_on": "P\u00e4\u00e4ll\u00e4"
                 }
             },
             "target_humidity": {

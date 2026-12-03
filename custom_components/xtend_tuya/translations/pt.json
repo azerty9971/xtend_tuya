@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Reautentica\u00e7\u00e3o bem sucedida"
-        },
         "error": {
             "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
             "login_error": "Erro de in\u00edcio de sess\u00e3o ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "A sua conta Smart Life ou Tuya Smart precisa de ser reautenticada.\n\nSelecione **Enviar** para obter um c\u00f3digo QR para digitalizar com a aplica\u00e7\u00e3o.",
+                "title": "A autentica\u00e7\u00e3o expirou para {name}"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "C\u00f3digo de utilizador"
@@ -15,6 +16,9 @@
                 "description": "A integra\u00e7\u00e3o Tuya utiliza agora um m\u00e9todo de in\u00edcio de sess\u00e3o melhorado. Para voltar a autenticar a sua conta Smart Life ou Tuya Smart, \u00e9 necess\u00e1rio introduzir o seu c\u00f3digo de utilizador.\n\nPode encontrar este c\u00f3digo na aplica\u00e7\u00e3o Smart Life ou na aplica\u00e7\u00e3o Tuya Smart no ecr\u00e3 **Configura\u00e7\u00f5es** > **Conta e seguran\u00e7a** e introduzir o c\u00f3digo apresentado no campo **C\u00f3digo do utilizador**. O c\u00f3digo de utilizador \u00e9 sens\u00edvel a mai\u00fasculas e min\u00fasculas, por isso, certifique-se de que o introduz exatamente como \u00e9 apresentado na aplica\u00e7\u00e3o."
             },
             "scan": {
+                "data": {
+                    "QR": "C\u00f3digo QR"
+                },
                 "description": "Utilize a aplica\u00e7\u00e3o Smart Life ou a aplica\u00e7\u00e3o Tuya Smart para digitalizar o seguinte c\u00f3digo QR para concluir o in\u00edcio de sess\u00e3o.\n\nContinue para o passo seguinte quando tiver conclu\u00eddo este passo na aplica\u00e7\u00e3o."
             },
             "user": {
@@ -23,6 +27,11 @@
                 },
                 "description": "Introduza o seu c\u00f3digo de utilizador Smart Life ou Tuya Smart.\n\nPode encontrar este c\u00f3digo na aplica\u00e7\u00e3o Smart Life ou Tuya Smart em **Configura\u00e7\u00f5es** > **Conta e Seguran\u00e7a**, e introduza o c\u00f3digo mostrado no campo **C\u00f3digo de Utilizador**. O c\u00f3digo de utilizador \u00e9 sens\u00edvel a mai\u00fasculas e min\u00fasculas, por favor, certifique-se de que o introduz exatamente como mostrado na aplica\u00e7\u00e3o."
             }
+        }
+    },
+    "device": {
+        "channel": {
+            "name": "Canal {index}"
         }
     },
     "entity": {
@@ -36,6 +45,9 @@
             "carbon_monoxide": {
                 "name": "Mon\u00f3xido de carbono"
             },
+            "coil_freeze": {
+                "name": "Congelamento/descongelamento da bobina"
+            },
             "cover_off": {
                 "name": "Cobertura desligada"
             },
@@ -48,11 +60,26 @@
             "feeding": {
                 "name": "Alimenta\u00e7\u00e3o"
             },
+            "filter_cleaning": {
+                "name": "Limpeza do filtro"
+            },
             "formaldehyde": {
                 "name": "Formalde\u00eddo"
             },
+            "high_temp": {
+                "name": "Alta temperatura"
+            },
+            "low_humidity": {
+                "name": "Humidade baixa"
+            },
+            "low_temp": {
+                "name": "Temperatura baixa"
+            },
             "methane": {
                 "name": "Metano"
+            },
+            "motor_fault": {
+                "name": "Falha no motor"
             },
             "pm25": {
                 "name": "PM2.5"
@@ -62,6 +89,9 @@
             },
             "tankfull": {
                 "name": "Dep\u00f3sito cheio"
+            },
+            "temp_error": {
+                "name": "Erro de temperatura"
             },
             "tilt": {
                 "name": "Inclina\u00e7\u00e3o"
@@ -169,6 +199,9 @@
             "battery_backup_reserve": {
                 "name": "Bateria de reserva"
             },
+            "charging_current": {
+                "name": "Corrente de carregamento"
+            },
             "cloud_recipe": {
                 "name": "Receita de nuvem"
             },
@@ -196,9 +229,6 @@
             "indexed_cook_temperature": {
                 "name": "Temperatura de cozedura {index}"
             },
-            "indexed_irrigation_duration": {
-                "name": "Dura\u00e7\u00e3o da irriga\u00e7\u00e3o {index}"
-            },
             "indexed_maximum_brightness": {
                 "name": "Brilho m\u00e1ximo {index}"
             },
@@ -213,6 +243,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Limite de pot\u00eancia de sa\u00edda do inversor"
+            },
+            "irrigation_duration": {
+                "name": "Dura\u00e7\u00e3o da irriga\u00e7\u00e3o"
             },
             "maximum_brightness": {
                 "name": "Brilho m\u00e1ximo"
@@ -241,6 +274,9 @@
             "siren_duration": {
                 "name": "Dura\u00e7\u00e3o da sirene"
             },
+            "speed": {
+                "name": "Velocidade"
+            },
             "target_dis_closest": {
                 "name": "Dist\u00e2ncia mais curta ao alvo"
             },
@@ -255,6 +291,15 @@
             },
             "time": {
                 "name": "Tempo"
+            },
+            "video_brightness": {
+                "name": "Brilho do v\u00eddeo"
+            },
+            "video_contrast": {
+                "name": "Contraste de v\u00eddeo"
+            },
+            "video_sharpness": {
+                "name": "Nitidez do v\u00eddeo"
             },
             "voice_times": {
                 "name": "Tempos de voz"
@@ -300,6 +345,15 @@
             },
             "brightness": {
                 "name": "Brilho"
+            },
+            "charger_work_mode": {
+                "name": "Modo de carregamento",
+                "state": {
+                    "charge_energy": "Cobran\u00e7a por energia",
+                    "charge_now": "Carregar agora",
+                    "charge_pct": "Carga at\u00e9 percentagem",
+                    "charge_schedule": "Agendado"
+                }
             },
             "concentration": {
                 "name": "Concentra\u00e7\u00e3o"
@@ -445,6 +499,15 @@
                     "1": "Modo de funcionamento cont\u00ednuo"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Modo de trabalho",
+                "state": {
+                    "boiling_quick": "Cozedura r\u00e1pida",
+                    "setting_quick": "Calor r\u00e1pido",
+                    "temp_boiling": "Ferver e manter quente",
+                    "temp_setting": "Aquecer e manter quente"
+                }
+            },
             "led_type": {
                 "name": "Tipo de fonte de luz",
                 "state": {
@@ -457,6 +520,7 @@
                 "name": "Modo de luz indicadora",
                 "state": {
                     "none": "Desligado",
+                    "on": "Ligado",
                     "pos": "Indica estado de interruptor invertido",
                     "relay": "Indicar o estado ligado/desligado do interruptor"
                 }
@@ -482,22 +546,24 @@
                     "smart": "Inteligente"
                 }
             },
+            "pump_mode": {
+                "name": "Modo"
+            },
+            "quick_heat_temperature": {
+                "name": "Temperatura de aquecimento r\u00e1pido",
+                "state": {
+                    "100": "",
+                    "80": "",
+                    "85": "",
+                    "90": "",
+                    "95": ""
+                }
+            },
             "record_mode": {
                 "name": "Modo de grava\u00e7\u00e3o",
                 "state": {
                     "1": "Gravar apenas eventos",
                     "2": "Grava\u00e7\u00e3o cont\u00ednua"
-                }
-            },
-            "relay_status": {
-                "name": "Comportamento de arranque",
-                "state": {
-                    "last": "Estado anterior",
-                    "memory": "Estado anterior",
-                    "off": "Desligado",
-                    "on": "Ligado",
-                    "power_off": "Desligado",
-                    "power_on": "Ligado"
                 }
             },
             "siren_mode": {
@@ -637,11 +703,30 @@
             "cat_weight": {
                 "name": "Peso do gato"
             },
+            "charger_status": {
+                "name": "Estado",
+                "state": {
+                    "charger_charging": "A carregar",
+                    "charger_end": "Terminado",
+                    "charger_fault": "Avaria",
+                    "charger_free": "Inativo",
+                    "charger_free_fault": "Falha enquanto inativo",
+                    "charger_insert": "Ligado \u00e0 tomada",
+                    "charger_pause": "Em pausa",
+                    "charger_wait": "Em espera"
+                }
+            },
             "cleaning_area": {
                 "name": "\u00c1rea de limpeza"
             },
             "cleaning_time": {
                 "name": "Tempo de limpeza"
+            },
+            "coil_temperature": {
+                "name": "Temperatura da bobina"
+            },
+            "compressor_strength": {
+                "name": "For\u00e7a do compressor"
             },
             "concentration_carbon_dioxide": {
                 "name": "Concentra\u00e7\u00e3o de di\u00f3xido de carbono"
@@ -679,11 +764,17 @@
             "filter_utilization": {
                 "name": "Utiliza\u00e7\u00e3o do filtro"
             },
+            "flow_temperature": {
+                "name": "Temperatura do fluxo"
+            },
             "formaldehyde": {
                 "name": "Formalde\u00eddo"
             },
             "gas": {
                 "name": "G\u00e1s"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Temperatura do permutador de calor"
             },
             "heat_index_temperature": {
                 "name": "\u00cdndice de calor"
@@ -706,11 +797,22 @@
             "inverter_output_power": {
                 "name": "Pot\u00eancia de sa\u00edda do inversor"
             },
+            "irrigation_status": {
+                "name": "Estado",
+                "state": {
+                    "auto": "Auto",
+                    "idle": "Inativo",
+                    "manual": "Manual"
+                }
+            },
             "last_amount": {
                 "name": "\u00daltimo valor"
             },
             "last_operation_duration": {
                 "name": "Dura\u00e7\u00e3o da \u00faltima opera\u00e7\u00e3o"
+            },
+            "last_watering_time": {
+                "name": "\u00daltima rega"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Energia de carga da bateria durante toda a vida \u00fatil"
@@ -756,14 +858,32 @@
                     "work": "A trabalhar"
                 }
             },
+            "outside_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Potencial de redu\u00e7\u00e3o de \u00f3xido"
+            },
+            "phase_a_apparent_power": {
+                "name": "Pot\u00eancia aparente da fase A"
+            },
             "phase_a_current": {
                 "name": "Corrente da fase A"
             },
             "phase_a_power": {
                 "name": "Pot\u00eancia da fase A"
             },
+            "phase_a_power_factor": {
+                "name": "Fator de pot\u00eancia da fase A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Pot\u00eancia reativa da fase A"
+            },
             "phase_a_voltage": {
                 "name": "Tens\u00e3o da fase A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Pot\u00eancia aparente da fase B"
             },
             "phase_b_current": {
                 "name": "Corrente da fase B"
@@ -771,14 +891,29 @@
             "phase_b_power": {
                 "name": "Pot\u00eancia da fase B"
             },
+            "phase_b_power_factor": {
+                "name": "Fator de pot\u00eancia da fase B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Pot\u00eancia reativa da fase B"
+            },
             "phase_b_voltage": {
                 "name": "Tens\u00e3o da fase B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Pot\u00eancia aparente da fase C"
             },
             "phase_c_current": {
                 "name": "Corrente da fase C"
             },
             "phase_c_power": {
                 "name": "Pot\u00eancia da fase C"
+            },
+            "phase_c_power_factor": {
+                "name": "Fator de pot\u00eancia da fase C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Pot\u00eancia reativa da fase C"
             },
             "phase_c_voltage": {
                 "name": "Tens\u00e3o da fase C"
@@ -801,6 +936,9 @@
             "precipitation_today": {
                 "name": "Precipita\u00e7\u00e3o total hoje"
             },
+            "pump_speed": {
+                "name": "Velocidade"
+            },
             "pump_time": {
                 "name": "Dura\u00e7\u00e3o da bomba de \u00e1gua"
             },
@@ -812,6 +950,9 @@
             },
             "rolling_brush_life": {
                 "name": "Vida \u00fatil da escova rotativa"
+            },
+            "session_energy": {
+                "name": "Energia da sess\u00e3o"
             },
             "side_brush_life": {
                 "name": "Vida \u00fatil da escova lateral"
@@ -904,8 +1045,14 @@
                     "level_3": "Cheio"
                 }
             },
+            "water_once": {
+                "name": "Consumo de \u00e1gua por sess\u00e3o"
+            },
             "water_time": {
                 "name": "Dura\u00e7\u00e3o da utiliza\u00e7\u00e3o da \u00e1gua"
+            },
+            "water_total": {
+                "name": "Consumo total de \u00e1gua"
             },
             "wind_chill_index_temperature": {
                 "name": "\u00cdndice de arrefecimento do vento"
@@ -914,7 +1061,15 @@
                 "name": "Dire\u00e7\u00e3o do vento"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sirene"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Notifica\u00e7\u00f5es push de alarme"
+            },
             "anion": {
                 "name": "Ani\u00e3o"
             },
@@ -923,6 +1078,9 @@
             },
             "auto_clean": {
                 "name": "Auto limpeza"
+            },
+            "auto_siren": {
+                "name": "Sirene de disparo autom\u00e1tico"
             },
             "battery_lock": {
                 "name": "Bloqueio da bateria"
@@ -963,9 +1121,6 @@
             "indexed_alarm": {
                 "name": "Alarme {index}"
             },
-            "indexed_socket": {
-                "name": "Tomada {index}"
-            },
             "indexed_switch": {
                 "name": "Interruptor {index}"
             },
@@ -975,8 +1130,14 @@
             "ionizer": {
                 "name": "Ionizador"
             },
+            "keypad_sound": {
+                "name": "Som do teclado"
+            },
             "motion_alarm": {
                 "name": "Alarme de movimento"
+            },
+            "motion_detection_zone": {
+                "name": "Utilizar zona de dete\u00e7\u00e3o de movimento"
             },
             "motion_recording": {
                 "name": "Grava\u00e7\u00e3o de movimento"
@@ -1085,9 +1246,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "V\u00e1lvula {index}"
-            },
             "valve": {
                 "name": "V\u00e1lvula"
             }
@@ -1096,12 +1254,92 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Imposs\u00edvel processar a a\u00e7\u00e3o porque o dispositivo n\u00e3o fornece um c\u00f3digo de fun\u00e7\u00e3o correspondente (esperava-se um de {expected} em {available})."
+        },
+        "command_rejected": {
+            "message": "A nuvem Tuya rejeitou o comando."
+        },
+        "device_not_found": {
+            "message": "N\u00e3o foi poss\u00edvel encontrar o alimentador com o ID {device_id} ."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "O alimentador com ID {device_id} n\u00e3o suporta a funcionalidade de plano de refei\u00e7\u00f5es."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "O alimentador com ID {device_id} n\u00e3o suporta o estatuto de plano de refei\u00e7\u00f5es."
+        },
+        "device_not_tuya_device": {
+            "message": "O dispositivo com ID {device_id} n\u00e3o \u00e9 um alimentador Tuya."
+        },
+        "invalid_meal_plan_data": {
+            "message": "N\u00e3o \u00e9 poss\u00edvel analisar os dados do plano de refei\u00e7\u00f5es."
+        },
+        "send_command_failed": {
+            "message": "N\u00e3o foi poss\u00edvel enviar o comando para a nuvem Tuya."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "A entidade Tuya `{entity}` foi descontinuada e substitu\u00edda por uma nova entidade de v\u00e1lvula. Por favor, atualize os seus pain\u00e9is, automatiza\u00e7\u00f5es e scripts, desative `{entity}` e recarregue a integra\u00e7\u00e3o/reinicie o Home Assistant para corrigir esse problema.",
             "title": "{name} est\u00e1 obsoleto"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Sexta",
+                "monday": "Segunda",
+                "saturday": "S\u00e1bado",
+                "sunday": "Domingo",
+                "thursday": "Quinta",
+                "tuesday": "Ter\u00e7a",
+                "wednesday": "Quarta"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Dias da semana para o plano de refei\u00e7\u00f5es.",
+                    "name": "Dias"
+                },
+                "enabled": {
+                    "description": "Se o plano de refei\u00e7\u00f5es est\u00e1 ativado.",
+                    "name": "Ativado"
+                },
+                "portion": {
+                    "description": "Quantidade em gramas",
+                    "name": "Por\u00e7\u00e3o"
+                },
+                "time": {
+                    "description": "Hora da refei\u00e7\u00e3o.",
+                    "name": "Hora"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Recupera um plano de refei\u00e7\u00f5es de um alimentador Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "O alimentador Tuya.",
+                    "name": "Dispositivo"
+                }
+            },
+            "name": "Obter dados do plano de refei\u00e7\u00f5es do alimentador"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Define um plano de refei\u00e7\u00f5es num alimentador Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "O alimentador Tuya.",
+                    "name": "Dispositivo"
+                },
+                "meal_plan": {
+                    "description": "Os dados do plano de refei\u00e7\u00f5es a definir.",
+                    "name": "Plano de refei\u00e7\u00f5es"
+                }
+            },
+            "name": "Definir dados do plano de refei\u00e7\u00f5es do alimentador"
         }
     }
 }

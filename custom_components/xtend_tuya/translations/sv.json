@@ -1,20 +1,25 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "\u00c5terautentisering lyckades"
-        },
         "error": {
             "invalid_auth": "Ogiltig autentisering",
             "login_error": "Inloggningsfel ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Ditt Smart Life- eller Tuya Smart-konto m\u00e5ste autentiseras p\u00e5 nytt.\n\nV\u00e4lj **Skicka** f\u00f6r att f\u00e5 en QR-kod som kan skannas med appen.",
+                "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Anv\u00e4ndarkod"
-                }
+                },
+                "description": "Tuya-integrationen anv\u00e4nder nu en f\u00f6rb\u00e4ttrad inloggningsmetod. F\u00f6r att logga in p\u00e5 nytt med ditt Smart Life- eller Tuya Smart-konto m\u00e5ste du ange din anv\u00e4ndarkod.\n\nDu hittar koden i Smart Life-appen eller Tuya Smart-appen under **Inst\u00e4llningar** > **Konto och s\u00e4kerhet**. Ange koden som visas i f\u00e4ltet **Anv\u00e4ndarkod**. Koden \u00e4r skiftl\u00e4gesk\u00e4nslig, s\u00e5 skriv den exakt som den visas i appen."
             },
             "scan": {
-                "description": "Anv\u00e4nd Smart Life-appen eller Tuya Smart-appen f\u00f6r att skanna f\u00f6ljande QR-kod f\u00f6r att slutf\u00f6ra inloggningen.\n\nForts\u00e4tt till n\u00e4sta steg n\u00e4r du har slutf\u00f6rt detta steg i appen."
+                "data": {
+                    "QR": "QR-kod"
+                },
+                "description": "Skanna QR-koden nedan med Smart Life-appen eller Tuya Smart-appen f\u00f6r att slutf\u00f6ra inloggningen.\n\nForts\u00e4tt n\u00e4r du har slutf\u00f6rt det h\u00e4r steget i appen."
             },
             "user": {
                 "data": {
@@ -24,37 +29,198 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Kanal {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Avst\u00e4ngning vid betalningsdr\u00f6jsm\u00e5l"
+            },
+            "bag_full": {
+                "name": "P\u00e5sen \u00e4r full"
+            },
+            "battery_alarm": {
+                "name": "Batterilarm"
+            },
             "carbon_dioxide": {
                 "name": "Koldioxid"
             },
             "carbon_monoxide": {
                 "name": "Kolmonoxid"
             },
+            "coil_freeze": {
+                "name": "Spole frysning/avfrostning"
+            },
+            "cover_alarm": {
+                "name": "Larm f\u00f6r m\u00e4tarlocket"
+            },
+            "cover_off": {
+                "name": "Skyddet \u00e4r av"
+            },
+            "current_unbalance": {
+                "name": "Str\u00f6mobalans"
+            },
             "defrost": {
                 "name": "Avfrostning"
             },
             "drop": {
-                "name": "Drop"
+                "name": "Droppdetektering"
+            },
+            "fall": {
+                "name": "Fall"
+            },
+            "feed_blocked": {
+                "name": "Matningen \u00e4r blockerad"
             },
             "feeding": {
-                "name": "Matar"
+                "name": "Matning"
+            },
+            "filter_cleaning": {
+                "name": "Filterreng\u00f6ring"
+            },
+            "fire": {
+                "name": "Brand"
+            },
+            "food_stuck": {
+                "name": "Foder har fastnat"
             },
             "formaldehyde": {
                 "name": "Formaldehyd"
             },
+            "high_power": {
+                "name": "H\u00f6g effekt"
+            },
+            "high_temp": {
+                "name": "H\u00f6g temperatur"
+            },
+            "high_temperature_early_warning": {
+                "name": "F\u00f6rvarning om h\u00f6g temperatur"
+            },
+            "leakage_current_alarm": {
+                "name": "L\u00e4ckstr\u00f6mslarm"
+            },
+            "leakage_current_early_warning": {
+                "name": "F\u00f6rvarning om l\u00e4ckstr\u00f6m"
+            },
+            "low_credit": {
+                "name": "L\u00e5gt saldo"
+            },
+            "low_humidity": {
+                "name": "L\u00e5g luftfuktighet"
+            },
+            "low_temp": {
+                "name": "L\u00e5g temperatur"
+            },
+            "magnetic_interference": {
+                "name": "Magnetisk st\u00f6rning"
+            },
+            "meter_hardware_alarm": {
+                "name": "H\u00e5rdvarularm i elm\u00e4taren"
+            },
             "methane": {
                 "name": "Metan"
+            },
+            "motor_fault": {
+                "name": "Motorfel"
+            },
+            "no_credit": {
+                "name": "Inget saldo"
+            },
+            "overcurrent": {
+                "name": "\u00d6verstr\u00f6m"
+            },
+            "overcurrent_early_warning": {
+                "name": "F\u00f6rvarning om \u00f6verstr\u00f6m"
+            },
+            "overload": {
+                "name": "\u00d6verbelastning"
+            },
+            "overpower": {
+                "name": "\u00d6vereffekt"
+            },
+            "overpower_early_warning": {
+                "name": "F\u00f6rvarning om f\u00f6r h\u00f6g effekt"
+            },
+            "overvoltage": {
+                "name": "\u00d6versp\u00e4nning"
+            },
+            "overvoltage_early_warning": {
+                "name": "F\u00f6rvarning om \u00f6versp\u00e4nning"
+            },
+            "phase_a_overpower": {
+                "name": "\u00d6vereffekt, fas A"
+            },
+            "phase_a_underpower": {
+                "name": "F\u00f6r l\u00e5g effekt, fas A"
+            },
+            "phase_b_overpower": {
+                "name": "\u00d6vereffekt, fas B"
+            },
+            "phase_b_underpower": {
+                "name": "F\u00f6r l\u00e5g effekt, fas B"
+            },
+            "phase_c_overpower": {
+                "name": "\u00d6vereffekt, fas C"
+            },
+            "phase_c_underpower": {
+                "name": "F\u00f6r l\u00e5g effekt, fas C"
+            },
+            "phase_loss": {
+                "name": "Fasbortfall"
             },
             "pm25": {
                 "name": "PM2,5"
             },
+            "power_factor_abnormal": {
+                "name": "Avvikande effektfaktor"
+            },
+            "power_outage": {
+                "name": "Str\u00f6mavbrott"
+            },
             "pressure": {
                 "name": "Tryck"
             },
+            "self_test": {
+                "name": "Sj\u00e4lvtest"
+            },
+            "short_circuit": {
+                "name": "Kortslutning"
+            },
+            "surge": {
+                "name": "\u00d6versp\u00e4nning"
+            },
+            "tankfull": {
+                "name": "Full tank"
+            },
+            "temp_error": {
+                "name": "Temperaturfel"
+            },
+            "temperature_difference": {
+                "name": "Fel i temperaturskillnad"
+            },
+            "terminal_alarm": {
+                "name": "Larm fr\u00e5n anslutningsplinten"
+            },
             "tilt": {
-                "name": "Tilt"
+                "name": "Lutning"
+            },
+            "total_overpower": {
+                "name": "F\u00f6r h\u00f6g total effekt"
+            },
+            "total_underpower": {
+                "name": "F\u00f6r l\u00e5g total effekt"
+            },
+            "undervoltage": {
+                "name": "Undersp\u00e4nning"
+            },
+            "undervoltage_early_warning": {
+                "name": "F\u00f6rvarning om undersp\u00e4nning"
+            },
+            "valve": {
+                "name": "Ventil"
             },
             "voc": {
                 "name": "VOC"
@@ -71,22 +237,22 @@
                 "name": "Manuell reng\u00f6ring"
             },
             "reset_duster_cloth": {
-                "name": "\u00c5terst\u00e4ll dammduk"
+                "name": "\u00c5terst\u00e4ll dammduken"
             },
             "reset_edge_brush": {
-                "name": "\u00c5terst\u00e4ll kantborste"
+                "name": "\u00c5terst\u00e4ll kantborsten"
             },
             "reset_filter": {
-                "name": "\u00c5terst\u00e4ll filter"
+                "name": "\u00c5terst\u00e4ll filtret"
             },
             "reset_map": {
-                "name": "\u00c5terst\u00e4ll karta"
+                "name": "\u00c5terst\u00e4ll kartan"
             },
             "reset_roll_brush": {
-                "name": "\u00c5terst\u00e4ll rullborste"
+                "name": "\u00c5terst\u00e4ll rullborsten"
             },
             "snooze": {
-                "name": "Snooze"
+                "name": "Pausa aviseringen"
             }
         },
         "cover": {
@@ -104,6 +270,12 @@
             }
         },
         "event": {
+            "doorbell_message": {
+                "name": "Meddelande fr\u00e5n d\u00f6rrklockan"
+            },
+            "doorbell_picture": {
+                "name": "Bild fr\u00e5n d\u00f6rrklockan"
+            },
             "numbered_button": {
                 "name": "Knapp {button_number}",
                 "state_attributes": {
@@ -111,7 +283,7 @@
                         "state": {
                             "click": "Klickad",
                             "double_click": "Dubbelklickad",
-                            "press": "L\u00e5ngtryckt"
+                            "press": "L\u00e5ngt tryck"
                         }
                     }
                 }
@@ -138,38 +310,74 @@
             "alarm_duration": {
                 "name": "Larmets varaktighet"
             },
+            "alarm_maximum": {
+                "name": "\u00d6vre larmgr\u00e4ns"
+            },
+            "alarm_minimum": {
+                "name": "Nedre larmgr\u00e4ns"
+            },
+            "arm_delay": {
+                "name": "F\u00f6rdr\u00f6jning innan larmet aktiveras"
+            },
             "battery_backup_reserve": {
-                "name": "Batteribackup reserv"
+                "name": "Reservniv\u00e5 f\u00f6r batteribackup"
+            },
+            "charging_current": {
+                "name": "Laddningsstr\u00f6m"
             },
             "cloud_recipe": {
-                "name": "Moln recept"
+                "name": "Recept i molnet"
+            },
+            "cook_temperature": {
+                "name": "Tillagningstemperatur"
+            },
+            "cook_time": {
+                "name": "Tillagningstid"
             },
             "delay_clean_time": {
-                "name": "F\u00f6rdr\u00f6j reng\u00f6ringstiden"
+                "name": "F\u00f6rdr\u00f6jning f\u00f6re reng\u00f6ring"
             },
             "down_delay": {
-                "name": "F\u00f6rdr\u00f6jning av nedg\u00e5ng"
+                "name": "F\u00f6rdr\u00f6jning vid nedst\u00e4ngning"
             },
             "far_detection": {
-                "name": "Fj\u00e4rrdetektering"
+                "name": "Detekteringsavst\u00e5nd"
             },
             "feed": {
                 "name": "Mata"
             },
             "heat_preservation_time": {
-                "name": "Tid f\u00f6r bevarande av v\u00e4rme"
+                "name": "Varmh\u00e5llningstid"
+            },
+            "height": {
+                "name": "H\u00f6jd"
             },
             "indexed_cook_temperature": {
                 "name": "Tillagningstemperatur {index}"
             },
+            "indexed_maximum_brightness": {
+                "name": "Maximal ljusstyrka {index}"
+            },
+            "indexed_minimum_brightness": {
+                "name": "Minimal ljusstyrka {index}"
+            },
             "indexed_temperature": {
                 "name": "Temperatur {index}"
             },
+            "installation_height": {
+                "name": "Installationsh\u00f6jd"
+            },
             "inverter_output_power_limit": {
-                "name": "V\u00e4xelriktarens utg\u00e5ngseffektgr\u00e4ns"
+                "name": "Gr\u00e4ns f\u00f6r v\u00e4xelriktarens uteffekt"
+            },
+            "irrigation_duration": {
+                "name": "Bevattningstid"
             },
             "maximum_brightness": {
                 "name": "Maximal ljusstyrka"
+            },
+            "maximum_liquid_depth": {
+                "name": "Maximalt v\u00e4tskedjup"
             },
             "minimum_brightness": {
                 "name": "Minsta ljusstyrka"
@@ -181,16 +389,25 @@
                 "name": "Flytta upp\u00e5t"
             },
             "near_detection": {
-                "name": "N\u00e4rdetektering"
+                "name": "Detekteringsavst\u00e5nd p\u00e5 n\u00e4ra h\u00e5ll"
             },
             "powder": {
                 "name": "Pulver"
             },
+            "power_warning_threshold": {
+                "name": "Varningstr\u00f6skel f\u00f6r effekt"
+            },
             "sensitivity": {
                 "name": "K\u00e4nslighet"
             },
+            "siren_duration": {
+                "name": "Sirenens varaktighet"
+            },
+            "speed": {
+                "name": "Hastighet"
+            },
             "target_dis_closest": {
-                "name": "N\u00e4rmaste avst\u00e5nd till m\u00e5l"
+                "name": "Avst\u00e5nd till n\u00e4rmaste m\u00e5l"
             },
             "temp_correction": {
                 "name": "Temperaturkorrigering"
@@ -204,6 +421,15 @@
             "time": {
                 "name": "Tid"
             },
+            "video_brightness": {
+                "name": "Videoljusstyrka"
+            },
+            "video_contrast": {
+                "name": "Videokontrast"
+            },
+            "video_sharpness": {
+                "name": "Videosk\u00e4rpa"
+            },
             "voice_times": {
                 "name": "R\u00f6sttider"
             },
@@ -216,7 +442,7 @@
         },
         "select": {
             "basic_anti_flicker": {
-                "name": "Anti-flimmer",
+                "name": "Flimmerskydd",
                 "state": {
                     "0": "Inaktiverad",
                     "1": "50 Hz",
@@ -248,6 +474,15 @@
             },
             "brightness": {
                 "name": "Ljusstyrka"
+            },
+            "charger_work_mode": {
+                "name": "Laddningsl\u00e4ge",
+                "state": {
+                    "charge_energy": "Ladda efter energim\u00e4ngd",
+                    "charge_now": "Ladda nu",
+                    "charge_pct": "Ladda till en viss procent",
+                    "charge_schedule": "Ladda enligt schema"
+                }
             },
             "concentration": {
                 "name": "Koncentration"
@@ -282,7 +517,7 @@
                 }
             },
             "decibel_sensitivity": {
-                "name": "K\u00e4nslighet f\u00f6r ljuddetektering",
+                "name": "Ljuddetekteringens k\u00e4nslighet",
                 "state": {
                     "0": "L\u00e5g k\u00e4nslighet",
                     "1": "H\u00f6g k\u00e4nslighet"
@@ -298,7 +533,7 @@
                 }
             },
             "desk_up_down": {
-                "name": "Upp/Ner",
+                "name": "Upp/ned",
                 "state": {
                     "down": "Ner",
                     "stop": "Stopp",
@@ -313,7 +548,7 @@
                 }
             },
             "horizontal_fan_angle": {
-                "name": "Vinkel f\u00f6r horisontell sv\u00e4ngklaff",
+                "name": "Vinkel f\u00f6r horisontell luftriktare",
                 "state": {
                     "30": "30\u00b0",
                     "60": "60\u00b0",
@@ -321,7 +556,7 @@
                 }
             },
             "humidifier_level": {
-                "name": "Spray-niv\u00e5",
+                "name": "Bevattningsniv\u00e5",
                 "state": {
                     "level_1": "Niv\u00e5 1",
                     "level_10": "Niv\u00e5 10",
@@ -338,18 +573,18 @@
             "humidifier_moodlighting": {
                 "name": "St\u00e4mningsljus",
                 "state": {
-                    "1": "St\u00e4mning 1",
-                    "2": "St\u00e4mning 2",
-                    "3": "St\u00e4mning 3",
-                    "4": "St\u00e4mning 4",
-                    "5": "St\u00e4mning 5"
+                    "1": "St\u00e4mningsl\u00e4ge 1",
+                    "2": "St\u00e4mningsl\u00e4ge 2",
+                    "3": "St\u00e4mningsl\u00e4ge 3",
+                    "4": "St\u00e4mningsl\u00e4ge 4",
+                    "5": "St\u00e4mningsl\u00e4ge 5"
                 }
             },
             "humidifier_spray_mode": {
-                "name": "Spray-l\u00e4ge",
+                "name": "Sprejl\u00e4ge",
                 "state": {
                     "auto": "Auto",
-                    "health": "H\u00e4lsa",
+                    "health": "H\u00e4lsol\u00e4ge",
                     "humidity": "Luftfuktighet",
                     "sleep": "Vilol\u00e4ge",
                     "work": "Arbetsl\u00e4ge"
@@ -371,6 +606,7 @@
                 }
             },
             "indexed_led_type": {
+                "name": "Typ av ljusk\u00e4lla f\u00f6r lampa {index}",
                 "state": {
                     "halogen": "Halogen",
                     "incandescent": "Gl\u00f6dlampa",
@@ -381,19 +617,28 @@
                 "name": "V\u00e4xelriktarens arbetsl\u00e4ge",
                 "state": {
                     "manual": "Manuellt l\u00e4ge",
-                    "self_powered": "Sj\u00e4lvg\u00e5ende",
-                    "time_of_use": "Anv\u00e4ndningstid"
+                    "self_powered": "Egenf\u00f6rbrukningsl\u00e4ge",
+                    "time_of_use": "Tidsstyrt l\u00e4ge"
                 }
             },
             "ipc_work_mode": {
-                "name": "IPC-l\u00e4ge",
+                "name": "Kameral\u00e4ge",
                 "state": {
-                    "0": "L\u00e5g str\u00f6ml\u00e4ge",
-                    "1": "L\u00f6pande arbetsl\u00e4ge"
+                    "0": "L\u00e5gstr\u00f6msl\u00e4ge",
+                    "1": "Kontinuerligt driftl\u00e4ge"
+                }
+            },
+            "kettle_work_mode": {
+                "name": "Arbetsl\u00e4ge",
+                "state": {
+                    "boiling_quick": "Snabbkokning",
+                    "setting_quick": "Snabb uppv\u00e4rmning",
+                    "temp_boiling": "Koka upp och h\u00e5ll varmt",
+                    "temp_setting": "V\u00e4rm upp och h\u00e5ll varmt"
                 }
             },
             "led_type": {
-                "name": "Typ av ljusk\u00e4lla",
+                "name": "Ljustyp",
                 "state": {
                     "halogen": "Halogen",
                     "incandescent": "Gl\u00f6dlampa",
@@ -401,11 +646,12 @@
                 }
             },
             "light_mode": {
-                "name": "L\u00e4ge f\u00f6r indikeringsljus",
+                "name": "Indikatorljusl\u00e4ge",
                 "state": {
                     "none": "Av",
-                    "pos": "Indikera inverterat brytarl\u00e4ge",
-                    "relay": "Indikera p\u00e5/av-l\u00e4ge"
+                    "on": "P\u00e5",
+                    "pos": "Visa inverterat brytarl\u00e4ge",
+                    "relay": "Visa brytarens p\u00e5/av-l\u00e4ge"
                 }
             },
             "material": {
@@ -415,7 +661,7 @@
                 "name": "L\u00e4ge"
             },
             "motion_sensitivity": {
-                "name": "K\u00e4nslighet f\u00f6r r\u00f6relsedetektering",
+                "name": "R\u00f6relsedetekteringens k\u00e4nslighet",
                 "state": {
                     "0": "L\u00e5g",
                     "1": "Medel",
@@ -423,9 +669,34 @@
                 }
             },
             "odor_elimination_mode": {
+                "name": "L\u00e4ge f\u00f6r luktborttagning",
                 "state": {
                     "interim": "Tillf\u00e4llig",
                     "smart": "Smart"
+                }
+            },
+            "power_on_behavior": {
+                "name": "Beteende vid p\u00e5slagning",
+                "state": {
+                    "last": "F\u00f6reg\u00e5ende tillst\u00e5nd",
+                    "memory": "F\u00f6reg\u00e5ende tillst\u00e5nd",
+                    "off": "Av",
+                    "on": "P\u00e5",
+                    "power_off": "Av",
+                    "power_on": "P\u00e5"
+                }
+            },
+            "pump_mode": {
+                "name": "L\u00e4ge"
+            },
+            "quick_heat_temperature": {
+                "name": "Temperatur f\u00f6r snabb uppv\u00e4rmning",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
                 }
             },
             "record_mode": {
@@ -433,14 +704,6 @@
                 "state": {
                     "1": "Spela endast in h\u00e4ndelser",
                     "2": "Kontinuerlig inspelning"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Av",
-                    "on": "P\u00e5",
-                    "power_off": "Av",
-                    "power_on": "P\u00e5"
                 }
             },
             "siren_mode": {
@@ -459,48 +722,48 @@
                 "name": "Temperaturniv\u00e5"
             },
             "vacuum_cistern": {
-                "name": "Justering av vattentank",
+                "name": "Vattenm\u00e4ngd vid moppning",
                 "state": {
                     "closed": "St\u00e4ngd",
                     "high": "H\u00f6g",
                     "low": "L\u00e5g",
-                    "middle": "Mellan"
+                    "middle": "Medel"
                 }
             },
             "vacuum_collection": {
-                "name": "Dammuppsamlingsl\u00e4ge",
+                "name": "T\u00f6mning av dammbeh\u00e5llaren",
                 "state": {
                     "large": "Stor",
-                    "middle": "Mellan",
+                    "middle": "Medel",
                     "small": "Liten"
                 }
             },
             "vacuum_mode": {
                 "name": "L\u00e4ge",
                 "state": {
-                    "bow": "B\u00e5ge",
-                    "chargego": "\u00c5terv\u00e4nd till laddningsstation",
-                    "left_bow": "B\u00e5ge v\u00e4nster",
+                    "bow": "B\u00e5gm\u00f6nster",
+                    "chargego": "\u00c5terv\u00e4nd till laddningsstationen",
+                    "left_bow": "B\u00e5gm\u00f6nster \u00e5t v\u00e4nster",
                     "left_spiral": "Spiral v\u00e4nster",
                     "mop": "Moppa",
                     "part": "Del",
-                    "partial_bow": "B\u00e5ge delvis",
+                    "partial_bow": "Delvis b\u00e5gm\u00f6nster",
                     "pick_zone": "V\u00e4lj zon",
                     "point": "Punkt",
                     "pose": "Pose",
-                    "random": "Slumpvis",
-                    "right_bow": "B\u00e5ge h\u00f6ger",
-                    "right_spiral": "Spiral h\u00f6ger",
+                    "random": "Slumpm\u00e4ssigt",
+                    "right_bow": "B\u00e5gm\u00f6nster \u00e5t h\u00f6ger",
+                    "right_spiral": "Spiral \u00e5t h\u00f6ger",
                     "single": "Enkel",
                     "smart": "Smart",
                     "spiral": "Spiral",
                     "standby": "Vilol\u00e4ge",
-                    "wall_follow": "F\u00f6lj v\u00e4gg",
+                    "wall_follow": "F\u00f6lj v\u00e4ggen",
                     "zone": "Zon"
                 }
             },
             "vertical_fan_angle": {
-                "name": "Vinkel f\u00f6r vertikal sv\u00e4ngklaff",
+                "name": "Vinkel f\u00f6r vertikal luftriktare",
                 "state": {
                     "30": "30\u00b0",
                     "60": "60\u00b0",
@@ -533,8 +796,8 @@
                 "state": {
                     "good": "Bra",
                     "great": "Mycket bra",
-                    "mild": "Mild",
-                    "severe": "Sv\u00e5r"
+                    "mild": "Lindrig",
+                    "severe": "Allvarlig"
                 }
             },
             "air_quality_index": {
@@ -552,10 +815,10 @@
                 "name": "Batteri"
             },
             "battery_power": {
-                "name": "Batteridrift"
+                "name": "Batterieffekt"
             },
             "battery_soc": {
-                "name": "Batteri SOC"
+                "name": "Batteriets laddningsniv\u00e5"
             },
             "battery_state": {
                 "name": "Batteristatus"
@@ -571,20 +834,45 @@
                 "state": {
                     "clean": "St\u00e4dar",
                     "empty": "T\u00f6mmer",
-                    "standby": "Vilol\u00e4ge"
+                    "level": "J\u00e4mnar till",
+                    "sleep": "Sover",
+                    "standby": "Vilol\u00e4ge",
+                    "uv": "Desinficerar"
                 }
             },
             "cat_weight": {
                 "name": "Kattens vikt"
             },
+            "charger_status": {
+                "name": "Status",
+                "state": {
+                    "charger_charging": "Laddar",
+                    "charger_end": "F\u00e4rdig",
+                    "charger_fault": "Fel",
+                    "charger_free": "Inaktiv",
+                    "charger_free_fault": "Fel n\u00e4r laddaren \u00e4r inaktiv",
+                    "charger_insert": "Inkopplad",
+                    "charger_pause": "Pausad",
+                    "charger_wait": "V\u00e4ntar"
+                }
+            },
             "cleaning_area": {
                 "name": "Reng\u00f6ringsomr\u00e5de"
             },
             "cleaning_time": {
-                "name": "St\u00e4dad tid"
+                "name": "St\u00e4dningstid"
+            },
+            "coil_temperature": {
+                "name": "Spoltemperatur"
+            },
+            "compressor_strength": {
+                "name": "Kompressorstyrka"
             },
             "concentration_carbon_dioxide": {
-                "name": "Koncentration av Koldioxid"
+                "name": "Koncentration av koldioxid"
+            },
+            "countdown_end": {
+                "name": "Nedr\u00e4kningens slut"
             },
             "current": {
                 "name": "Str\u00f6m"
@@ -599,19 +887,39 @@
                 "name": "Daggpunkt"
             },
             "duster_cloth_life": {
-                "name": "Dammduk livsl\u00e4ngd"
+                "name": "Dammdukens livsl\u00e4ngd"
+            },
+            "energy_today": {
+                "name": "Energi i dag"
+            },
+            "excretion_time_day": {
+                "name": "Uts\u00f6ndringens varaktighet"
+            },
+            "excretion_times_day": {
+                "name": "Antal uts\u00f6ndringar (per dag)"
             },
             "feels_like_temperature": {
-                "name": "K\u00e4nns som"
+                "name": "Upplevd temperatur"
             },
             "filter_duration": {
-                "name": "Filtertid"
+                "name": "Filtrets drifttid"
             },
             "filter_life": {
                 "name": "Filtrets livsl\u00e4ngd"
             },
             "filter_utilization": {
-                "name": "Filteranv\u00e4ndning"
+                "name": "Filtrets f\u00f6rbrukning"
+            },
+            "flow_temperature": {
+                "name": "Fl\u00f6destemperatur"
+            },
+            "food_level": {
+                "name": "Foderniv\u00e5",
+                "state": {
+                    "full": "Full",
+                    "lack": "Tom",
+                    "less": "L\u00e5g"
+                }
             },
             "formaldehyde": {
                 "name": "Formaldehyd"
@@ -619,43 +927,76 @@
             "gas": {
                 "name": "Gas"
             },
+            "heat_exchanger_temperature": {
+                "name": "V\u00e4rmev\u00e4xlartemperatur"
+            },
             "heat_index_temperature": {
-                "name": "V\u00e4rme index"
+                "name": "V\u00e4rmeindex"
             },
             "humidity": {
                 "name": "Luftfuktighet"
             },
+            "humidity_outdoor": {
+                "name": "Utomhusluftfuktighet"
+            },
             "illuminance": {
                 "name": "Belysningsstyrka"
+            },
+            "indexed_humidity_outdoor": {
+                "name": "Kanal {index} f\u00f6r utomhusluftfuktighet"
+            },
+            "indexed_temperature_external": {
+                "name": "Temperaturkanal {index} f\u00f6r extern givare"
+            },
+            "inlet_temperature": {
+                "name": "Inloppstemperatur"
             },
             "inverter_output_power": {
                 "name": "V\u00e4xelriktarens utg\u00e5ngseffekt"
             },
+            "irrigation_status": {
+                "name": "Status",
+                "state": {
+                    "auto": "Auto",
+                    "idle": "Inaktiv",
+                    "manual": "Manuell"
+                }
+            },
             "last_amount": {
-                "name": "Senaste m\u00e4ngd"
+                "name": "M\u00e4ngd vid senaste matningen"
             },
             "last_operation_duration": {
-                "name": "Varaktighet f\u00f6r senaste drift"
+                "name": "Senaste driftstid"
+            },
+            "last_watering_time": {
+                "name": "Senaste bevattningstillf\u00e4llet"
+            },
+            "leakage_current": {
+                "name": "L\u00e4ckstr\u00f6m"
             },
             "lifetime_battery_charge_energy": {
-                "name": "Livsl\u00e4ngd batteriladdnings energi"
+                "name": "Total laddningsenergi till batteriet"
             },
             "lifetime_battery_discharge_energy": {
-                "name": "Livsl\u00e4ngd batteri urladdnings energi"
+                "name": "Total urladdningsenergi fr\u00e5n batteriet"
             },
             "lifetime_inverter_output_energy": {
-                "name": "Livsl\u00e4ngds v\u00e4xelriktarens uteffekt"
+                "name": "Total energi fr\u00e5n v\u00e4xelriktaren"
             },
             "lifetime_offgrid_port_energy": {
-                "name": "Livstids energi utanf\u00f6r eln\u00e4tet"
+                "name": "Total energi fr\u00e5n den frist\u00e5ende utg\u00e5ngen"
             },
             "lifetime_pv_energy": {
-                "name": "Livsl\u00e4ngd PV energi"
+                "name": "Total solcellsenergi"
             },
             "liquid_depth": {
                 "name": "V\u00e4tskedjup"
             },
+            "liquid_level": {
+                "name": "V\u00e4tskeniv\u00e5"
+            },
             "liquid_state": {
+                "name": "V\u00e4tsketillst\u00e5nd",
                 "state": {
                     "lower_alarm": "L\u00e5g",
                     "normal": "Normal",
@@ -664,6 +1005,16 @@
             },
             "luminosity": {
                 "name": "Ljusstyrka"
+            },
+            "meter_status": {
+                "name": "Status",
+                "state": {
+                    "close": "St\u00e4ngd",
+                    "idle": "Inaktiv",
+                    "monitor": "\u00d6vervakning",
+                    "warning": "Varning",
+                    "working": "Arbetar"
+                }
             },
             "methane": {
                 "name": "Metan"
@@ -677,32 +1028,68 @@
                     "work": "Arbetar"
                 }
             },
+            "outlet_temperature": {
+                "name": "Utloppstemperatur"
+            },
+            "outside_temperature": {
+                "name": "Utetemperatur"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Redoxpotential"
+            },
+            "phase_a_apparent_power": {
+                "name": "Skenbar effekt f\u00f6r fas A"
+            },
             "phase_a_current": {
-                "name": "Fas A str\u00f6m"
+                "name": "Str\u00f6m p\u00e5 fas A"
             },
             "phase_a_power": {
-                "name": "Fas A effekt"
+                "name": "Effekt p\u00e5 fas A"
+            },
+            "phase_a_power_factor": {
+                "name": "Effektfaktor f\u00f6r fas A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Reaktiv effekt f\u00f6r fas A"
             },
             "phase_a_voltage": {
-                "name": "Fas A sp\u00e4nning"
+                "name": "Sp\u00e4nning p\u00e5 fas A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Skenbar effekt f\u00f6r fas B"
             },
             "phase_b_current": {
-                "name": "Fas B str\u00f6m"
+                "name": "Str\u00f6m p\u00e5 fas B"
             },
             "phase_b_power": {
-                "name": "Fas B effekt"
+                "name": "Effekt p\u00e5 fas B"
+            },
+            "phase_b_power_factor": {
+                "name": "Effektfaktor f\u00f6r fas B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Reaktiv effekt f\u00f6r fas B"
             },
             "phase_b_voltage": {
-                "name": "Fas B sp\u00e4nning"
+                "name": "Sp\u00e4nning p\u00e5 fas B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Skenbar effekt f\u00f6r fas C"
             },
             "phase_c_current": {
-                "name": "Fas C str\u00f6m"
+                "name": "Str\u00f6m p\u00e5 fas C"
             },
             "phase_c_power": {
-                "name": "Fas C effekt"
+                "name": "Effekt p\u00e5 fas C"
+            },
+            "phase_c_power_factor": {
+                "name": "Effektfaktor f\u00f6r fas C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Reaktiv effekt f\u00f6r fas C"
             },
             "phase_c_voltage": {
-                "name": "Fas C sp\u00e4nning"
+                "name": "Sp\u00e4nning p\u00e5 fas C"
             },
             "pm1": {
                 "name": "PM1"
@@ -719,17 +1106,29 @@
             "precipitation_intensity": {
                 "name": "Nederb\u00f6rdsintensitet"
             },
+            "precipitation_today": {
+                "name": "Total nederb\u00f6rd i dag"
+            },
+            "pump_speed": {
+                "name": "Hastighet"
+            },
             "pump_time": {
-                "name": "Vattenpumpens varaktighet"
+                "name": "Vattenpumpens drifttid"
             },
             "pv_channel_power": {
-                "name": "PV kanal {index} effekt"
+                "name": "Effekt fr\u00e5n solcellskanal {index}"
+            },
+            "reactive_power": {
+                "name": "Reaktiv effekt"
             },
             "remaining_time": {
                 "name": "\u00c5terst\u00e5ende tid"
             },
             "rolling_brush_life": {
                 "name": "Rullborstens livsl\u00e4ngd"
+            },
+            "session_energy": {
+                "name": "Energif\u00f6rbrukning under sessionen"
             },
             "side_brush_life": {
                 "name": "Sidoborstens livsl\u00e4ngd"
@@ -764,10 +1163,10 @@
                 "name": "Sondtemperatur"
             },
             "total_absorption_particles": {
-                "name": "Total absorption av partiklar"
+                "name": "Total m\u00e4ngd partiklar"
             },
             "total_cleaning_area": {
-                "name": "Totalt st\u00e4dad area"
+                "name": "Total st\u00e4dyta"
             },
             "total_cleaning_time": {
                 "name": "Total st\u00e4dtid"
@@ -776,7 +1175,7 @@
                 "name": "Totalt antal st\u00e4dningar"
             },
             "total_dissolved_solids": {
-                "name": "Totalt uppl\u00f6sta fasta \u00e4mnen"
+                "name": "Total m\u00e4ngd l\u00f6sta \u00e4mnen"
             },
             "total_energy": {
                 "name": "Total energi"
@@ -791,7 +1190,7 @@
                 "name": "Total produktion"
             },
             "total_pv_power": {
-                "name": "Total PV effekt"
+                "name": "Total solcellseffekt"
             },
             "total_volatile_organic_compound": {
                 "name": "Total m\u00e4ngd flyktiga organiska f\u00f6reningar (VOC)"
@@ -822,22 +1221,42 @@
                     "level_3": "Full"
                 }
             },
+            "water_once": {
+                "name": "Vattenf\u00f6rbrukning under sessionen"
+            },
             "water_time": {
-                "name": "Vattenf\u00f6rbrukningstid"
+                "name": "Vattenf\u00f6rbrukningens varaktighet"
+            },
+            "water_total": {
+                "name": "Total vattenf\u00f6rbrukning"
             },
             "wind_chill_index_temperature": {
-                "name": "Vindkylnings index"
+                "name": "Vindavkylningsindex"
             },
             "wind_direction": {
                 "name": "Vindriktning"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Siren"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Pushnotiser f\u00f6r larm"
+            },
             "anion": {
-                "name": "Anion"
+                "name": "Anjon"
+            },
+            "arm_beep": {
+                "name": "Ljudsignal vid aktivering av larmet"
             },
             "auto_clean": {
                 "name": "Automatisk reng\u00f6ring"
+            },
+            "auto_siren": {
+                "name": "Automatisk sirenutl\u00f6sning"
             },
             "battery_lock": {
                 "name": "Batteril\u00e5s"
@@ -846,13 +1265,16 @@
                 "name": "Barnl\u00e5s"
             },
             "cry_detection": {
-                "name": "Detektering av gr\u00e5t"
+                "name": "Gr\u00e5tdetektering"
             },
             "disinfection": {
                 "name": "Desinfektion"
             },
             "do_not_disturb": {
                 "name": "St\u00f6r ej"
+            },
+            "eco_mode": {
+                "name": "Ekol\u00e4ge"
             },
             "energy_saving": {
                 "name": "Energibesparing"
@@ -864,7 +1286,10 @@
                 "name": "\u00c5terst\u00e4llning av filter"
             },
             "flip": {
-                "name": "V\u00e4nd"
+                "name": "Bildv\u00e4ndning"
+            },
+            "frost_protection": {
+                "name": "Frostskydd"
             },
             "heat_preservation": {
                 "name": "Varmh\u00e5llning"
@@ -875,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Larm {index}"
             },
-            "indexed_socket": {
-                "name": "Uttag {index}"
-            },
             "indexed_switch": {
                 "name": "Brytare {index}"
             },
@@ -885,10 +1307,16 @@
                 "name": "USB {index}"
             },
             "ionizer": {
-                "name": "Ionizer"
+                "name": "Jonisator"
+            },
+            "keypad_sound": {
+                "name": "Knappsatsljud"
             },
             "motion_alarm": {
                 "name": "R\u00f6relselarm"
+            },
+            "motion_detection_zone": {
+                "name": "Anv\u00e4nd zon f\u00f6r r\u00f6relsedetektering"
             },
             "motion_recording": {
                 "name": "R\u00f6relseinspelning"
@@ -900,22 +1328,22 @@
                 "name": "Musik"
             },
             "mute": {
-                "name": "Tysta"
+                "name": "Tyst l\u00e4ge"
             },
             "mute_voice": {
-                "name": "Tysta r\u00f6sten"
+                "name": "R\u00f6stmeddelanden"
             },
             "natural_wind": {
                 "name": "Naturlig vind"
             },
             "open_window_detection": {
-                "name": "Detektering av \u00f6ppna f\u00f6nster"
+                "name": "Detektering av \u00f6ppet f\u00f6nster"
             },
             "output_power_limit": {
-                "name": "Utg\u00e5ngseffekt gr\u00e4ns"
+                "name": "Gr\u00e4ns f\u00f6r uteffekten"
             },
             "oxygen_bar": {
-                "name": "Syre"
+                "name": "Syretillf\u00f6rsel"
             },
             "plug": {
                 "name": "Kontakt"
@@ -942,13 +1370,13 @@
                 "name": "Siren"
             },
             "sleep": {
-                "name": "S\u00f6mn"
+                "name": "Sovl\u00e4ge"
             },
             "sleep_aid": {
                 "name": "S\u00f6mnhj\u00e4lp"
             },
             "slow_feed": {
-                "name": "L\u00e5ngsam matning"
+                "name": "L\u00e5ngsam utfodring"
             },
             "snooze": {
                 "name": "Snooza"
@@ -963,10 +1391,10 @@
                 "name": "Ljuddetektering"
             },
             "spray": {
-                "name": "Spray"
+                "name": "Sprejning"
             },
             "start": {
-                "name": "Starta"
+                "name": "Start"
             },
             "sterilization": {
                 "name": "Sterilisering"
@@ -975,7 +1403,7 @@
                 "name": "Brytare"
             },
             "time_watermark": {
-                "name": "Tid vattenst\u00e4mpel"
+                "name": "Tidsst\u00e4mpel"
             },
             "uv_sterilization": {
                 "name": "UV-sterilisering"
@@ -990,25 +1418,122 @@
                 "name": "Vatten"
             },
             "water_pump_reset": {
-                "name": "\u00c5terst\u00e4llning av vattenpump"
+                "name": "\u00c5terst\u00e4ll vattenpumpen"
             },
             "wide_dynamic_range": {
                 "name": "Brett dynamiskt omf\u00e5ng (WDR)"
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Ventil {index}"
-            },
             "valve": {
                 "name": "Ventil"
             }
         }
     },
+    "exceptions": {
+        "action_dpcode_not_found": {
+            "message": "Det gick inte att utf\u00f6ra \u00e5tg\u00e4rden eftersom enhetens funktionskod inte \u00e4r en av de f\u00f6rv\u00e4ntade ({expected}) bland de tillg\u00e4ngliga koderna ({available})."
+        },
+        "cannot_connect": {
+            "message": "Det g\u00e5r inte att ansluta till Tuya-molnet."
+        },
+        "command_not_accepted": {
+            "message": "Tuyas molntj\u00e4nst godtar inte det h\u00e4r kommandot eller v\u00e4rdet f\u00f6r den h\u00e4r enheten (fel {code})."
+        },
+        "command_rate_limited": {
+            "message": "Tuyas molntj\u00e4nst begr\u00e4nsar antalet beg\u00e4randen. F\u00f6rs\u00f6k igen senare."
+        },
+        "command_rejected": {
+            "message": "Tuyas molntj\u00e4nst avvisade kommandot."
+        },
+        "command_rejected_with_reason": {
+            "message": "Tuyas molntj\u00e4nst avvisade kommandot (fel {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Tuyas molntj\u00e4nst avvisade kommandot eftersom beg\u00e4rans signatur \u00e4r ogiltig."
+        },
+        "device_not_found": {
+            "message": "Foderautomaten med ID {device_id} kunde inte hittas."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Foderautomaten med ID {device_id} st\u00f6der inte schemalagd utfodring."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Foderautomaten med ID {device_id} st\u00f6der inte h\u00e4mtning av utfodringsstatus."
+        },
+        "device_not_tuya_device": {
+            "message": "Enheten med ID {device_id} \u00e4r inte en Tuya-foderautomat."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Det gick inte att analysera m\u00e5ltidsplandata."
+        },
+        "send_command_failed": {
+            "message": "Det gick inte att skicka kommandot till Tuyas molntj\u00e4nst."
+        }
+    },
     "issues": {
         "deprecated_entity_new_valve": {
-            "description": "Tuya entiteten `{entity}` \u00e4r f\u00f6r\u00e5ldrad och ersatt av en ny ventil entitet.\nUppdatera dina instrumentpaneler, automatiseringar och skript, inaktivera `{entity}` och ladda om integrationen/starta om Home Assistant f\u00f6r att \u00e5tg\u00e4rda problemet.",
-            "title": "{name} \u00e4r f\u00f6r\u00e5ldrat"
+            "description": "Tuya-entiteten `{entity}` \u00e4r f\u00f6r\u00e5ldrad och har ersatts av en ny ventilentitet.\nUppdatera dina instrumentpaneler, automationer och skript. Inaktivera `{entity}` och ladda om integrationen eller starta om Home Assistant f\u00f6r att \u00e5tg\u00e4rda problemet.",
+            "title": "Entiteten {name} \u00e4r f\u00f6r\u00e5ldrad"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Fredag",
+                "monday": "M\u00e5ndag",
+                "saturday": "L\u00f6rdag",
+                "sunday": "S\u00f6ndag",
+                "thursday": "Torsdag",
+                "tuesday": "Tisdag",
+                "wednesday": "Onsdag"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Veckodagar f\u00f6r utfodringsschemat.",
+                    "name": "Dagar"
+                },
+                "enabled": {
+                    "description": "Om utfodringsschemat \u00e4r aktiverat.",
+                    "name": "Aktiverad"
+                },
+                "portion": {
+                    "description": "M\u00e4ngd i gram",
+                    "name": "Portion"
+                },
+                "time": {
+                    "description": "Tidpunkt f\u00f6r utfodringen.",
+                    "name": "Tid"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "H\u00e4mtar utfodringsschemat fr\u00e5n en Tuya-foderautomat.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya-foderautomaten.",
+                    "name": "Enhet"
+                }
+            },
+            "name": "H\u00e4mta utfodringsschema"
+        },
+        "set_feeder_meal_plan": {
+            "description": "St\u00e4ller in ett utfodringsschema p\u00e5 en Tuya-foderautomat.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya-foderautomaten.",
+                    "name": "Enhet"
+                },
+                "meal_plan": {
+                    "description": "Utfodringsschemat som ska st\u00e4llas in.",
+                    "name": "Utfodringsschema"
+                }
+            },
+            "name": "St\u00e4ll in utfodringsschema"
         }
     }
 }

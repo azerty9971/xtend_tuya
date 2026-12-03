@@ -15,6 +15,11 @@
                     "humidity": "Fochtichheid"
                 }
             },
+            "light_mode": {
+                "state": {
+                    "on": "Oan"
+                }
+            },
             "motion_sensitivity": {
                 "state": {
                     "0": "Leech",
@@ -24,6 +29,7 @@
             },
             "vacuum_cistern": {
                 "state": {
+                    "closed": "Ticht",
                     "high": "Heech",
                     "low": "Leech"
                 }

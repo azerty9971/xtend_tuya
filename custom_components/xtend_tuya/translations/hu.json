@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Az \u00fajrahiteles\u00edt\u00e9s sikeres volt"
-        },
         "error": {
             "invalid_auth": "\u00c9rv\u00e9nytelen hiteles\u00edt\u00e9s",
             "login_error": "Bejelentkez\u00e9si hiba ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "A Smart Life vagy Tuya Smart fi\u00f3kj\u00e1t \u00fajra kell hiteles\u00edteni.\n\nA **Mehet** gombra kattintva kap egy QR-k\u00f3dot, amelyet az alkalmaz\u00e1ssal kell beolvasnia.",
+                "title": "A(z) {name} hiteles\u00edt\u00e9se lej\u00e1rt"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Felhaszn\u00e1l\u00f3i k\u00f3d"
@@ -15,6 +16,9 @@
                 "description": "A Tuya integr\u00e1ci\u00f3 mostant\u00f3l tov\u00e1bbfejlesztett bejelentkez\u00e9si m\u00f3dszert haszn\u00e1l. A Smart Life vagy Tuya Smart fi\u00f3kkal val\u00f3 \u00fajrahiteles\u00edt\u00e9shez meg kell adnia a felhaszn\u00e1l\u00f3i k\u00f3dj\u00e1t.\n\nEzt a k\u00f3dot a Smart Life alkalmaz\u00e1sban vagy a Tuya Smart alkalmaz\u00e1sban tal\u00e1lja meg a **Be\u00e1ll\u00edt\u00e1sok** > **Fi\u00f3k \u00e9s biztons\u00e1g** k\u00e9perny\u0151n, \u00e9s \u00edrja be a **Felhaszn\u00e1l\u00f3i k\u00f3d** mez\u0151ben l\u00e1that\u00f3 k\u00f3dot. A felhaszn\u00e1l\u00f3i k\u00f3d megk\u00fcl\u00f6nb\u00f6zteti a kis- \u00e9s nagybet\u0171ket, ez\u00e9rt \u00fcgyeljen arra, hogy pontosan az alkalmaz\u00e1sban megjelen\u0151 m\u00f3don adja meg."
             },
             "scan": {
+                "data": {
+                    "QR": "QR-k\u00f3d"
+                },
                 "description": "A Smart Life alkalmaz\u00e1ssal vagy a Tuya Smart alkalmaz\u00e1ssal szkennelje be az al\u00e1bbi QR-k\u00f3dot a bejelentkez\u00e9s befejez\u00e9s\u00e9hez.\n\nFolytassa a k\u00f6vetkez\u0151 l\u00e9p\u00e9ssel, ha ezt a l\u00e9p\u00e9st elv\u00e9gezte az alkalmaz\u00e1sban."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "{index}. csatorna"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Tartoz\u00e1s miatti kikapcsol\u00e1s"
+            },
             "bag_full": {
                 "name": "Zs\u00e1k tele"
+            },
+            "battery_alarm": {
+                "name": "Akkumul\u00e1tor riaszt\u00e1s"
             },
             "carbon_dioxide": {
                 "name": "Sz\u00e9n-dioxid (CO\u2082)"
@@ -36,35 +51,173 @@
             "carbon_monoxide": {
                 "name": "Sz\u00e9n-monoxid (CO)"
             },
+            "coil_freeze": {
+                "name": "Tekercs jegesed\u00e9se/leolvaszt\u00e1s"
+            },
+            "cover_alarm": {
+                "name": "Fed\u00e9l riaszt\u00e1s"
+            },
             "cover_off": {
                 "name": "Fed\u00e9l nyitva"
             },
+            "current_unbalance": {
+                "name": "\u00c1ramer\u0151ss\u00e9g-aszimmetria"
+            },
             "defrost": {
-                "name": "J\u00e9gmentes\u00edt\u00e9s"
+                "name": "Leolvaszt\u00e1s"
             },
             "drop": {
                 "name": "Es\u00e9s"
             },
+            "fall": {
+                "name": "Es\u00e9s"
+            },
+            "feed_blocked": {
+                "name": "Etet\u00e9s blokkolva"
+            },
             "feeding": {
                 "name": "Etet\u00e9s"
+            },
+            "filter_cleaning": {
+                "name": "Sz\u0171r\u0151 tiszt\u00edt\u00e1sa"
+            },
+            "fire": {
+                "name": "T\u0171z"
+            },
+            "food_stuck": {
+                "name": "Elakadt eledel"
             },
             "formaldehyde": {
                 "name": "Formaldehid"
             },
+            "high_power": {
+                "name": "Magas teljes\u00edtm\u00e9ny"
+            },
+            "high_temp": {
+                "name": "Magas h\u0151m\u00e9rs\u00e9klet"
+            },
+            "high_temperature_early_warning": {
+                "name": "Magas h\u0151m\u00e9rs\u00e9klet el\u0151riaszt\u00e1s"
+            },
+            "leakage_current_alarm": {
+                "name": "Sziv\u00e1rg\u00f3\u00e1ram riaszt\u00e1s"
+            },
+            "leakage_current_early_warning": {
+                "name": "Sziv\u00e1rg\u00f3\u00e1ram el\u0151riaszt\u00e1s"
+            },
+            "low_credit": {
+                "name": "Alacsony egyenleg"
+            },
+            "low_humidity": {
+                "name": "Alacsony p\u00e1ratartalom"
+            },
+            "low_temp": {
+                "name": "Alacsony h\u0151m\u00e9rs\u00e9klet"
+            },
+            "magnetic_interference": {
+                "name": "M\u00e1gneses interferencia"
+            },
+            "meter_hardware_alarm": {
+                "name": "M\u00e9r\u0151 hardver riaszt\u00e1s"
+            },
             "methane": {
                 "name": "Met\u00e1n"
+            },
+            "motor_fault": {
+                "name": "Motorhiba"
+            },
+            "no_credit": {
+                "name": "Nincs egyenleg"
+            },
+            "overcurrent": {
+                "name": "T\u00fal\u00e1ram"
+            },
+            "overcurrent_early_warning": {
+                "name": "T\u00fal\u00e1ram el\u0151riaszt\u00e1s"
+            },
+            "overload": {
+                "name": "T\u00falterhel\u00e9s"
+            },
+            "overpower": {
+                "name": "T\u00falteljes\u00edtm\u00e9ny"
+            },
+            "overpower_early_warning": {
+                "name": "T\u00falteljes\u00edtm\u00e9ny el\u0151riaszt\u00e1s"
+            },
+            "overvoltage": {
+                "name": "T\u00falfesz\u00fclts\u00e9g"
+            },
+            "overvoltage_early_warning": {
+                "name": "T\u00falfesz\u00fclts\u00e9g el\u0151riaszt\u00e1s"
+            },
+            "phase_a_overpower": {
+                "name": "A f\u00e1zis t\u00falteljes\u00edtm\u00e9ny"
+            },
+            "phase_a_underpower": {
+                "name": "A f\u00e1zis alulteljes\u00edtm\u00e9ny"
+            },
+            "phase_b_overpower": {
+                "name": "B f\u00e1zis t\u00falteljes\u00edtm\u00e9ny"
+            },
+            "phase_b_underpower": {
+                "name": "B f\u00e1zis alulteljes\u00edtm\u00e9ny"
+            },
+            "phase_c_overpower": {
+                "name": "C f\u00e1zis t\u00falteljes\u00edtm\u00e9ny"
+            },
+            "phase_c_underpower": {
+                "name": "C f\u00e1zis alulteljes\u00edtm\u00e9ny"
+            },
+            "phase_loss": {
+                "name": "F\u00e1ziskies\u00e9s"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Rendellenes teljes\u00edtm\u00e9nyt\u00e9nyez\u0151"
+            },
+            "power_outage": {
+                "name": "\u00c1ramkimarad\u00e1s"
+            },
             "pressure": {
                 "name": "Nyom\u00e1s"
+            },
+            "self_test": {
+                "name": "\u00d6nteszt"
+            },
+            "short_circuit": {
+                "name": "R\u00f6vidz\u00e1rlat"
+            },
+            "surge": {
+                "name": "T\u00falfesz\u00fclts\u00e9gl\u00f6k\u00e9s"
             },
             "tankfull": {
                 "name": "Tart\u00e1ly tele"
             },
+            "temp_error": {
+                "name": "H\u0151m\u00e9rs\u00e9klet-hiba"
+            },
+            "temperature_difference": {
+                "name": "H\u0151m\u00e9rs\u00e9kletk\u00fcl\u00f6nbs\u00e9g-hiba"
+            },
+            "terminal_alarm": {
+                "name": "Kapocs riaszt\u00e1s"
+            },
             "tilt": {
-                "name": "Tilt\u00e1s"
+                "name": "D\u0151l\u00e9s"
+            },
+            "total_overpower": {
+                "name": "\u00d6sszes\u00edtett t\u00falteljes\u00edtm\u00e9ny"
+            },
+            "total_underpower": {
+                "name": "\u00d6sszes\u00edtett alulteljes\u00edtm\u00e9ny"
+            },
+            "undervoltage": {
+                "name": "Alacsony fesz\u00fclts\u00e9g"
+            },
+            "undervoltage_early_warning": {
+                "name": "Alacsony fesz\u00fclts\u00e9g el\u0151riaszt\u00e1s"
             },
             "valve": {
                 "name": "Szelep"
@@ -84,19 +237,19 @@
                 "name": "K\u00e9zi tiszt\u00edt\u00e1s"
             },
             "reset_duster_cloth": {
-                "name": "Null\u00e1zd a porrongyot"
+                "name": "Felmos\u00f3 p\u00e1rna null\u00e1z\u00e1sa"
             },
             "reset_edge_brush": {
-                "name": "Null\u00e1zd a peremkef\u00e9t"
+                "name": "Oldalkefe null\u00e1z\u00e1sa"
             },
             "reset_filter": {
-                "name": "Null\u00e1zd a filtert"
+                "name": "Sz\u0171r\u0151 null\u00e1z\u00e1sa"
             },
             "reset_map": {
                 "name": "T\u00e9rk\u00e9p vissza\u00e1ll\u00edt\u00e1sa"
             },
             "reset_roll_brush": {
-                "name": "Null\u00e1zd a g\u00f6rg\u0151kef\u00e9t"
+                "name": "G\u00f6rg\u0151kefe null\u00e1z\u00e1sa"
             },
             "snooze": {
                 "name": "Szundi"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Akkumul\u00e1tor tartal\u00e9k"
             },
+            "charging_current": {
+                "name": "T\u00f6lt\u0151\u00e1ram"
+            },
             "cloud_recipe": {
                 "name": "Felh\u0151 recept"
             },
@@ -182,22 +338,22 @@
                 "name": "K\u00e9sleltetett tiszt\u00edt\u00e1si id\u0151"
             },
             "down_delay": {
-                "name": "Le\u00e1ll\u00e1si k\u00e9sleltet\u00e9s"
+                "name": "Lenyomva tart\u00e1si id\u0151"
             },
             "far_detection": {
-                "name": "T\u00e1vols\u00e1g detekt\u00e1l\u00e1s"
+                "name": "T\u00e1voli \u00e9szlel\u00e9s"
             },
             "feed": {
                 "name": "Etet\u00e9s"
             },
             "heat_preservation_time": {
-                "name": "H\u0151m\u00e9rs\u00e9klet-megtart\u00e1si id\u0151"
+                "name": "Melegen tart\u00e1si id\u0151"
+            },
+            "height": {
+                "name": "Magass\u00e1g"
             },
             "indexed_cook_temperature": {
                 "name": "F\u0151z\u00e9si h\u0151m\u00e9rs\u00e9klet {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "\u00d6nt\u00f6z\u00e9si id\u0151tartam {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Maxim\u00e1lis f\u00e9nyer\u0151 {index}"
@@ -214,11 +370,14 @@
             "inverter_output_power_limit": {
                 "name": "Inverter kimeneti teljes\u00edtm\u00e9nykorl\u00e1t"
             },
+            "irrigation_duration": {
+                "name": "\u00d6nt\u00f6z\u00e9s id\u0151tartama"
+            },
             "maximum_brightness": {
                 "name": "Maxim\u00e1lis f\u00e9nyer\u0151"
             },
             "maximum_liquid_depth": {
-                "name": "Maxim\u00e1lis folyad\u00e9kszint"
+                "name": "Maxim\u00e1lis folyad\u00e9km\u00e9lys\u00e9g"
             },
             "minimum_brightness": {
                 "name": "Minim\u00e1lis f\u00e9nyer\u0151"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "Por"
             },
+            "power_warning_threshold": {
+                "name": "Teljes\u00edtm\u00e9ny-figyelmeztet\u00e9si k\u00fcsz\u00f6b"
+            },
             "sensitivity": {
                 "name": "\u00c9rz\u00e9kenys\u00e9g"
             },
             "siren_duration": {
                 "name": "Szir\u00e9na id\u0151tartam"
+            },
+            "speed": {
+                "name": "Sebess\u00e9g"
             },
             "target_dis_closest": {
                 "name": "Legk\u00f6zelebbi c\u00e9l t\u00e1vols\u00e1ga"
@@ -256,8 +421,17 @@
             "time": {
                 "name": "Id\u0151"
             },
+            "video_brightness": {
+                "name": "Vide\u00f3 f\u00e9nyereje"
+            },
+            "video_contrast": {
+                "name": "Vide\u00f3 kontrasztja"
+            },
+            "video_sharpness": {
+                "name": "Vide\u00f3 \u00e9less\u00e9ge"
+            },
             "voice_times": {
-                "name": "Hang ideje"
+                "name": "Hangjelz\u00e9sek sz\u00e1ma"
             },
             "volume": {
                 "name": "Hanger\u0151"
@@ -301,6 +475,15 @@
             "brightness": {
                 "name": "F\u00e9nyer\u0151ss\u00e9g"
             },
+            "charger_work_mode": {
+                "name": "T\u00f6lt\u00e9si m\u00f3d",
+                "state": {
+                    "charge_energy": "T\u00f6lt\u00e9s energia alapj\u00e1n",
+                    "charge_now": "T\u00f6lt\u00e9s azonnal",
+                    "charge_pct": "T\u00f6lt\u00e9s adott sz\u00e1zal\u00e9kig",
+                    "charge_schedule": "\u00dctemezett"
+                }
+            },
             "concentration": {
                 "name": "Koncentr\u00e1ci\u00f3"
             },
@@ -313,7 +496,7 @@
                     "4h": "4 \u00f3ra",
                     "5h": "5 \u00f3ra",
                     "6h": "6 \u00f3ra",
-                    "cancel": "M\u00e9gse"
+                    "cancel": "Kikapcsolva"
                 }
             },
             "cups": {
@@ -329,8 +512,8 @@
             "curtain_motor_mode": {
                 "name": "Motor \u00fczemm\u00f3d",
                 "state": {
-                    "back": "Vissza",
-                    "forward": "El\u0151re"
+                    "back": "Ford\u00edtott ir\u00e1ny",
+                    "forward": "Norm\u00e1l ir\u00e1ny"
                 }
             },
             "decibel_sensitivity": {
@@ -361,7 +544,7 @@
                 "name": "\u00dczemm\u00f3d",
                 "state": {
                     "click": "Lenyom\u00e1s",
-                    "switch": "Kapcsol\u00f3"
+                    "switch": "Kapcsol\u00e1s"
                 }
             },
             "horizontal_fan_angle": {
@@ -373,7 +556,7 @@
                 }
             },
             "humidifier_level": {
-                "name": "Permetez\u00e9si szint",
+                "name": "P\u00e1r\u00e1s\u00edt\u00e1si szint",
                 "state": {
                     "level_1": "1. szint",
                     "level_10": "10. szint",
@@ -398,7 +581,7 @@
                 }
             },
             "humidifier_spray_mode": {
-                "name": "Permetez\u00e9si m\u00f3d",
+                "name": "P\u00e1r\u00e1s\u00edt\u00e1si m\u00f3d",
                 "state": {
                     "auto": "Automatikus",
                     "health": "Eg\u00e9szs\u00e9ges",
@@ -435,7 +618,7 @@
                 "state": {
                     "manual": "K\u00e9zi \u00fczemm\u00f3d",
                     "self_powered": "\u00d6nell\u00e1t\u00f3",
-                    "time_of_use": "Id\u0151z\u00f3n\u00e1s"
+                    "time_of_use": "Id\u0151s\u00e1vos tarifa"
                 }
             },
             "ipc_work_mode": {
@@ -443,6 +626,15 @@
                 "state": {
                     "0": "Alacsony fogyaszt\u00e1s\u00fa m\u00f3d",
                     "1": "Folyamatos \u00fczemm\u00f3d"
+                }
+            },
+            "kettle_work_mode": {
+                "name": "\u00dczemm\u00f3d",
+                "state": {
+                    "boiling_quick": "Gyors forral\u00e1s",
+                    "setting_quick": "Gyors meleg\u00edt\u00e9s",
+                    "temp_boiling": "Forral\u00e1s \u00e9s melegen tart\u00e1s",
+                    "temp_setting": "Meleg\u00edt\u00e9s \u00e9s melegen tart\u00e1s"
                 }
             },
             "led_type": {
@@ -457,6 +649,7 @@
                 "name": "Jelz\u0151f\u00e9ny m\u00f3d",
                 "state": {
                     "none": "Ki",
+                    "on": "Be",
                     "pos": "Ford\u00edtott kapcsol\u00f3\u00e1llapot jelz\u00e9se",
                     "relay": "Be-/kikapcsolt \u00e1llapot jelz\u00e9se"
                 }
@@ -478,19 +671,12 @@
             "odor_elimination_mode": {
                 "name": "Szagtalan\u00edt\u00e1s m\u00f3d",
                 "state": {
-                    "interim": "\u00c1tmeneti",
+                    "interim": "Szakaszos",
                     "smart": "Okos"
                 }
             },
-            "record_mode": {
-                "name": "Felv\u00e9tel m\u00f3d",
-                "state": {
-                    "1": "Csak esem\u00e9nyek r\u00f6gz\u00edt\u00e9se",
-                    "2": "Folyamatos felv\u00e9tel"
-                }
-            },
-            "relay_status": {
-                "name": "Bekapcsol\u00e1skori viselked\u00e9s",
+            "power_on_behavior": {
+                "name": "Bekapcsol\u00e1si viselked\u00e9s",
                 "state": {
                     "last": "El\u0151z\u0151 \u00e1llapot",
                     "memory": "El\u0151z\u0151 \u00e1llapot",
@@ -498,6 +684,26 @@
                     "on": "Be",
                     "power_off": "Ki",
                     "power_on": "Be"
+                }
+            },
+            "pump_mode": {
+                "name": "\u00dczemm\u00f3d"
+            },
+            "quick_heat_temperature": {
+                "name": "Gyors meleg\u00edt\u00e9s h\u0151m\u00e9rs\u00e9klete",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "Felv\u00e9tel m\u00f3d",
+                "state": {
+                    "1": "Csak esem\u00e9nyek r\u00f6gz\u00edt\u00e9se",
+                    "2": "Folyamatos felv\u00e9tel"
                 }
             },
             "siren_mode": {
@@ -535,18 +741,18 @@
             "vacuum_mode": {
                 "name": "\u00dczemm\u00f3d",
                 "state": {
-                    "bow": "\u00cdv",
+                    "bow": "Cikcakk",
                     "chargego": "Dokkol\u00e1s",
-                    "left_bow": "\u00cdv balra",
+                    "left_bow": "Cikcakk balra",
                     "left_spiral": "Spir\u00e1l balra",
                     "mop": "Felmos\u00e1s",
                     "part": "R\u00e9sz",
-                    "partial_bow": "\u00cdv r\u00e9szben",
+                    "partial_bow": "R\u00e9szleges cikcakk",
                     "pick_zone": "Z\u00f3na kiv\u00e1laszt\u00e1s",
                     "point": "Pont",
-                    "pose": "P\u00f3z",
+                    "pose": "Kijel\u00f6lt pont",
                     "random": "V\u00e9letlenszer\u0171",
-                    "right_bow": "\u00cdv jobbra",
+                    "right_bow": "Cikcakk jobbra",
                     "right_spiral": "Spir\u00e1l jobbra",
                     "single": "Egyszeri",
                     "smart": "Okos",
@@ -568,7 +774,7 @@
                 "name": "Hanger\u0151"
             },
             "weather_delay": {
-                "name": "Id\u0151j\u00e1r\u00e1si k\u00e9s\u00e9s",
+                "name": "Id\u0151j\u00e1r\u00e1s miatti k\u00e9sleltet\u00e9s",
                 "state": {
                     "120h": "120 \u00f3ra",
                     "144h": "144 \u00f3ra",
@@ -577,7 +783,7 @@
                     "48h": "48 \u00f3ra",
                     "72h": "72 \u00f3ra",
                     "96h": "96 \u00f3ra",
-                    "cancel": "Megszak\u00edt\u00e1s"
+                    "cancel": "Nincs k\u00e9sleltet\u00e9s"
                 }
             }
         },
@@ -590,8 +796,8 @@
                 "state": {
                     "good": "J\u00f3",
                     "great": "Nagyszer\u0171",
-                    "mild": "Enyhe",
-                    "severe": "S\u00falyos"
+                    "mild": "Enyh\u00e9n szennyezett",
+                    "severe": "Er\u0151sen szennyezett"
                 }
             },
             "air_quality_index": {
@@ -609,7 +815,7 @@
                 "name": "Elem/Akku"
             },
             "battery_power": {
-                "name": "Akkumul\u00e1tor teljes\u00edtm\u00e9ny"
+                "name": "Akkumul\u00e1tor teljes\u00edtm\u00e9nye"
             },
             "battery_soc": {
                 "name": "Akkumul\u00e1tor t\u00f6lt\u00f6tts\u00e9g"
@@ -637,14 +843,36 @@
             "cat_weight": {
                 "name": "Macska s\u00falya"
             },
+            "charger_status": {
+                "name": "\u00c1llapot",
+                "state": {
+                    "charger_charging": "T\u00f6lt\u00e9s",
+                    "charger_end": "Befejez\u0151d\u00f6tt",
+                    "charger_fault": "Hiba",
+                    "charger_free": "T\u00e9tlen",
+                    "charger_free_fault": "Hiba k\u00e9szenl\u00e9ti \u00e1llapotban",
+                    "charger_insert": "Csatlakoztatva",
+                    "charger_pause": "Sz\u00fcnetel",
+                    "charger_wait": "V\u00e1rakoz\u00e1s"
+                }
+            },
             "cleaning_area": {
                 "name": "Takar\u00edt\u00e1si ter\u00fclet"
             },
             "cleaning_time": {
                 "name": "Takar\u00edt\u00e1si id\u0151"
             },
+            "coil_temperature": {
+                "name": "Tekercsh\u0151m\u00e9rs\u00e9klet"
+            },
+            "compressor_strength": {
+                "name": "Kompresszor teljes\u00edtm\u00e9nye"
+            },
             "concentration_carbon_dioxide": {
                 "name": "A sz\u00e9n-dioxid koncentr\u00e1ci\u00f3ja"
+            },
+            "countdown_end": {
+                "name": "Visszasz\u00e1ml\u00e1l\u00e1s v\u00e9ge"
             },
             "current": {
                 "name": "\u00c1ramer\u0151ss\u00e9g"
@@ -659,7 +887,10 @@
                 "name": "Harmatpont"
             },
             "duster_cloth_life": {
-                "name": "Porrongy \u00e9lettartam"
+                "name": "Felmos\u00f3 p\u00e1rna \u00e9lettartama"
+            },
+            "energy_today": {
+                "name": "Mai energia"
             },
             "excretion_time_day": {
                 "name": "\u00dcr\u00edt\u00e9si id\u0151tartam"
@@ -679,11 +910,25 @@
             "filter_utilization": {
                 "name": "Sz\u0171r\u0151 kihaszn\u00e1lts\u00e1g"
             },
+            "flow_temperature": {
+                "name": "El\u0151remen\u0151 h\u0151m\u00e9rs\u00e9klet"
+            },
+            "food_level": {
+                "name": "\u00c9lelemszint",
+                "state": {
+                    "full": "Tele",
+                    "lack": "\u00dcres",
+                    "less": "Alacsony"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehid"
             },
             "gas": {
                 "name": "G\u00e1z"
+            },
+            "heat_exchanger_temperature": {
+                "name": "H\u0151cser\u00e9l\u0151 h\u0151m\u00e9rs\u00e9klete"
             },
             "heat_index_temperature": {
                 "name": "H\u0151index"
@@ -703,8 +948,19 @@
             "indexed_temperature_external": {
                 "name": "M\u00e9r\u0151szonda h\u0151m\u00e9rs\u00e9klet csatorna {index}"
             },
+            "inlet_temperature": {
+                "name": "Bemeneti h\u0151m\u00e9rs\u00e9klet"
+            },
             "inverter_output_power": {
                 "name": "Inverter kimeneti teljes\u00edtm\u00e9ny"
+            },
+            "irrigation_status": {
+                "name": "\u00c1llapot",
+                "state": {
+                    "auto": "Automatikus",
+                    "idle": "T\u00e9tlen",
+                    "manual": "K\u00e9zi"
+                }
             },
             "last_amount": {
                 "name": "Legut\u00f3bbi mennyis\u00e9g"
@@ -712,23 +968,29 @@
             "last_operation_duration": {
                 "name": "Legut\u00f3bbi m\u0171velet id\u0151tartama"
             },
+            "last_watering_time": {
+                "name": "Utols\u00f3 \u00f6nt\u00f6z\u00e9s ideje"
+            },
+            "leakage_current": {
+                "name": "Sziv\u00e1rg\u00f3 \u00e1ram"
+            },
             "lifetime_battery_charge_energy": {
-                "name": "\u00c9lettartam akkumul\u00e1tor t\u00f6lt\u00e9si energia"
+                "name": "Akkumul\u00e1tor \u00f6sszes\u00edtett t\u00f6lt\u00e9si energi\u00e1ja"
             },
             "lifetime_battery_discharge_energy": {
-                "name": "\u00c9lettartam akkumul\u00e1tor kis\u00fct\u00e9si energia"
+                "name": "Akkumul\u00e1tor \u00f6sszes\u00edtett kis\u00fct\u00e9si energi\u00e1ja"
             },
             "lifetime_inverter_output_energy": {
-                "name": "\u00c9lettartam inverter kimeneti energia"
+                "name": "Inverter \u00f6sszes\u00edtett kimeneti energi\u00e1ja"
             },
             "lifetime_offgrid_port_energy": {
-                "name": "\u00c9lettartam h\u00e1l\u00f3zatf\u00fcggetlen port energia"
+                "name": "Sziget\u00fczemi port \u00f6sszes\u00edtett energi\u00e1ja"
             },
             "lifetime_pv_energy": {
-                "name": "\u00c9lettartam napelemes energia"
+                "name": "\u00d6sszes\u00edtett napelemes energia"
             },
             "liquid_depth": {
-                "name": "Folyad\u00e9kszint"
+                "name": "Folyad\u00e9km\u00e9lys\u00e9g"
             },
             "liquid_level": {
                 "name": "Folyad\u00e9kszint"
@@ -744,6 +1006,16 @@
             "luminosity": {
                 "name": "Vil\u00e1goss\u00e1g"
             },
+            "meter_status": {
+                "name": "\u00c1llapot",
+                "state": {
+                    "close": "Z\u00e1rva",
+                    "idle": "T\u00e9tlen",
+                    "monitor": "Figyel\u00e9s",
+                    "warning": "Figyelmeztet\u00e9s",
+                    "working": "M\u0171k\u00f6dik"
+                }
+            },
             "methane": {
                 "name": "Met\u00e1n"
             },
@@ -756,32 +1028,68 @@
                     "work": "M\u0171k\u00f6dik"
                 }
             },
+            "outlet_temperature": {
+                "name": "Kimeneti h\u0151m\u00e9rs\u00e9klet"
+            },
+            "outside_temperature": {
+                "name": "K\u00fcls\u0151 h\u0151m\u00e9rs\u00e9klet"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Redoxpotenci\u00e1l"
+            },
+            "phase_a_apparent_power": {
+                "name": "A-f\u00e1zis l\u00e1tsz\u00f3lagos teljes\u00edtm\u00e9nye"
+            },
             "phase_a_current": {
-                "name": "\"A\" f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
+                "name": "A-f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
             },
             "phase_a_power": {
-                "name": "\"A\" f\u00e1zis teljes\u00edtm\u00e9ny"
+                "name": "A-f\u00e1zis teljes\u00edtm\u00e9ny"
+            },
+            "phase_a_power_factor": {
+                "name": "A-f\u00e1zis teljes\u00edtm\u00e9nyt\u00e9nyez\u0151je"
+            },
+            "phase_a_reactive_power": {
+                "name": "A-f\u00e1zis medd\u0151 teljes\u00edtm\u00e9nye"
             },
             "phase_a_voltage": {
-                "name": "\"A\" f\u00e1zis fesz\u00fclts\u00e9g"
+                "name": "A-f\u00e1zis fesz\u00fclts\u00e9g"
+            },
+            "phase_b_apparent_power": {
+                "name": "B-f\u00e1zis l\u00e1tsz\u00f3lagos teljes\u00edtm\u00e9nye"
             },
             "phase_b_current": {
-                "name": "\"B\" f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
+                "name": "B-f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
             },
             "phase_b_power": {
-                "name": "\"B\" f\u00e1zis teljes\u00edtm\u00e9ny"
+                "name": "B-f\u00e1zis teljes\u00edtm\u00e9ny"
+            },
+            "phase_b_power_factor": {
+                "name": "B-f\u00e1zis teljes\u00edtm\u00e9nyt\u00e9nyez\u0151je"
+            },
+            "phase_b_reactive_power": {
+                "name": "B-f\u00e1zis medd\u0151 teljes\u00edtm\u00e9nye"
             },
             "phase_b_voltage": {
-                "name": "\"B\" f\u00e1zis fesz\u00fclts\u00e9g"
+                "name": "B-f\u00e1zis fesz\u00fclts\u00e9g"
+            },
+            "phase_c_apparent_power": {
+                "name": "C-f\u00e1zis l\u00e1tsz\u00f3lagos teljes\u00edtm\u00e9nye"
             },
             "phase_c_current": {
-                "name": "\"C\" f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
+                "name": "C-f\u00e1zis \u00e1ramer\u0151ss\u00e9g"
             },
             "phase_c_power": {
-                "name": "\"C\" f\u00e1zis teljes\u00edtm\u00e9ny"
+                "name": "C-f\u00e1zis teljes\u00edtm\u00e9ny"
+            },
+            "phase_c_power_factor": {
+                "name": "C-f\u00e1zis teljes\u00edtm\u00e9nyt\u00e9nyez\u0151je"
+            },
+            "phase_c_reactive_power": {
+                "name": "C-f\u00e1zis medd\u0151 teljes\u00edtm\u00e9nye"
             },
             "phase_c_voltage": {
-                "name": "\"C\" f\u00e1zis fesz\u00fclts\u00e9g"
+                "name": "C-f\u00e1zis fesz\u00fclts\u00e9g"
             },
             "pm1": {
                 "name": "Sz\u00e1ll\u00f3 por 1 \u03bcm"
@@ -801,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Mai \u00f6sszes csapad\u00e9k"
             },
+            "pump_speed": {
+                "name": "Sebess\u00e9g"
+            },
             "pump_time": {
                 "name": "V\u00edzkeringet\u0151 szivatty\u00fa id\u0151tartama"
             },
             "pv_channel_power": {
                 "name": "Napelemes csatorna {index} teljes\u00edtm\u00e9ny"
             },
+            "reactive_power": {
+                "name": "Medd\u0151 teljes\u00edtm\u00e9ny"
+            },
             "remaining_time": {
                 "name": "H\u00e1tral\u00e9v\u0151 id\u0151"
             },
             "rolling_brush_life": {
                 "name": "G\u00f6rg\u0151kefe \u00e9lettartam"
+            },
+            "session_energy": {
+                "name": "Aktu\u00e1lis t\u00f6lt\u00e9s energi\u00e1ja"
             },
             "side_brush_life": {
                 "name": "Oldalkefe \u00e9lettartam"
@@ -830,7 +1147,7 @@
                     "reserve_2": "2. tartal\u00e9k",
                     "reserve_3": "3. tartal\u00e9k",
                     "standby": "K\u00e9szenl\u00e9tben",
-                    "warm": "H\u0151megtart\u00e1s"
+                    "warm": "Melegen tart\u00e1s"
                 }
             },
             "status": {
@@ -846,7 +1163,7 @@
                 "name": "Szonda h\u0151m\u00e9rs\u00e9klete"
             },
             "total_absorption_particles": {
-                "name": "A r\u00e9szecsk\u00e9k teljes felsz\u00edv\u00f3d\u00e1sa"
+                "name": "\u00d6sszes kisz\u0171rt r\u00e9szecske"
             },
             "total_cleaning_area": {
                 "name": "Teljes takar\u00edt\u00e1si ter\u00fclet"
@@ -855,7 +1172,7 @@
                 "name": "Teljes takar\u00edt\u00e1si id\u0151"
             },
             "total_cleaning_times": {
-                "name": "Teljes takar\u00edt\u00e1si id\u0151"
+                "name": "Takar\u00edt\u00e1sok sz\u00e1ma"
             },
             "total_dissolved_solids": {
                 "name": "\u00d6sszes oldott anyag"
@@ -904,8 +1221,14 @@
                     "level_3": "Tele"
                 }
             },
+            "water_once": {
+                "name": "Legut\u00f3bbi v\u00edzhaszn\u00e1lat"
+            },
             "water_time": {
                 "name": "V\u00edzhaszn\u00e1lat id\u0151tartama"
+            },
+            "water_total": {
+                "name": "Teljes v\u00edzfogyaszt\u00e1s"
             },
             "wind_chill_index_temperature": {
                 "name": "Sz\u00e9lh\u0171t\u00e9si index"
@@ -914,7 +1237,15 @@
                 "name": "Sz\u00e9lir\u00e1ny"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Szir\u00e9na"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Riaszt\u00e1si push-\u00e9rtes\u00edt\u00e9sek"
+            },
             "anion": {
                 "name": "Anion"
             },
@@ -923,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Automatikus tiszt\u00edt\u00e1s"
+            },
+            "auto_siren": {
+                "name": "Automatikus szir\u00e9na"
             },
             "battery_lock": {
                 "name": "Akkumul\u00e1tor z\u00e1r"
@@ -937,7 +1271,10 @@
                 "name": "Fert\u0151tlen\u00edt\u00e9s"
             },
             "do_not_disturb": {
-                "name": "Ne zavarj"
+                "name": "Ne zavarjanak"
+            },
+            "eco_mode": {
+                "name": "\u00d6ko m\u00f3d"
             },
             "energy_saving": {
                 "name": "Energiatakar\u00e9kos"
@@ -949,22 +1286,19 @@
                 "name": "Sz\u0171r\u0151 vissza\u00e1ll\u00edt\u00e1s"
             },
             "flip": {
-                "name": "\u00c1tford\u00edt"
+                "name": "K\u00e9p megford\u00edt\u00e1sa"
             },
             "frost_protection": {
                 "name": "Fagyv\u00e9delem"
             },
             "heat_preservation": {
-                "name": "H\u0151megtart\u00e1s"
+                "name": "Melegen tart\u00e1s"
             },
             "humidification": {
                 "name": "P\u00e1r\u00e1s\u00edt\u00e1s"
             },
             "indexed_alarm": {
                 "name": "{index}. riaszt\u00e1s"
-            },
-            "indexed_socket": {
-                "name": "{index}. aljzat"
             },
             "indexed_switch": {
                 "name": "{index}. kapcsol\u00f3"
@@ -975,8 +1309,14 @@
             "ionizer": {
                 "name": "Ioniz\u00e1l\u00f3"
             },
+            "keypad_sound": {
+                "name": "Billenty\u0171zet hangja"
+            },
             "motion_alarm": {
                 "name": "Mozg\u00e1sriaszt\u00e1s"
+            },
+            "motion_detection_zone": {
+                "name": "Mozg\u00e1s\u00e9rz\u00e9kel\u00e9si z\u00f3na haszn\u00e1lata"
             },
             "motion_recording": {
                 "name": "Mozg\u00e1sr\u00f6gz\u00edt\u00e9s"
@@ -988,7 +1328,7 @@
                 "name": "Zene"
             },
             "mute": {
-                "name": "N\u00e9m\u0142t\u00e1s"
+                "name": "N\u00e9m\u00edt\u00e1s"
             },
             "mute_voice": {
                 "name": "Hang n\u00e9m\u00edt\u00e1s"
@@ -1042,7 +1382,7 @@
                 "name": "Szund\u00edt\u00e1s"
             },
             "socket": {
-                "name": "Csatlakoz\u00f3"
+                "name": "Aljzat"
             },
             "sound": {
                 "name": "Hang"
@@ -1085,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Szelep {index}"
-            },
             "valve": {
                 "name": "Szelep"
             }
@@ -1095,13 +1432,108 @@
     },
     "exceptions": {
         "action_dpcode_not_found": {
-            "message": "A m\u0171velet nem hajthat\u00f3 v\u00e9gre, mivel az eszk\u00f6z nem biztos\u00edtja a megfelel\u0151 funkci\u00f3kulcsot (a k\u00f6vetkez\u0151k egyike v\u00e1rt: {expected} a k\u00f6vetkez\u0151kb\u0151l: {available})."
+            "message": "A m\u0171velet nem hajthat\u00f3 v\u00e9gre, mert az eszk\u00f6z nem biztos\u00edt megfelel\u0151 funkci\u00f3k\u00f3dot (v\u00e1rt \u00e9rt\u00e9kek: {expected}, el\u00e9rhet\u0151k: {available})."
+        },
+        "cannot_connect": {
+            "message": "Nem siker\u00fclt csatlakozni a Tuya felh\u0151h\u00f6z."
+        },
+        "command_not_accepted": {
+            "message": "A Tuya felh\u0151 nem fogadja el ezt a parancsot vagy \u00e9rt\u00e9ket enn\u00e9l az eszk\u00f6zn\u00e9l (hibak\u00f3d: {code})."
+        },
+        "command_rate_limited": {
+            "message": "A Tuya felh\u0151 korl\u00e1tozza a k\u00e9r\u00e9seket, pr\u00f3b\u00e1lja \u00fajra k\u00e9s\u0151bb."
+        },
+        "command_rejected": {
+            "message": "A Tuya felh\u0151 elutas\u00edtotta a parancsot."
+        },
+        "command_rejected_with_reason": {
+            "message": "A Tuya felh\u0151 elutas\u00edtotta a parancsot (hibak\u00f3d: {code})."
+        },
+        "command_sign_invalid": {
+            "message": "A Tuya felh\u0151 elutas\u00edtotta a parancsot, mert a k\u00e9r\u00e9s al\u00e1\u00edr\u00e1sa \u00e9rv\u00e9nytelen."
+        },
+        "device_not_found": {
+            "message": "A(z) {device_id} azonos\u00edt\u00f3j\u00fa adagol\u00f3 nem tal\u00e1lhat\u00f3."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "A(z) {device_id} azonos\u00edt\u00f3j\u00fa adagol\u00f3 nem t\u00e1mogatja az \u00e9tkez\u00e9si terv funkci\u00f3t."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "A(z) {device_id} azonos\u00edt\u00f3j\u00fa adagol\u00f3 nem t\u00e1mogatja az \u00e9tkez\u00e9si terv \u00e1llapot\u00e1t."
+        },
+        "device_not_tuya_device": {
+            "message": "A(z) {device_id} azonos\u00edt\u00f3j\u00fa eszk\u00f6z nem Tuya adagol\u00f3."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Az \u00e9tkez\u00e9si terv adatai nem dolgozhat\u00f3k fel."
+        },
+        "send_command_failed": {
+            "message": "Nem siker\u00fclt elk\u00fcldeni a parancsot a Tuya felh\u0151nek."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
-            "description": "A Tuya entit\u00e1s `{entity}` elavult, egy \u00faj szelep entit\u00e1s v\u00e1ltotta fel.\nK\u00e9rj\u00fck, friss\u00edtse az ir\u00e1ny\u00edt\u00f3pultokat, automatiz\u00e1l\u00e1sokat \u00e9s szkripteket, tiltsa le a `{entity}` entit\u00e1st \u00e9s t\u00f6ltse \u00fajra az integr\u00e1ci\u00f3t/ind\u00edtsa \u00fajra a Home Assistantot a probl\u00e9ma megold\u00e1s\u00e1hoz.",
+            "description": "A Tuya entit\u00e1s `{entity}` elavult, egy \u00faj szelep entit\u00e1s v\u00e1ltotta fel.\nK\u00e9rj\u00fck, friss\u00edtse az ir\u00e1ny\u00edt\u00f3pultokat, automatizmusokat \u00e9s szkripteket, tiltsa le a `{entity}` entit\u00e1st \u00e9s t\u00f6ltse \u00fajra az integr\u00e1ci\u00f3t/ind\u00edtsa \u00fajra a Home Assistantot a probl\u00e9ma megold\u00e1s\u00e1hoz.",
             "title": "{name} elavult"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "P\u00e9ntek",
+                "monday": "H\u00e9tf\u0151",
+                "saturday": "Szombat",
+                "sunday": "Vas\u00e1rnap",
+                "thursday": "Cs\u00fct\u00f6rt\u00f6k",
+                "tuesday": "Kedd",
+                "wednesday": "Szerda"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Az \u00e9tkez\u00e9si terv napjai a h\u00e9ten.",
+                    "name": "Napok"
+                },
+                "enabled": {
+                    "description": "Megadja, hogy az \u00e9tkez\u00e9si terv enged\u00e9lyezve van-e.",
+                    "name": "Enged\u00e9lyezve"
+                },
+                "portion": {
+                    "description": "Mennyis\u00e9g grammban",
+                    "name": "Adag"
+                },
+                "time": {
+                    "description": "Az \u00e9tkez\u00e9s id\u0151pontja.",
+                    "name": "Id\u0151pont"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Lek\u00e9ri az \u00e9tkez\u00e9si tervet egy Tuya adagol\u00f3b\u00f3l.",
+            "fields": {
+                "device_id": {
+                    "description": "A Tuya adagol\u00f3.",
+                    "name": "Eszk\u00f6z"
+                }
+            },
+            "name": "Adagol\u00f3 \u00e9tkez\u00e9si terv\u00e9nek lek\u00e9r\u00e9se"
+        },
+        "set_feeder_meal_plan": {
+            "description": "\u00c9tkez\u00e9si tervet \u00e1ll\u00edt be egy Tuya adagol\u00f3n.",
+            "fields": {
+                "device_id": {
+                    "description": "A Tuya adagol\u00f3.",
+                    "name": "Eszk\u00f6z"
+                },
+                "meal_plan": {
+                    "description": "A be\u00e1ll\u00edtand\u00f3 \u00e9tkez\u00e9si terv adatai.",
+                    "name": "\u00c9tkez\u00e9si terv"
+                }
+            },
+            "name": "Adagol\u00f3 \u00e9tkez\u00e9si terv\u00e9nek be\u00e1ll\u00edt\u00e1sa"
         }
     }
 }

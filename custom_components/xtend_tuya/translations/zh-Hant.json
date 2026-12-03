@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "\u91cd\u65b0\u8a8d\u8b49\u6210\u529f"
-        },
         "error": {
             "invalid_auth": "\u8eab\u4efd\u9a57\u8b49\u7121\u6548",
             "login_error": "\u767b\u5165\u932f\u8aa4 ({code})\uff1a{msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Smart Life \u6216 Tuya Smart \u5e33\u865f\u9700\u8981\u91cd\u65b0\u9a57\u8b49\u3002\n\n\u9078\u64c7**\u50b3\u9001**\u4ee5\u53d6\u5f97\u53ef\u4f9b\u61c9\u7528\u7a0b\u5f0f\u6383\u63cf\u7684 QR \u78bc\u3002",
+                "title": "{name} \u8a8d\u8b49\u5df2\u904e\u671f"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "User Code"
@@ -15,6 +16,9 @@
                 "description": "Tuya \u6574\u5408\u4f7f\u7528\u4e86\u6539\u9032\u7684\u767b\u5165\u65b9\u6cd5\u3002\u9700\u8981\u91cd\u65b0\u9a57\u8b49\u60a8\u7684 Smart Life \u6216 Tuya Smart \u5e33\u865f\uff0c\u9700\u8981\u8f38\u5165\u4f7f\u7528\u8005\u4ee3\u78bc\u3002\n\n\u53ef\u4ee5\u65bc Smart Life \u61c9\u7528\u7a0b\u5f0f\u6216 Tuya Smart \u61c9\u7528\u7a0b\u5f0f\u7684**\u8a2d\u5b9a** > **\u5e33\u865f\u8207\u5b89\u5168**\u756b\u9762\u4e2d\u627e\u5230\u6b64\u4ee3\u78bc\uff0c\u4e26\u5728 **User Code** \u6b04\u4f4d\u4e2d\u8f38\u5165\u6240\u986f\u793a\u7684\u4ee3\u78bc\u3002\u4f7f\u7528\u8005\u4ee3\u78bc\u5340\u5206\u5927\u5c0f\u5beb\uff0c\u8acb\u78ba\u8a8d\u5b8c\u5168\u6309\u7167\u61c9\u7528\u7a0b\u5f0f\u4e2d\u6240\u986f\u793a\u7684\u5167\u5bb9\u9032\u884c\u8f38\u5165\u3002"
             },
             "scan": {
+                "data": {
+                    "QR": "QR \u78bc"
+                },
                 "description": "\u4f7f\u7528 Smart Life \u61c9\u7528\u7a0b\u5f0f\u6216 Tuya Smart \u61c9\u7528\u7a0b\u5f0f\u6383\u63cf\u4ee5\u4e0b\u7684 QR \u78bc\u4ee5\u5b8c\u6210\u767b\u5165\uff1a\n\n\u5728\u61c9\u7528\u7a0b\u5f0f\u4e2d\u5b8c\u6210\u6b64\u6b65\u9a5f\u5f8c\uff0c\u7e7c\u7e8c\u9032\u884c\u4e0b\u4e00\u6b65\u3002"
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "\u983b\u9053 {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "\u6b20\u8cbb\u505c\u96fb"
+            },
             "bag_full": {
                 "name": "\u96c6\u5875\u888b\u5df2\u6eff"
+            },
+            "battery_alarm": {
+                "name": "\u96fb\u6c60\u8b66\u5831"
             },
             "carbon_dioxide": {
                 "name": "\u4e8c\u6c27\u5316\u78b3"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "\u4e00\u6c27\u5316\u78b3"
             },
+            "coil_freeze": {
+                "name": "\u7dda\u5708\u7d50\u51b0\uff0f\u9664\u971c"
+            },
+            "cover_alarm": {
+                "name": "\u9580\u7c3e\u8b66\u5831"
+            },
             "cover_off": {
                 "name": "\u9580\u7c3e\u95dc\u9589"
+            },
+            "current_unbalance": {
+                "name": "\u96fb\u6d41\u4e0d\u5e73\u8861"
             },
             "defrost": {
                 "name": "\u9664\u971c"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "\u4e0b\u964d"
             },
+            "fall": {
+                "name": "\u843d\u4e0b"
+            },
+            "feed_blocked": {
+                "name": "\u9935\u98df\u963b\u585e"
+            },
             "feeding": {
                 "name": "\u9935\u98df"
+            },
+            "filter_cleaning": {
+                "name": "\u904e\u6ffe\u5668\u6e05\u6f54"
+            },
+            "fire": {
+                "name": "\u706b\u8b66"
+            },
+            "food_stuck": {
+                "name": "\u98df\u7269\u5361\u4f4f"
             },
             "formaldehyde": {
                 "name": "\u7532\u919b"
             },
+            "high_power": {
+                "name": "\u9ad8\u529f\u7387"
+            },
+            "high_temp": {
+                "name": "\u9ad8\u6eab"
+            },
+            "high_temperature_early_warning": {
+                "name": "\u9ad8\u6eab\u9810\u8b66"
+            },
+            "leakage_current_alarm": {
+                "name": "\u6f0f\u96fb\u6d41\u8b66\u5831"
+            },
+            "leakage_current_early_warning": {
+                "name": "\u6f0f\u96fb\u6d41\u9810\u8b66"
+            },
+            "low_credit": {
+                "name": "\u9ede\u6578\u4e0d\u8db3"
+            },
+            "low_humidity": {
+                "name": "\u4f4e\u6fd5\u5ea6"
+            },
+            "low_temp": {
+                "name": "\u4f4e\u6eab"
+            },
+            "magnetic_interference": {
+                "name": "\u78c1\u5834\u5e72\u64fe"
+            },
+            "meter_hardware_alarm": {
+                "name": "\u96fb\u8868\u786c\u9ad4\u8b66\u5831"
+            },
             "methane": {
                 "name": "\u7532\u70f7"
+            },
+            "motor_fault": {
+                "name": "\u99ac\u9054\u6545\u969c"
+            },
+            "no_credit": {
+                "name": "\u7121\u9ede\u6578"
+            },
+            "overcurrent": {
+                "name": "\u904e\u96fb\u6d41"
+            },
+            "overcurrent_early_warning": {
+                "name": "\u904e\u96fb\u6d41\u9810\u8b66"
+            },
+            "overload": {
+                "name": "\u904e\u8f09"
+            },
+            "overpower": {
+                "name": "\u904e\u529f\u7387"
+            },
+            "overpower_early_warning": {
+                "name": "\u904e\u8f09\u9810\u8b66"
+            },
+            "overvoltage": {
+                "name": "\u904e\u96fb\u58d3"
+            },
+            "overvoltage_early_warning": {
+                "name": "\u904e\u58d3\u9810\u8b66"
+            },
+            "phase_a_overpower": {
+                "name": "\u76f8\u4f4d A \u529f\u7387\u904e\u9ad8"
+            },
+            "phase_a_underpower": {
+                "name": "\u76f8\u4f4d A \u529f\u7387\u4e0d\u8db3"
+            },
+            "phase_b_overpower": {
+                "name": "\u76f8\u4f4d B \u529f\u7387\u904e\u9ad8"
+            },
+            "phase_b_underpower": {
+                "name": "\u76f8\u4f4d B \u529f\u7387\u4e0d\u8db3"
+            },
+            "phase_c_overpower": {
+                "name": "\u76f8\u4f4d C \u529f\u7387\u904e\u9ad8"
+            },
+            "phase_c_underpower": {
+                "name": "\u76f8\u4f4d C \u529f\u7387\u4e0d\u8db3"
+            },
+            "phase_loss": {
+                "name": "\u7f3a\u76f8"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "\u529f\u7387\u56e0\u6578\u7570\u5e38"
+            },
+            "power_outage": {
+                "name": "\u505c\u96fb"
+            },
             "pressure": {
                 "name": "\u58d3\u529b"
+            },
+            "self_test": {
+                "name": "\u81ea\u6211\u6aa2\u6e2c"
+            },
+            "short_circuit": {
+                "name": "\u77ed\u8def"
+            },
+            "surge": {
+                "name": "\u6e67\u73fe"
             },
             "tankfull": {
                 "name": "\u6c34\u69fd\u5df2\u6eff"
             },
+            "temp_error": {
+                "name": "\u6eab\u5ea6\u932f\u8aa4"
+            },
+            "temperature_difference": {
+                "name": "\u6eab\u5dee\u6545\u969c"
+            },
+            "terminal_alarm": {
+                "name": "\u7d42\u7aef\u8b66\u5831"
+            },
             "tilt": {
                 "name": "\u50be\u659c"
+            },
+            "total_overpower": {
+                "name": "\u7e3d\u8d85\u529f\u7387"
+            },
+            "total_underpower": {
+                "name": "\u7e3d\u4f4e\u529f\u7387"
+            },
+            "undervoltage": {
+                "name": "\u4f4e\u96fb\u58d3"
+            },
+            "undervoltage_early_warning": {
+                "name": "\u6b20\u58d3\u9810\u8b66"
             },
             "valve": {
                 "name": "\u95a5\u9580"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "\u96fb\u6c60\u5099\u7528\u5132\u5099"
             },
+            "charging_current": {
+                "name": "\u5145\u96fb\u96fb\u6d41"
+            },
             "cloud_recipe": {
                 "name": "\u96f2\u7aef\u98df\u8b5c"
             },
@@ -193,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "\u4fdd\u6eab\u6642\u9593"
             },
+            "height": {
+                "name": "\u9ad8\u5ea6"
+            },
             "indexed_cook_temperature": {
                 "name": "\u70f9\u716e\u6eab\u5ea6 {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "\u704c\u6e89\u6301\u7e8c\u6642\u9593 {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "\u6700\u9ad8\u4eae\u5ea6 {index}"
@@ -213,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "\u9006\u8b8a\u5668\u8f38\u51fa\u529f\u7387\u9650\u5236"
+            },
+            "irrigation_duration": {
+                "name": "\u704c\u6e89\u6301\u7e8c\u6642\u9593"
             },
             "maximum_brightness": {
                 "name": "\u6700\u9ad8\u4eae\u5ea6"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "\u7c89\u672b"
             },
+            "power_warning_threshold": {
+                "name": "\u96fb\u6e90\u8b66\u544a\u81e8\u754c\u503c"
+            },
             "sensitivity": {
                 "name": "\u9748\u654f\u5ea6"
             },
             "siren_duration": {
                 "name": "\u8b66\u5831\u6301\u7e8c\u6642\u9593"
+            },
+            "speed": {
+                "name": "\u901f\u5ea6"
             },
             "target_dis_closest": {
                 "name": "\u6700\u8fd1\u76ee\u6a19\u8ddd\u96e2"
@@ -256,6 +421,15 @@
             "time": {
                 "name": "\u6642\u9593"
             },
+            "video_brightness": {
+                "name": "\u5f71\u7247\u4eae\u5ea6"
+            },
+            "video_contrast": {
+                "name": "\u5f71\u7247\u5c0d\u6bd4\u5ea6"
+            },
+            "video_sharpness": {
+                "name": "\u5f71\u7247\u6e05\u6670\u5ea6"
+            },
             "voice_times": {
                 "name": "\u8a9e\u97f3\u6642\u9593"
             },
@@ -270,7 +444,7 @@
             "basic_anti_flicker": {
                 "name": "\u9632\u9583\u720d",
                 "state": {
-                    "0": "\u5df2\u95dc\u9589",
+                    "0": "\u5df2\u505c\u7528",
                     "1": "50 Hz",
                     "2": "60 Hz"
                 }
@@ -300,6 +474,15 @@
             },
             "brightness": {
                 "name": "\u4eae\u5ea6"
+            },
+            "charger_work_mode": {
+                "name": "\u5145\u96fb\u6a21\u5f0f",
+                "state": {
+                    "charge_energy": "\u4f9d\u96fb\u91cf\u8a08\u8cbb",
+                    "charge_now": "\u7acb\u5373\u5145\u96fb",
+                    "charge_pct": "\u4f9d\u767e\u5206\u6bd4\u8a08\u8cbb",
+                    "charge_schedule": "\u5df2\u6392\u7a0b"
+                }
             },
             "concentration": {
                 "name": "\u6fc3\u5ea6"
@@ -445,6 +628,15 @@
                     "1": "\u6301\u7e8c\u5de5\u4f5c\u6a21\u5f0f"
                 }
             },
+            "kettle_work_mode": {
+                "name": "\u5de5\u4f5c\u6a21\u5f0f",
+                "state": {
+                    "boiling_quick": "\u5feb\u901f\u716e\u6cb8",
+                    "setting_quick": "\u5feb\u901f\u52a0\u71b1",
+                    "temp_boiling": "\u716e\u6cb8\u4e26\u4fdd\u6eab",
+                    "temp_setting": "\u52a0\u71b1\u4e26\u4fdd\u6eab"
+                }
+            },
             "led_type": {
                 "name": "\u71c8\u5149\u4f86\u6e90\u985e\u578b",
                 "state": {
@@ -457,6 +649,7 @@
                 "name": "\u6307\u793a\u71c8\u6a21\u5f0f",
                 "state": {
                     "none": "\u95dc\u9589",
+                    "on": "\u958b\u555f",
                     "pos": "\u6307\u793a\u53cd\u8f49\u958b\u95dc\u72c0\u614b",
                     "relay": "\u6307\u793a\u958b\u95dc\u958b\u555f/\u95dc\u9589\u72c0\u614b"
                 }
@@ -482,15 +675,8 @@
                     "smart": "\u667a\u80fd"
                 }
             },
-            "record_mode": {
-                "name": "\u9304\u88fd\u6a21\u5f0f",
-                "state": {
-                    "1": "\u50c5\u8a18\u9304\u4e8b\u4ef6",
-                    "2": "\u6301\u7e8c\u7d00\u9304"
-                }
-            },
-            "relay_status": {
-                "name": "\u555f\u52d5\u6642\u7684\u901a\u96fb\u884c\u70ba",
+            "power_on_behavior": {
+                "name": "\u958b\u6a5f\u884c\u70ba",
                 "state": {
                     "last": "\u5148\u524d\u72c0\u614b",
                     "memory": "\u5148\u524d\u72c0\u614b",
@@ -498,6 +684,26 @@
                     "on": "\u958b\u555f",
                     "power_off": "\u95dc\u9589",
                     "power_on": "\u958b\u555f"
+                }
+            },
+            "pump_mode": {
+                "name": "\u6a21\u5f0f"
+            },
+            "quick_heat_temperature": {
+                "name": "\u5feb\u901f\u52a0\u71b1\u6eab\u5ea6",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "\u9304\u88fd\u6a21\u5f0f",
+                "state": {
+                    "1": "\u50c5\u8a18\u9304\u4e8b\u4ef6",
+                    "2": "\u6301\u7e8c\u7d00\u9304"
                 }
             },
             "siren_mode": {
@@ -637,14 +843,36 @@
             "cat_weight": {
                 "name": "\u8c93\u9ad4\u91cd"
             },
+            "charger_status": {
+                "name": "\u72c0\u614b",
+                "state": {
+                    "charger_charging": "\u5145\u96fb\u4e2d",
+                    "charger_end": "\u5b8c\u6210",
+                    "charger_fault": "\u6545\u969c",
+                    "charger_free": "\u5f85\u547d",
+                    "charger_free_fault": "\u9592\u7f6e\u6642\u767c\u751f\u6545\u969c",
+                    "charger_insert": "\u5df2\u63d2\u5165",
+                    "charger_pause": "\u5df2\u66ab\u505c",
+                    "charger_wait": "\u7b49\u5f85\u4e2d"
+                }
+            },
             "cleaning_area": {
                 "name": "\u6e05\u6383\u5340\u57df"
             },
             "cleaning_time": {
                 "name": "\u6e05\u6383\u6642\u9593"
             },
+            "coil_temperature": {
+                "name": "\u7dda\u5708\u6eab\u5ea6"
+            },
+            "compressor_strength": {
+                "name": "\u58d3\u7e2e\u6a5f\u5f37\u5ea6"
+            },
             "concentration_carbon_dioxide": {
                 "name": "\u4e8c\u6c27\u5316\u78b3\u6fc3\u5ea6"
+            },
+            "countdown_end": {
+                "name": "\u5012\u6578\u7d50\u675f"
             },
             "current": {
                 "name": "\u96fb\u6d41"
@@ -660,6 +888,9 @@
             },
             "duster_cloth_life": {
                 "name": "\u9664\u5875\u5e03\u58fd\u547d"
+            },
+            "energy_today": {
+                "name": "\u672c\u65e5\u80fd\u6e90"
             },
             "excretion_time_day": {
                 "name": "\u6392\u6c23\u6301\u7e8c\u6642\u9593"
@@ -679,11 +910,25 @@
             "filter_utilization": {
                 "name": "\u904e\u6ffe\u5668\u4f7f\u7528\u60c5\u6cc1"
             },
+            "flow_temperature": {
+                "name": "\u6d41\u52d5\u6eab\u5ea6"
+            },
+            "food_level": {
+                "name": "\u98df\u7269\u91cf",
+                "state": {
+                    "full": "\u5168\u6eff",
+                    "lack": "\u7a7a\u767d",
+                    "less": "\u4f4e"
+                }
+            },
             "formaldehyde": {
                 "name": "\u7532\u919b"
             },
             "gas": {
                 "name": "\u74e6\u65af"
+            },
+            "heat_exchanger_temperature": {
+                "name": "\u71b1\u4ea4\u63db\u5668\u6eab\u5ea6"
             },
             "heat_index_temperature": {
                 "name": "\u9177\u71b1\u6307\u6578"
@@ -703,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "\u63a2\u982d\u6eab\u5ea6\u983b\u9053 {index}"
             },
+            "inlet_temperature": {
+                "name": "\u9032\u6c34\u6eab\u5ea6"
+            },
             "inverter_output_power": {
                 "name": "\u9006\u8b8a\u5668\u8f38\u51fa\u529f\u7387"
+            },
+            "irrigation_status": {
+                "name": "\u72c0\u614b",
+                "state": {
+                    "auto": "\u81ea\u52d5",
+                    "idle": "\u5f85\u547d",
+                    "manual": "\u624b\u52d5"
+                }
             },
             "last_amount": {
                 "name": "\u6700\u5f8c\u91cf"
             },
             "last_operation_duration": {
                 "name": "\u6700\u5f8c\u4e00\u6b21\u64cd\u4f5c\u6301\u7e8c\u6642\u9593"
+            },
+            "last_watering_time": {
+                "name": "\u4e0a\u6b21\u6f86\u6c34\u6642\u9593"
+            },
+            "leakage_current": {
+                "name": "\u6f0f\u96fb\u6d41"
             },
             "lifetime_battery_charge_energy": {
                 "name": "\u5168\u671f\u5145\u96fb\u96fb\u6c60\u80fd\u6e90"
@@ -744,6 +1006,16 @@
             "luminosity": {
                 "name": "\u4eae\u5ea6"
             },
+            "meter_status": {
+                "name": "\u72c0\u614b",
+                "state": {
+                    "close": "\u95dc\u9589",
+                    "idle": "\u5f85\u547d",
+                    "monitor": "\u76e3\u63a7",
+                    "warning": "\u8b66\u544a",
+                    "working": "\u5de5\u4f5c\u4e2d"
+                }
+            },
             "methane": {
                 "name": "\u7532\u70f7"
             },
@@ -756,14 +1028,35 @@
                     "work": "\u5de5\u4f5c\u4e2d"
                 }
             },
+            "outlet_temperature": {
+                "name": "\u51fa\u6c34\u6eab\u5ea6"
+            },
+            "outside_temperature": {
+                "name": "\u5916\u90e8\u6eab\u5ea6"
+            },
+            "oxydo_reduction_potential": {
+                "name": "\u6c27\u5316\u9084\u539f\u96fb\u4f4d"
+            },
+            "phase_a_apparent_power": {
+                "name": "A \u76f8\u8996\u5728\u529f\u7387"
+            },
             "phase_a_current": {
                 "name": "\u76f8\u4f4d A \u96fb\u6d41"
             },
             "phase_a_power": {
                 "name": "\u76f8\u4f4d A \u529f\u7387"
             },
+            "phase_a_power_factor": {
+                "name": "A \u76f8\u529f\u7387\u56e0\u6578"
+            },
+            "phase_a_reactive_power": {
+                "name": "A \u76f8\u7121\u529f\u529f\u7387"
+            },
             "phase_a_voltage": {
                 "name": "\u76f8\u4f4d A \u96fb\u58d3"
+            },
+            "phase_b_apparent_power": {
+                "name": "B \u76f8\u8996\u5728\u529f\u7387"
             },
             "phase_b_current": {
                 "name": "\u76f8\u4f4d B \u96fb\u6d41"
@@ -771,14 +1064,29 @@
             "phase_b_power": {
                 "name": "\u76f8\u4f4d B \u529f\u7387"
             },
+            "phase_b_power_factor": {
+                "name": "B \u76f8\u529f\u7387\u56e0\u6578"
+            },
+            "phase_b_reactive_power": {
+                "name": "B \u76f8\u7121\u529f\u529f\u7387"
+            },
             "phase_b_voltage": {
                 "name": "\u76f8\u4f4d B \u96fb\u58d3"
+            },
+            "phase_c_apparent_power": {
+                "name": "C \u76f8\u8996\u5728\u529f\u7387"
             },
             "phase_c_current": {
                 "name": "\u76f8\u4f4d C \u96fb\u6d41"
             },
             "phase_c_power": {
                 "name": "\u76f8\u4f4d C \u529f\u7387"
+            },
+            "phase_c_power_factor": {
+                "name": "C \u76f8\u529f\u7387\u56e0\u6578"
+            },
+            "phase_c_reactive_power": {
+                "name": "C \u76f8\u7121\u529f\u529f\u7387"
             },
             "phase_c_voltage": {
                 "name": "\u76f8\u4f4d C \u96fb\u58d3"
@@ -801,17 +1109,26 @@
             "precipitation_today": {
                 "name": "\u4eca\u65e5\u7e3d\u964d\u96e8\u91cf"
             },
+            "pump_speed": {
+                "name": "\u901f\u5ea6"
+            },
             "pump_time": {
                 "name": "\u6c34\u6cf5\u6301\u7e8c\u6642\u9593"
             },
             "pv_channel_power": {
                 "name": "\u5149\u96fb\u80fd\u901a\u9053 {index} \u529f\u7387"
             },
+            "reactive_power": {
+                "name": "\u7121\u529f\u6548\u7387"
+            },
             "remaining_time": {
                 "name": "\u5269\u9918\u6642\u9593"
             },
             "rolling_brush_life": {
                 "name": "\u6efe\u5237\u58fd\u547d"
+            },
+            "session_energy": {
+                "name": "\u5340\u6bb5\u80fd\u6e90"
             },
             "side_brush_life": {
                 "name": "\u908a\u5237\u58fd\u547d"
@@ -904,8 +1221,14 @@
                     "level_3": "\u5168\u6eff"
                 }
             },
+            "water_once": {
+                "name": "\u672c\u6b21\u5de5\u4f5c\u968e\u6bb5\u7528\u6c34\u91cf"
+            },
             "water_time": {
                 "name": "\u7528\u6c34\u6301\u7e8c\u6642\u9593"
+            },
+            "water_total": {
+                "name": "\u7e3d\u8017\u6c34\u91cf"
             },
             "wind_chill_index_temperature": {
                 "name": "\u98a8\u5bd2\u6307\u6578"
@@ -914,7 +1237,15 @@
                 "name": "\u98a8\u5411"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "\u8b66\u5831"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "\u8b66\u5831\u63a8\u64ad\u901a\u77e5"
+            },
             "anion": {
                 "name": "\u8ca0\u96e2\u5b50"
             },
@@ -923,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "\u81ea\u52d5\u6e05\u6f54"
+            },
+            "auto_siren": {
+                "name": "\u81ea\u52d5\u89f8\u767c\u8b66\u5831\u5668"
             },
             "battery_lock": {
                 "name": "\u96fb\u6c60\u9396"
@@ -938,6 +1272,9 @@
             },
             "do_not_disturb": {
                 "name": "\u52ff\u64fe\u6642\u6bb5"
+            },
+            "eco_mode": {
+                "name": "\u7bc0\u80fd\u6a21\u5f0f"
             },
             "energy_saving": {
                 "name": "\u7bc0\u80fd"
@@ -963,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "\u8b66\u5831 {index}"
             },
-            "indexed_socket": {
-                "name": "\u63d2\u5ea7 {index}"
-            },
             "indexed_switch": {
                 "name": "\u958b\u95dc {index}"
             },
@@ -975,8 +1309,14 @@
             "ionizer": {
                 "name": "\u8ca0\u96e2\u5b50"
             },
+            "keypad_sound": {
+                "name": "\u9375\u76e4\u97f3\u6548"
+            },
             "motion_alarm": {
                 "name": "\u52d5\u614b\u8b66\u5831"
+            },
+            "motion_detection_zone": {
+                "name": "\u4f7f\u7528\u52d5\u4f5c\u5075\u6e2c\u5340\u57df"
             },
             "motion_recording": {
                 "name": "\u52d5\u614b\u9304\u5f71"
@@ -1085,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "\u95a5\u9580 {index}"
-            },
             "valve": {
                 "name": "\u95a5\u9580"
             }
@@ -1096,12 +1433,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "\u7121\u6cd5\u8655\u7406\u64cd\u4f5c\uff0c\u56e0\u70ba\u88dd\u7f6e\u672a\u63d0\u4f9b\u76f8\u61c9\u7684\u529f\u80fd\u4ee3\u78bc\uff08\u9810\u671f\u70ba {available} \u4e2d\u7684\u5176\u4e2d\u4e00\u500b {expected}\uff09\u3002"
+        },
+        "cannot_connect": {
+            "message": "\u7121\u6cd5\u9023\u7dda\u81f3 Tuya \u96f2\u7aef\u3002"
+        },
+        "command_not_accepted": {
+            "message": "Tuya \u96f2\u7aef\u4e0d\u63a5\u53d7\u6b64\u88dd\u7f6e\u7684\u8a72\u6307\u4ee4\u6216\u6578\u503c\uff08\u932f\u8aa4 {code}\uff09\u3002"
+        },
+        "command_rate_limited": {
+            "message": "Tuya \u96f2\u7aef\u6b63\u5728\u9650\u5236\u8acb\u6c42\u6b21\u6578\uff0c\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002"
+        },
+        "command_rejected": {
+            "message": "Tuya \u96f2\u7aef\u62d2\u7d55\u4e86\u8a72\u6307\u4ee4\u3002"
+        },
+        "command_rejected_with_reason": {
+            "message": "Tuya \u96f2\u7aef\u62d2\u7d55\u4e86\u8a72\u6307\u4ee4\uff08\u932f\u8aa4 {code}\uff09\u3002"
+        },
+        "command_sign_invalid": {
+            "message": "Tuya \u96f2\u7aef\u56e0\u8acb\u6c42\u7c3d\u540d\u7121\u6548\u800c\u62d2\u7d55\u4e86\u8a72\u6307\u4ee4\u3002"
+        },
+        "device_not_found": {
+            "message": "\u627e\u4e0d\u5230\u9935\u98df\u5668 ID {device_id}\u3002"
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "\u9935\u98df\u5668 ID {device_id} \u4e0d\u652f\u63f4\u81b3\u98df\u8a08\u5283\u529f\u80fd\u3002"
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "\u9935\u98df\u5668 ID {device_id} \u4e0d\u652f\u63f4\u81b3\u98df\u8a08\u5283\u72c0\u614b\u3002"
+        },
+        "device_not_tuya_device": {
+            "message": "\u88dd\u7f6e ID {device_id} \u4e26\u975e Tuya \u9935\u98df\u5668\u3002"
+        },
+        "invalid_meal_plan_data": {
+            "message": "\u7121\u6cd5\u89e3\u6790\u81b3\u98df\u8a08\u5283\u8cc7\u6599\u3002"
+        },
+        "send_command_failed": {
+            "message": "\u7121\u6cd5\u5c07\u6307\u4ee4\u50b3\u9001\u81f3 Tuya \u96f2\u7aef\u3002"
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
-            "description": "Tuya \u5be6\u9ad4 `{entity}` \u5df2\u4e0d\u518d\u4f7f\u7528\uff0c\u4e26\u5c07\u7531\u65b0\u95a5\u9580\u5be6\u9ad4\u53d6\u4ee3\u3002\n\u8acb\u66f4\u65b0\u5100\u8868\u677f\u3001\u81ea\u52d5\u5316\u8207\u8173\u672c\uff0c\u95dc\u9589 `{entity}` \u4e26\u91cd\u65b0\u8f09\u5165\u6574\u5408\uff0f\u91cd\u65b0\u555f\u52d5 Home Assistant \u4ee5\u4fee\u6b63\u6b64\u554f\u984c\u3002",
+            "description": "Tuya \u5be6\u9ad4 `{entity}` \u5df2\u4e0d\u518d\u4f7f\u7528\uff0c\u4e26\u5c07\u7531\u65b0\u95a5\u9580\u5be6\u9ad4\u53d6\u4ee3\u3002\n\u8acb\u66f4\u65b0\u5100\u8868\u677f\u3001\u81ea\u52d5\u5316\u8207\u8173\u672c\uff0c\u505c\u7528 `{entity}` \u4e26\u91cd\u65b0\u8f09\u5165\u6574\u5408\uff0f\u91cd\u65b0\u555f\u52d5 Home Assistant \u4ee5\u4fee\u6b63\u6b64\u554f\u984c\u3002",
             "title": "{name}\u5df2\u4e0d\u518d\u4f7f\u7528"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "\u661f\u671f\u4e94",
+                "monday": "\u661f\u671f\u4e00",
+                "saturday": "\u661f\u671f\u516d",
+                "sunday": "\u661f\u671f\u5929",
+                "thursday": "\u661f\u671f\u56db",
+                "tuesday": "\u661f\u671f\u4e8c",
+                "wednesday": "\u661f\u671f\u4e09"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "\u81b3\u98df\u8a08\u5283\u7684\u65e5\u671f\uff08\u661f\u671f\u5e7e\uff09\u3002",
+                    "name": "\u5929"
+                },
+                "enabled": {
+                    "description": "\u81b3\u98df\u8a08\u5283\u662f\u5426\u5df2\u555f\u7528\u3002",
+                    "name": "\u5df2\u555f\u7528"
+                },
+                "portion": {
+                    "description": "\u514b\u6578",
+                    "name": "\u4efd\u91cf"
+                },
+                "time": {
+                    "description": "\u9935\u98df\u6642\u9593\u3002",
+                    "name": "\u6642\u9593"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "\u7531 Tuya \u9935\u98df\u5668\u4e2d\u7372\u53d6\u81b3\u98df\u8a08\u5283\u3002",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya \u9935\u98df\u5668\u3002",
+                    "name": "\u88dd\u7f6e"
+                }
+            },
+            "name": "\u53d6\u5f97\u9935\u98df\u5668\u81b3\u98df\u8a08\u5283\u8cc7\u6599"
+        },
+        "set_feeder_meal_plan": {
+            "description": "\u5728 Tuya \u9935\u98df\u5668\u4e0a\u8a2d\u5b9a\u81b3\u98df\u8a08\u5283\u3002",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya \u9935\u98df\u5668\u3002",
+                    "name": "\u88dd\u7f6e"
+                },
+                "meal_plan": {
+                    "description": "\u9700\u8981\u8a2d\u5b9a\u7684\u81b3\u98df\u8a08\u5283\u8cc7\u6599\u3002",
+                    "name": "\u81b3\u98df\u8a08\u5283"
+                }
+            },
+            "name": "\u8a2d\u5b9a\u9935\u98df\u5668\u8a08\u5283\u8cc7\u6599"
         }
     }
 }

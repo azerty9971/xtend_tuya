@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Pakartotinis autentifikavimas buvo s\u0117kmingas"
-        },
         "error": {
             "invalid_auth": "Neteisingas autentifikavimas",
             "login_error": "Prisijungimo klaida ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "J\u016bs\u0173 Smart Life arba Tuya Smart paskyr\u0105 reikia autentifikuoti i\u0161 naujo.\n\nPasirinkite **Pateikti**, kad gautum\u0117te QR kod\u0105, kur\u012f gal\u0117site nuskaityti program\u0117le.",
+                "title": "Baig\u0117si {name} autentifikavimo galiojimas"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Naudotojo kodas"
@@ -15,6 +16,9 @@
                 "description": "Tuya integracija dabar naudoja patobulint\u0105 prisijungimo metod\u0105. Nor\u0117dami i\u0161 naujo patvirtinti savo tapatyb\u0119 naudodami Smart Life arba Tuya Smart paskyr\u0105, turite \u012fvesti savo vartotojo kod\u0105. \n \n \u0160\u012f kod\u0105 galite rasti Smart Life arba Tuya Smart program\u0117l\u0117je, eidami \u012f **Nustatymai** > **Paskyra ir saugumas** ekran\u0105 ir \u012fveskite kod\u0105, rodom\u0105 lauke **Vartotojo kodas**. Vartotojo kodas yra did\u017ei\u0173j\u0173 ir ma\u017e\u0173j\u0173 raid\u017ei\u0173 jautri, tod\u0117l b\u016btinai \u012fveskite j\u012f tiksliai taip, kaip parodyta program\u0117l\u0117je."
             },
             "scan": {
+                "data": {
+                    "QR": "QR kodas"
+                },
                 "description": "Naudodamiesi program\u0117le Smart Life arba Tuya Smart program\u0117le nuskaitykite toliau nurodyt\u0105 QR kod\u0105, kad u\u017ebaigtum\u0117te prisijungim\u0105. Atlik\u0119 \u0161\u012f veiksm\u0105 program\u0117l\u0117je, pereikite prie kito veiksmo."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Kanalas {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "\u012esiskolinim\u0173 nutraukimas"
+            },
             "bag_full": {
                 "name": "Pilnas krep\u0161ys"
+            },
+            "battery_alarm": {
+                "name": "Baterijos signalas"
             },
             "carbon_dioxide": {
                 "name": "Anglies dioksidas"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "Anglies monoksidas"
             },
+            "coil_freeze": {
+                "name": "Rit\u0117s u\u017e\u0161aldymas/atitirpinimas"
+            },
+            "cover_alarm": {
+                "name": "Dangtelio signalizacija"
+            },
             "cover_off": {
                 "name": "U\u017edenkite"
+            },
+            "current_unbalance": {
+                "name": "Dabartinis disbalansas"
             },
             "defrost": {
                 "name": "Atitirpinimas"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Numesti"
             },
+            "fall": {
+                "name": "U\u017emigti"
+            },
+            "feed_blocked": {
+                "name": "Srautas u\u017eblokuotas"
+            },
             "feeding": {
                 "name": "Maitinimas"
+            },
+            "filter_cleaning": {
+                "name": "Filtr\u0173 valymas"
+            },
+            "fire": {
+                "name": "Ugnis"
+            },
+            "food_stuck": {
+                "name": "Maistas \u012fstrigo"
             },
             "formaldehyde": {
                 "name": "Formaldehidas"
             },
+            "high_power": {
+                "name": "Didel\u0117 galia"
+            },
+            "high_temp": {
+                "name": "Auk\u0161ta temperat\u016bra"
+            },
+            "high_temperature_early_warning": {
+                "name": "Auk\u0161tos temperat\u016bros i\u0161ankstinis \u012fsp\u0117jimas"
+            },
+            "leakage_current_alarm": {
+                "name": "Nuot\u0117kio srov\u0117s signalizacija"
+            },
+            "leakage_current_early_warning": {
+                "name": "Ankstyvasis \u012fsp\u0117jimas apie nuot\u0117kio srov\u0119"
+            },
+            "low_credit": {
+                "name": "\u017demas kredito reitingas"
+            },
+            "low_humidity": {
+                "name": "\u017demas dr\u0117gnumas"
+            },
+            "low_temp": {
+                "name": "\u017dema temperat\u016bra"
+            },
+            "magnetic_interference": {
+                "name": "Magnetiniai trukd\u017eiai"
+            },
+            "meter_hardware_alarm": {
+                "name": "Skaitiklio aparatin\u0117s \u012frangos signalizacija"
+            },
             "methane": {
                 "name": "Metanas"
+            },
+            "motor_fault": {
+                "name": "Variklio gedimas"
+            },
+            "no_credit": {
+                "name": "N\u0117ra kredito"
+            },
+            "overcurrent": {
+                "name": "Vir\u0161srovis"
+            },
+            "overcurrent_early_warning": {
+                "name": "Ankstyvasis \u012fsp\u0117jimas apie vir\u0161srov\u0119"
+            },
+            "overload": {
+                "name": "Perkrova"
+            },
+            "overpower": {
+                "name": "Pergal\u0117"
+            },
+            "overpower_early_warning": {
+                "name": "Ankstyvasis \u012fsp\u0117jimas apie perkrov\u0105"
+            },
+            "overvoltage": {
+                "name": "Vir\u0161\u012ftampis"
+            },
+            "overvoltage_early_warning": {
+                "name": "Ankstyvasis \u012fsp\u0117jimas apie vir\u0161\u012ftampio"
+            },
+            "phase_a_overpower": {
+                "name": "A faz\u0117s vir\u0161ijimas"
+            },
+            "phase_a_underpower": {
+                "name": "A faz\u0117s silpnumas"
+            },
+            "phase_b_overpower": {
+                "name": "B faz\u0117s vir\u0161ijimas"
+            },
+            "phase_b_underpower": {
+                "name": "B faz\u0117s galios tr\u016bkumas"
+            },
+            "phase_c_overpower": {
+                "name": "C faz\u0117s vir\u0161ijimas"
+            },
+            "phase_c_underpower": {
+                "name": "C faz\u0117s galios tr\u016bkumas"
+            },
+            "phase_loss": {
+                "name": "Faz\u0117s praradimas"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Nenormalus galios koeficientas"
+            },
+            "power_outage": {
+                "name": "Elektros energijos tiekimo sutrikimas"
+            },
             "pressure": {
                 "name": "Sl\u0117gis"
+            },
+            "self_test": {
+                "name": "Savikontrol\u0117"
+            },
+            "short_circuit": {
+                "name": "Trumpasis jungimas"
+            },
+            "surge": {
+                "name": "Vir\u0161\u012ftampis"
             },
             "tankfull": {
                 "name": "Pilnas bakas"
             },
+            "temp_error": {
+                "name": "Temperat\u016bros klaida"
+            },
+            "temperature_difference": {
+                "name": "Temperat\u016bros skirtumo klaida"
+            },
+            "terminal_alarm": {
+                "name": "Terminalo signalizacija"
+            },
             "tilt": {
                 "name": "Pakreipti"
+            },
+            "total_overpower": {
+                "name": "Visi\u0161kas prana\u0161umas"
+            },
+            "total_underpower": {
+                "name": "Visi\u0161kas silpnumas"
+            },
+            "undervoltage": {
+                "name": "\u017dema \u012ftampa"
+            },
+            "undervoltage_early_warning": {
+                "name": "Ankstyvas \u012fsp\u0117jimas apie \u012ftampos kritim\u0105"
             },
             "valve": {
                 "name": "Vo\u017etuvas"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Baterijos atsargin\u0117 kopija"
             },
+            "charging_current": {
+                "name": "\u012ekrovimo srov\u0117"
+            },
             "cloud_recipe": {
                 "name": "Debes\u0173 receptas"
             },
@@ -193,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "\u0160ilumos i\u0161saugojimo laikas"
             },
+            "height": {
+                "name": "Auk\u0161tis"
+            },
             "indexed_cook_temperature": {
                 "name": "Virimo temperat\u016bra {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Dr\u0117kinimo trukm\u0117 {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Maksimalus ry\u0161kumas {index}"
@@ -213,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Inverterio i\u0161\u0117jimo galios riba"
+            },
+            "irrigation_duration": {
+                "name": "Dr\u0117kinimo trukm\u0117"
             },
             "maximum_brightness": {
                 "name": "Did\u017eiausias ry\u0161kumas"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "Milteliai"
             },
+            "power_warning_threshold": {
+                "name": "\u012esp\u0117jimo apie gali\u0105 slenkstis"
+            },
             "sensitivity": {
                 "name": "Jautrumas"
             },
             "siren_duration": {
                 "name": "Sirenos trukm\u0117"
+            },
+            "speed": {
+                "name": "Greitis"
             },
             "target_dis_closest": {
                 "name": "Artimiausias taikinio atstumas"
@@ -255,6 +420,15 @@
             },
             "time": {
                 "name": "Laikas"
+            },
+            "video_brightness": {
+                "name": "Vaizdo \u012fra\u0161o ry\u0161kumas"
+            },
+            "video_contrast": {
+                "name": "Vaizdo kontrastas"
+            },
+            "video_sharpness": {
+                "name": "Vaizdo \u012fra\u0161o ry\u0161kumas"
             },
             "voice_times": {
                 "name": "Balso laikai"
@@ -300,6 +474,15 @@
             },
             "brightness": {
                 "name": "Ry\u0161kumas"
+            },
+            "charger_work_mode": {
+                "name": "\u012ekrovimo re\u017eimas",
+                "state": {
+                    "charge_energy": "\u012ekraukite pagal energij\u0105",
+                    "charge_now": "\u012ekrauti dabar",
+                    "charge_pct": "Mokestis pagal procent\u0105",
+                    "charge_schedule": "Suplanuota"
+                }
             },
             "concentration": {
                 "name": "Koncentracija"
@@ -445,6 +628,15 @@
                     "1": "Nepertraukiamo darbo re\u017eimas"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Darbo re\u017eimas",
+                "state": {
+                    "boiling_quick": "Greitas virimas",
+                    "setting_quick": "Greitas \u012fkaitimas",
+                    "temp_boiling": "U\u017evirinkite ir laikykite \u0161iltai",
+                    "temp_setting": "\u0160ildykite ir palaikykite \u0161ilum\u0105"
+                }
+            },
             "led_type": {
                 "name": "\u0160viesos \u0161altinio tipas",
                 "state": {
@@ -457,6 +649,7 @@
                 "name": "Indikatoriaus \u0161viesos re\u017eimas",
                 "state": {
                     "none": "I\u0161jungta",
+                    "on": "\u012ejungta",
                     "pos": "Nurodykite apverst\u0105 jungiklio b\u016bsen\u0105",
                     "relay": "Nurodykite \u012fjungimo/i\u0161jungimo b\u016bsen\u0105"
                 }
@@ -482,14 +675,7 @@
                     "smart": "I\u0161manusis"
                 }
             },
-            "record_mode": {
-                "name": "\u012era\u0161ymo re\u017eimas",
-                "state": {
-                    "1": "\u012era\u0161ykite tik \u012fvykius",
-                    "2": "Nuolatinis \u012fra\u0161ymas"
-                }
-            },
-            "relay_status": {
+            "power_on_behavior": {
                 "name": "\u012ejungimo elgsena",
                 "state": {
                     "last": "Ankstesn\u0117 b\u016bsena",
@@ -498,6 +684,26 @@
                     "on": "\u012ejungta",
                     "power_off": "I\u0161jungta",
                     "power_on": "\u012ejungta"
+                }
+            },
+            "pump_mode": {
+                "name": "Re\u017eimas"
+            },
+            "quick_heat_temperature": {
+                "name": "Greita \u0161ildymo temperat\u016bra",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "\u012era\u0161ymo re\u017eimas",
+                "state": {
+                    "1": "\u012era\u0161ykite tik \u012fvykius",
+                    "2": "Nuolatinis \u012fra\u0161ymas"
                 }
             },
             "siren_mode": {
@@ -637,14 +843,36 @@
             "cat_weight": {
                 "name": "Kat\u0117s svoris"
             },
+            "charger_status": {
+                "name": "B\u016bsena",
+                "state": {
+                    "charger_charging": "\u012ekrovimas",
+                    "charger_end": "Baigta",
+                    "charger_fault": "Gedimas",
+                    "charger_free": "Nedaroma nieko",
+                    "charger_free_fault": "Gedimas veikiant tu\u0161\u010di\u0105ja eiga",
+                    "charger_insert": "Prijungtas prie elektros tinklo",
+                    "charger_pause": "Pristabdyta",
+                    "charger_wait": "Laukimas"
+                }
+            },
             "cleaning_area": {
                 "name": "Valymo zona"
             },
             "cleaning_time": {
                 "name": "Valymo laikas"
             },
+            "coil_temperature": {
+                "name": "Rit\u0117s temperat\u016bra"
+            },
+            "compressor_strength": {
+                "name": "Kompresoriaus stiprumas"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Anglies dioksido koncentracija"
+            },
+            "countdown_end": {
+                "name": "Atgalinio skai\u010diavimo pabaiga"
             },
             "current": {
                 "name": "Srov\u0117"
@@ -660,6 +888,9 @@
             },
             "duster_cloth_life": {
                 "name": "\u0160luost\u0117s eksploatavimo laikas"
+            },
+            "energy_today": {
+                "name": "Energija \u0161iandien"
             },
             "excretion_time_day": {
                 "name": "I\u0161skyrimo trukm\u0117"
@@ -679,11 +910,25 @@
             "filter_utilization": {
                 "name": "Filtr\u0173 panaudojimas"
             },
+            "flow_temperature": {
+                "name": "Srauto temperat\u016bra"
+            },
+            "food_level": {
+                "name": "Maisto lygis",
+                "state": {
+                    "full": "Pilnas",
+                    "lack": "Tu\u0161\u010dia",
+                    "less": "\u017demas"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehidas"
             },
             "gas": {
                 "name": "Dujos"
+            },
+            "heat_exchanger_temperature": {
+                "name": "\u0160ilumokai\u010dio temperat\u016bra"
             },
             "heat_index_temperature": {
                 "name": "\u0160ilumos indeksas"
@@ -703,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "Zondo temperat\u016bros kanalas {index}"
             },
+            "inlet_temperature": {
+                "name": "\u012eleidimo temperat\u016bra"
+            },
             "inverter_output_power": {
                 "name": "Inverterio i\u0161\u0117jimo galia"
+            },
+            "irrigation_status": {
+                "name": "B\u016bsena",
+                "state": {
+                    "auto": "Automatinis",
+                    "idle": "Nedaroma nieko",
+                    "manual": "Rankinis"
+                }
             },
             "last_amount": {
                 "name": "Paskutin\u0117 suma"
             },
             "last_operation_duration": {
                 "name": "Paskutin\u0117s operacijos trukm\u0117"
+            },
+            "last_watering_time": {
+                "name": "Paskutinis laistymo laikas"
+            },
+            "leakage_current": {
+                "name": "Nuot\u0117kio srov\u0117"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Baterijos \u012fkrovimo energija per vis\u0105 naudojimo laik\u0105"
@@ -744,6 +1006,16 @@
             "luminosity": {
                 "name": "\u0160viesumas"
             },
+            "meter_status": {
+                "name": "B\u016bsena",
+                "state": {
+                    "close": "U\u017edaryta",
+                    "idle": "Nedaroma nieko",
+                    "monitor": "Steb\u0117jimas",
+                    "warning": "\u012esp\u0117jimas",
+                    "working": "Darbas"
+                }
+            },
             "methane": {
                 "name": "Metanas"
             },
@@ -756,14 +1028,35 @@
                     "work": "Darbas"
                 }
             },
+            "outlet_temperature": {
+                "name": "I\u0161leidimo temperat\u016bra"
+            },
+            "outside_temperature": {
+                "name": "Lauko temperat\u016bra"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Oksido redukcijos potencialas"
+            },
+            "phase_a_apparent_power": {
+                "name": "A faz\u0117s tariamoji galia"
+            },
             "phase_a_current": {
                 "name": "A faz\u0117s srov\u0117"
             },
             "phase_a_power": {
                 "name": "A faz\u0117s galia"
             },
+            "phase_a_power_factor": {
+                "name": "A faz\u0117s galios koeficientas"
+            },
+            "phase_a_reactive_power": {
+                "name": "A faz\u0117s reaktyvioji galia"
+            },
             "phase_a_voltage": {
                 "name": "A faz\u0117s \u012ftampa"
+            },
+            "phase_b_apparent_power": {
+                "name": "B faz\u0117s matomoji galia"
             },
             "phase_b_current": {
                 "name": "B faz\u0117s srov\u0117"
@@ -771,14 +1064,29 @@
             "phase_b_power": {
                 "name": "B faz\u0117s galia"
             },
+            "phase_b_power_factor": {
+                "name": "B faz\u0117s galios koeficientas"
+            },
+            "phase_b_reactive_power": {
+                "name": "B faz\u0117s reaktyvioji galia"
+            },
             "phase_b_voltage": {
                 "name": "B faz\u0117s \u012ftampa"
+            },
+            "phase_c_apparent_power": {
+                "name": "C faz\u0117s matomoji galia"
             },
             "phase_c_current": {
                 "name": "C faz\u0117s srov\u0117"
             },
             "phase_c_power": {
                 "name": "C faz\u0117s galia"
+            },
+            "phase_c_power_factor": {
+                "name": "C faz\u0117s galios koeficientas"
+            },
+            "phase_c_reactive_power": {
+                "name": "C faz\u0117s reaktyvioji galia"
             },
             "phase_c_voltage": {
                 "name": "C faz\u0117s \u012ftampa"
@@ -801,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Bendras krituli\u0173 kiekis \u0161iandien"
             },
+            "pump_speed": {
+                "name": "Greitis"
+            },
             "pump_time": {
                 "name": "Vandens siurblio veikimo trukm\u0117"
             },
             "pv_channel_power": {
                 "name": "PV kanalo {index} galia"
             },
+            "reactive_power": {
+                "name": "Reaktyvioji galia"
+            },
             "remaining_time": {
                 "name": "Lik\u0119s laikas"
             },
             "rolling_brush_life": {
                 "name": "Ried\u0117jimo \u0161epe\u010dio tarnavimo laikas"
+            },
+            "session_energy": {
+                "name": "Sesijos energija"
             },
             "side_brush_life": {
                 "name": "\u0160oninio \u0161epe\u010dio tarnavimo laikas"
@@ -904,8 +1221,14 @@
                     "level_3": "Pilnas"
                 }
             },
+            "water_once": {
+                "name": "Sesijos vandens sunaudojimas"
+            },
             "water_time": {
                 "name": "Vandens naudojimo trukm\u0117"
+            },
+            "water_total": {
+                "name": "Bendras vandens sunaudojimas"
             },
             "wind_chill_index_temperature": {
                 "name": "V\u0117jo \u0161al\u010dio indeksas"
@@ -914,7 +1237,15 @@
                 "name": "V\u0117jo kryptis"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Signalizacijos tiesioginiai prane\u0161imai"
+            },
             "anion": {
                 "name": "Anijonas"
             },
@@ -923,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Automatinis valymas"
+            },
+            "auto_siren": {
+                "name": "Automati\u0161kai \u012fsijungianti sirena"
             },
             "battery_lock": {
                 "name": "Akumuliatoriaus u\u017eraktas"
@@ -938,6 +1272,9 @@
             },
             "do_not_disturb": {
                 "name": "Netrukdyti"
+            },
+            "eco_mode": {
+                "name": "Eko re\u017eimas"
             },
             "energy_saving": {
                 "name": "Energijos taupymas"
@@ -963,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Signalizacija {index}"
             },
-            "indexed_socket": {
-                "name": "Rozet\u0117 {index}"
-            },
             "indexed_switch": {
                 "name": "Jungiklis {index}"
             },
@@ -975,8 +1309,14 @@
             "ionizer": {
                 "name": "Jonizatorius"
             },
+            "keypad_sound": {
+                "name": "Klaviat\u016bros garsas"
+            },
             "motion_alarm": {
                 "name": "Judesio aliarmas"
+            },
+            "motion_detection_zone": {
+                "name": "Naudokite judesio aptikimo zon\u0105"
             },
             "motion_recording": {
                 "name": "Judesio \u012fra\u0161ymas"
@@ -1085,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Vo\u017etuvas {index}"
-            },
             "valve": {
                 "name": "Vo\u017etuvas"
             }
@@ -1096,12 +1433,104 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Nepavyko apdoroti veiksmo, nes \u012frenginys nepateikia atitinkamo funkcijos kodo (tik\u0117tasi vieno i\u0161 {expected} tarp {available} )."
+        },
+        "command_not_accepted": {
+            "message": "Tuya debesis nepriima \u0161ios komandos ar reik\u0161m\u0117s \u0161iam \u012frenginiui (klaida {code})."
+        },
+        "command_rate_limited": {
+            "message": "Tuya debesis riboja u\u017eklausas, bandykite dar kart\u0105 v\u0117liau."
+        },
+        "command_rejected": {
+            "message": "Tuya debesis atmet\u0117 komand\u0105."
+        },
+        "command_rejected_with_reason": {
+            "message": "Tuya debesis atmet\u0117 komand\u0105 (klaida {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Tuya debesis atmet\u0117 komand\u0105, nes u\u017eklausos para\u0161as negalioja."
+        },
+        "device_not_found": {
+            "message": "Tiektuvas su ID {device_id} nepavyko rasti."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Tiektuvas su ID {device_id} nepalaiko valgiara\u0161\u010dio funkcijos."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Tiektuvas su ID {device_id} nepalaiko valgiara\u0161\u010dio b\u016bsenos."
+        },
+        "device_not_tuya_device": {
+            "message": "\u012erenginys su ID {device_id} n\u0117ra Tuya tiektuvas."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Nepavyko i\u0161analizuoti valgiara\u0161\u010dio duomen\u0173."
+        },
+        "send_command_failed": {
+            "message": "Nepavyko i\u0161si\u0173sti komandos \u012f Tuya debes\u012f."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Tuya objektas ' {entity} ' yra nebenaudojamas, j\u012f pakei\u010dia naujas vo\u017etuvo objektas. \n Atnaujinkite savo ataskait\u0173 suvestines, automatizavimo funkcijas ir scenarijus, i\u0161junkite ' {entity} ' ir i\u0161 naujo \u012fkelkite integracij\u0105 / paleiskite Home Assistant, kad i\u0161spr\u0119stum\u0117te \u0161i\u0105 problem\u0105.",
             "title": "{name} nebenaudojamas"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Penktadienis",
+                "monday": "Pirmadienis",
+                "saturday": "\u0160e\u0161tadienis",
+                "sunday": "Sekmadienis",
+                "thursday": "Ketvirtadienis",
+                "tuesday": "Antradienis",
+                "wednesday": "Tre\u010diadienis"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Savait\u0117s dienos valgiara\u0161\u010diui.",
+                    "name": "Dienos"
+                },
+                "enabled": {
+                    "description": "Ar \u012fjungtas valgiara\u0161tis.",
+                    "name": "\u012ejungta"
+                },
+                "portion": {
+                    "description": "Kiekis gramais",
+                    "name": "Porcija"
+                },
+                "time": {
+                    "description": "Valgio laikas.",
+                    "name": "Laikas"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "I\u0161 Tuya tiektuvo gauna maitinimo plan\u0105.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya tiektuvas.",
+                    "name": "Prietaisas"
+                }
+            },
+            "name": "Gaukite pa\u0161ar\u0173 maitinimo plano duomenis"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Nustato maitinimo plan\u0105 Tuya maitinimo \u012frenginyje.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya tiektuvas.",
+                    "name": "Prietaisas"
+                },
+                "meal_plan": {
+                    "description": "Nustatytini mitybos plano duomenys.",
+                    "name": "Maitinimo planas"
+                }
+            },
+            "name": "Nustatykite pa\u0161ar\u0173 ruo\u0161imo plano duomenis"
         }
     }
 }

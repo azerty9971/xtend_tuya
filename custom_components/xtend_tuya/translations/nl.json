@@ -1,44 +1,223 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Herauthenticatie geslaagd"
-        },
         "error": {
             "invalid_auth": "Ongeldige authenticatie",
             "login_error": "Aanmeldingsfout ({code}): {msg}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "description": "Je Smart Life- of Tuya Smart-account moet opnieuw worden geauthenticeerd.\n\nSelecteer **Verzenden** om een QR-code te krijgen die je met de app scant.",
+                "title": "Authenticatie is verlopen voor {name}"
+            },
+            "reauth_user_code": {
+                "data": {
+                    "user_code": "Gebruikerscode"
+                },
+                "description": "De Tuya-integratie gebruikt nu een verbeterde inlogmethode. Voer je gebruikerscode in om je Smart Life- of Tuya Smart-account opnieuw te authenticeren.\n\nJe vindt deze code in de Smart Life-app of Tuya Smart-app in het scherm **Instellingen** > **Account en beveiliging**. Voer de code in die bij **Gebruikerscode** staat. De gebruikerscode is hoofdlettergevoelig, dus voer hem precies zo in als in de app."
+            },
+            "scan": {
+                "data": {
+                    "QR": "QR-code"
+                },
+                "description": "Scan de volgende QR-code met de Smart Life-app of Tuya Smart-app om het inloggen af te ronden.\n\nGa door naar de volgende stap zodra je deze stap in de app hebt afgerond."
+            },
+            "user": {
+                "data": {
+                    "user_code": "Gebruikerscode"
+                },
+                "description": "Voer je gebruikerscode van Smart Life of Tuya Smart in.\n\nJe vindt deze code in de Smart Life-app of de Tuya Smart-app in het scherm **Instellingen** > **Account en beveiliging**. Vul de code in die bij **Gebruikerscode** staat. De gebruikerscode is hoofdlettergevoelig, dus voer deze exact zo in als in de app."
+            }
+        }
+    },
+    "device": {
+        "channel": {
+            "name": "Kanaal {index}"
         }
     },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Afsluiting wegens achterstand"
+            },
+            "bag_full": {
+                "name": "Zak vol"
+            },
+            "battery_alarm": {
+                "name": "Batterijalarm"
+            },
             "carbon_dioxide": {
                 "name": "Kooldioxide"
             },
             "carbon_monoxide": {
                 "name": "Koolmonoxide"
             },
+            "coil_freeze": {
+                "name": "Spiraal bevroren/ontdooien"
+            },
+            "cover_alarm": {
+                "name": "Behuizingsalarm"
+            },
+            "cover_off": {
+                "name": "Deksel eraf"
+            },
+            "current_unbalance": {
+                "name": "Stroomonbalans"
+            },
             "defrost": {
                 "name": "Ontdooien"
             },
             "drop": {
-                "name": "Loslaten"
+                "name": "Val"
+            },
+            "fall": {
+                "name": "Val"
+            },
+            "feed_blocked": {
+                "name": "Voer geblokkeerd"
             },
             "feeding": {
                 "name": "Voeden"
             },
+            "filter_cleaning": {
+                "name": "Filterreiniging"
+            },
+            "fire": {
+                "name": "Brand"
+            },
+            "food_stuck": {
+                "name": "Voer vast"
+            },
             "formaldehyde": {
                 "name": "Formaldehyde"
+            },
+            "high_power": {
+                "name": "Hoog vermogen"
+            },
+            "high_temp": {
+                "name": "Hoge temperatuur"
+            },
+            "high_temperature_early_warning": {
+                "name": "Vroege waarschuwing hoge temperatuur"
+            },
+            "leakage_current_alarm": {
+                "name": "Lekstroomalarm"
+            },
+            "leakage_current_early_warning": {
+                "name": "Vroege waarschuwing lekstroom"
+            },
+            "low_credit": {
+                "name": "Laag tegoed"
+            },
+            "low_humidity": {
+                "name": "Lage luchtvochtigheid"
+            },
+            "low_temp": {
+                "name": "Lage temperatuur"
+            },
+            "magnetic_interference": {
+                "name": "Magnetische storing"
+            },
+            "meter_hardware_alarm": {
+                "name": "Hardwarealarm meter"
             },
             "methane": {
                 "name": "Methaan"
             },
+            "motor_fault": {
+                "name": "Motorstoring"
+            },
+            "no_credit": {
+                "name": "Geen tegoed"
+            },
+            "overcurrent": {
+                "name": "Overstroom"
+            },
+            "overcurrent_early_warning": {
+                "name": "Vroege waarschuwing overstroom"
+            },
+            "overload": {
+                "name": "Overbelasting"
+            },
+            "overpower": {
+                "name": "Overbelasting"
+            },
+            "overpower_early_warning": {
+                "name": "Vroege waarschuwing overbelasting"
+            },
+            "overvoltage": {
+                "name": "Overspanning"
+            },
+            "overvoltage_early_warning": {
+                "name": "Vroege waarschuwing overspanning"
+            },
+            "phase_a_overpower": {
+                "name": "Fase A overbelasting"
+            },
+            "phase_a_underpower": {
+                "name": "Fase A ondervermogen"
+            },
+            "phase_b_overpower": {
+                "name": "Fase B overbelasting"
+            },
+            "phase_b_underpower": {
+                "name": "Fase B ondervermogen"
+            },
+            "phase_c_overpower": {
+                "name": "Fase C overbelasting"
+            },
+            "phase_c_underpower": {
+                "name": "Fase C ondervermogen"
+            },
+            "phase_loss": {
+                "name": "Faseverlies"
+            },
             "pm25": {
                 "name": "PM2.5"
+            },
+            "power_factor_abnormal": {
+                "name": "Afwijkende arbeidsfactor"
+            },
+            "power_outage": {
+                "name": "Stroomstoring"
             },
             "pressure": {
                 "name": "Druk"
             },
+            "self_test": {
+                "name": "Zelftest"
+            },
+            "short_circuit": {
+                "name": "Kortsluiting"
+            },
+            "surge": {
+                "name": "Piekspanning"
+            },
+            "tankfull": {
+                "name": "Tank vol"
+            },
+            "temp_error": {
+                "name": "Temperatuurfout"
+            },
+            "temperature_difference": {
+                "name": "Storing temperatuurverschil"
+            },
+            "terminal_alarm": {
+                "name": "Klemmenalarm"
+            },
             "tilt": {
                 "name": "Kanteling"
+            },
+            "total_overpower": {
+                "name": "Totale overbelasting"
+            },
+            "total_underpower": {
+                "name": "Totaal ondervermogen"
+            },
+            "undervoltage": {
+                "name": "Onderspanning"
+            },
+            "undervoltage_early_warning": {
+                "name": "Vroege waarschuwing onderspanning"
             },
             "valve": {
                 "name": "Klep"
@@ -51,20 +230,26 @@
             }
         },
         "button": {
+            "factory_reset": {
+                "name": "Fabrieksreset"
+            },
+            "manual_clean": {
+                "name": "Handmatig reinigen"
+            },
             "reset_duster_cloth": {
-                "name": "Resetten stofdoek"
+                "name": "Stofdoek resetten"
             },
             "reset_edge_brush": {
-                "name": "Resetten randborstel"
+                "name": "Randborstel resetten"
             },
             "reset_filter": {
-                "name": "Resetten filter"
+                "name": "Filter resetten"
             },
             "reset_map": {
-                "name": "Resetten kaart"
+                "name": "Kaart resetten"
             },
             "reset_roll_brush": {
-                "name": "Resetten rolborstel"
+                "name": "Rolborstel resetten"
             },
             "snooze": {
                 "name": "Snooze"
@@ -76,31 +261,84 @@
             },
             "curtain": {
                 "name": "Gordijn"
+            },
+            "indexed_curtain": {
+                "name": "Gordijn {index}"
+            },
+            "indexed_door": {
+                "name": "Deur {index}"
+            }
+        },
+        "event": {
+            "doorbell_message": {
+                "name": "Deurbelbericht"
+            },
+            "doorbell_picture": {
+                "name": "Deurbelfoto"
+            },
+            "numbered_button": {
+                "name": "Knop {button_number}",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "click": "Ingedrukt",
+                            "double_click": "Dubbel ingedrukt",
+                            "press": "Lang ingedrukt"
+                        }
+                    }
+                }
             }
         },
         "light": {
             "backlight": {
                 "name": "Achtergrondverlichting"
             },
+            "indexed_light": {
+                "name": "Licht {index}"
+            },
             "light": {
-                "name": "Licht"
+                "name": "Lamp"
             },
             "night_light": {
                 "name": "Nachtlampje"
             }
         },
         "number": {
+            "alarm_delay": {
+                "name": "Alarmvertraging"
+            },
+            "alarm_duration": {
+                "name": "Alarmduur"
+            },
             "alarm_maximum": {
                 "name": "Alarm maximum"
             },
             "alarm_minimum": {
                 "name": "Alarm minimum"
             },
+            "arm_delay": {
+                "name": "Inschakelvertraging"
+            },
+            "battery_backup_reserve": {
+                "name": "Batterijreserve voor back-upstroom"
+            },
+            "charging_current": {
+                "name": "Laadstroom"
+            },
             "cloud_recipe": {
-                "name": "Cloud recept"
+                "name": "Cloudrecept"
+            },
+            "cook_temperature": {
+                "name": "Kooktemperatuur"
+            },
+            "cook_time": {
+                "name": "Kooktijd"
+            },
+            "delay_clean_time": {
+                "name": "Vertraging reinigen"
             },
             "down_delay": {
-                "name": "Verminder vertraging"
+                "name": "Vertraging omlaag"
             },
             "far_detection": {
                 "name": "Detectie op afstand"
@@ -109,19 +347,31 @@
                 "name": "Voeden"
             },
             "heat_preservation_time": {
-                "name": "Warmtebesparingstijd"
+                "name": "Warmhoudtijd"
+            },
+            "height": {
+                "name": "Hoogte"
             },
             "indexed_cook_temperature": {
                 "name": "Kooktemperatuur {index}"
             },
-            "indexed_irrigation_duration": {
-                "name": "Irrigatieduur {index}"
+            "indexed_maximum_brightness": {
+                "name": "Maximale helderheid {index}"
+            },
+            "indexed_minimum_brightness": {
+                "name": "Minimale helderheid {index}"
             },
             "indexed_temperature": {
                 "name": "Temperatuur {index}"
             },
             "installation_height": {
                 "name": "Installatiehoogte"
+            },
+            "inverter_output_power_limit": {
+                "name": "Vermogenslimiet omvormeruitgang"
+            },
+            "irrigation_duration": {
+                "name": "Irrigatieduur"
             },
             "maximum_brightness": {
                 "name": "Maximale helderheid"
@@ -139,13 +389,28 @@
                 "name": "Omhoog"
             },
             "near_detection": {
-                "name": "Dichtbij detectie"
+                "name": "Detectie dichtbij"
             },
             "powder": {
                 "name": "Poeder"
             },
+            "power_warning_threshold": {
+                "name": "Waarschuwingsdrempel vermogen"
+            },
             "sensitivity": {
                 "name": "Gevoeligheid"
+            },
+            "siren_duration": {
+                "name": "Sirenetijd"
+            },
+            "speed": {
+                "name": "Snelheid"
+            },
+            "target_dis_closest": {
+                "name": "Afstand dichtstbijzijnde doel"
+            },
+            "temp_correction": {
+                "name": "Temperatuurcorrectie"
             },
             "temperature": {
                 "name": "Temperatuur"
@@ -156,14 +421,23 @@
             "time": {
                 "name": "Tijd"
             },
+            "video_brightness": {
+                "name": "Videohelderheid"
+            },
+            "video_contrast": {
+                "name": "Videocontrast"
+            },
+            "video_sharpness": {
+                "name": "Videoscherpte"
+            },
             "voice_times": {
-                "name": "Spreektijd"
+                "name": "Aantal spraakherhalingen"
             },
             "volume": {
                 "name": "Volume"
             },
             "water_level": {
-                "name": "Waterniveau"
+                "name": "Waterpeil"
             }
         },
         "select": {
@@ -184,16 +458,31 @@
                 }
             },
             "blanket_level": {
+                "name": "Niveau",
                 "state": {
                     "level_1": "Laag",
                     "level_10": "Hoog",
+                    "level_2": "Niveau 2",
                     "level_3": "Niveau 3",
                     "level_4": "Niveau 4",
-                    "level_6": "Niveau 6"
+                    "level_5": "Niveau 5",
+                    "level_6": "Niveau 6",
+                    "level_7": "Niveau 7",
+                    "level_8": "Niveau 8",
+                    "level_9": "Niveau 9"
                 }
             },
             "brightness": {
                 "name": "Helderheid"
+            },
+            "charger_work_mode": {
+                "name": "Oplaadmodus",
+                "state": {
+                    "charge_energy": "Laden op energie",
+                    "charge_now": "Nu laden",
+                    "charge_pct": "Laden tot percentage",
+                    "charge_schedule": "Gepland"
+                }
             },
             "concentration": {
                 "name": "Concentratie"
@@ -214,14 +503,14 @@
                 "name": "Kopjes"
             },
             "curtain_mode": {
-                "name": "Mode",
+                "name": "Modus",
                 "state": {
                     "morning": "Ochtend",
                     "night": "Nacht"
                 }
             },
             "curtain_motor_mode": {
-                "name": "Motormode",
+                "name": "Motormodus",
                 "state": {
                     "back": "Terug",
                     "forward": "Vooruit"
@@ -234,8 +523,17 @@
                     "1": "Hoge gevoeligheid"
                 }
             },
+            "desk_level": {
+                "name": "Niveau",
+                "state": {
+                    "level_1": "Niveau 1",
+                    "level_2": "Niveau 2",
+                    "level_3": "Niveau 3",
+                    "level_4": "Niveau 4"
+                }
+            },
             "desk_up_down": {
-                "name": "Omhoog/Omlaag",
+                "name": "Omhoog/omlaag",
                 "state": {
                     "down": "Omlaag",
                     "stop": "Stop",
@@ -243,14 +541,14 @@
                 }
             },
             "fingerbot_mode": {
-                "name": "Mode",
+                "name": "Modus",
                 "state": {
-                    "click": "Duw",
+                    "click": "Drukken",
                     "switch": "Schakelaar"
                 }
             },
             "horizontal_fan_angle": {
-                "name": "Horizontale draaiklephoek",
+                "name": "Horizontale zwenkklephoek",
                 "state": {
                     "30": "30\u00b0",
                     "60": "60\u00b0",
@@ -258,7 +556,7 @@
                 }
             },
             "humidifier_level": {
-                "name": "Spray level",
+                "name": "Sproeiniveau",
                 "state": {
                     "level_1": "Niveau 1",
                     "level_10": "Niveau 10",
@@ -275,15 +573,15 @@
             "humidifier_moodlighting": {
                 "name": "Sfeerverlichting",
                 "state": {
-                    "1": "Stemming 1",
-                    "2": "Stemming 2",
-                    "3": "Stemming 3",
-                    "4": "Stemming 4",
-                    "5": "Stemming 5"
+                    "1": "Sfeer 1",
+                    "2": "Sfeer 2",
+                    "3": "Sfeer 3",
+                    "4": "Sfeer 4",
+                    "5": "Sfeer 5"
                 }
             },
             "humidifier_spray_mode": {
-                "name": "Spraymode",
+                "name": "Sproeimodus",
                 "state": {
                     "auto": "Automatisch",
                     "health": "Gezondheid",
@@ -293,30 +591,54 @@
                 }
             },
             "indexed_blanket_level": {
+                "name": "Niveau {index}",
                 "state": {
                     "level_1": "Laag",
                     "level_10": "Hoog",
+                    "level_2": "Niveau 2",
                     "level_3": "Niveau 3",
                     "level_4": "Niveau 4",
-                    "level_6": "Niveau 6"
+                    "level_5": "Niveau 5",
+                    "level_6": "Niveau 6",
+                    "level_7": "Niveau 7",
+                    "level_8": "Niveau 8",
+                    "level_9": "Niveau 9"
                 }
             },
             "indexed_led_type": {
+                "name": "Type lichtbron {index}",
                 "state": {
                     "halogen": "Halogeen",
                     "incandescent": "Gloeilamp",
                     "led": "LED"
                 }
             },
+            "inverter_work_mode": {
+                "name": "Werkmodus omvormer",
+                "state": {
+                    "manual": "Handmatige modus",
+                    "self_powered": "Eigen verbruik",
+                    "time_of_use": "Tijdafhankelijk tarief"
+                }
+            },
             "ipc_work_mode": {
-                "name": "IPC-mode",
+                "name": "IPC-modus",
                 "state": {
                     "0": "Energiezuinige modus",
                     "1": "Continue werkmodus"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Werkmodus",
+                "state": {
+                    "boiling_quick": "Snel koken",
+                    "setting_quick": "Snel verwarmen",
+                    "temp_boiling": "Koken en warmhouden",
+                    "temp_setting": "Verwarmen en warmhouden"
+                }
+            },
             "led_type": {
-                "name": "Licht brontype",
+                "name": "Type lichtbron",
                 "state": {
                     "halogen": "Halogeen",
                     "incandescent": "Gloeilamp",
@@ -324,17 +646,19 @@
                 }
             },
             "light_mode": {
-                "name": "Lichtmode indicator",
+                "name": "Modus indicatorlampje",
                 "state": {
                     "none": "Uit",
-                    "relay": "Staat aanwijzing schakelaar aan/uit"
+                    "on": "Aan",
+                    "pos": "Omgekeerde schakelaarstatus aangeven",
+                    "relay": "Schakelaarstatus aan/uit aangeven"
                 }
             },
             "material": {
                 "name": "Materiaal"
             },
             "mode": {
-                "name": "Mode"
+                "name": "Modus"
             },
             "motion_sensitivity": {
                 "name": "Gevoeligheid bewegingsdetectie",
@@ -344,19 +668,42 @@
                     "2": "Hoog"
                 }
             },
-            "record_mode": {
-                "name": "Opnamemode",
+            "odor_elimination_mode": {
+                "name": "Geurverwijderingsmodus",
                 "state": {
-                    "1": "Alleen evenementen vastleggen",
-                    "2": "Constant vastleggen"
+                    "interim": "Tussentijds",
+                    "smart": "Smart"
                 }
             },
-            "relay_status": {
+            "power_on_behavior": {
+                "name": "Opstartgedrag",
                 "state": {
+                    "last": "Vorige status",
+                    "memory": "Vorige status",
                     "off": "Uit",
                     "on": "Aan",
                     "power_off": "Uit",
                     "power_on": "Aan"
+                }
+            },
+            "pump_mode": {
+                "name": "Modus"
+            },
+            "quick_heat_temperature": {
+                "name": "Temperatuur snel verwarmen",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "Opnamemodus",
+                "state": {
+                    "1": "Alleen gebeurtenissen opnemen",
+                    "2": "Continu opnemen"
                 }
             },
             "siren_mode": {
@@ -375,16 +722,16 @@
                 "name": "Temperatuurniveau"
             },
             "vacuum_cistern": {
-                "name": "Watertank aanpassing",
+                "name": "Watertankafstelling",
                 "state": {
-                    "closed": "Gesloten",
+                    "closed": "Dicht",
                     "high": "Hoog",
                     "low": "Laag",
                     "middle": "Midden"
                 }
             },
             "vacuum_collection": {
-                "name": "Stofverzameling mode",
+                "name": "Stofopvangmodus",
                 "state": {
                     "large": "Groot",
                     "middle": "Midden",
@@ -392,24 +739,31 @@
                 }
             },
             "vacuum_mode": {
-                "name": "Mode",
+                "name": "Modus",
                 "state": {
-                    "bow": "Buigen",
+                    "bow": "Boog",
                     "chargego": "Terugkeren naar dock",
-                    "mop": "Dwijlen",
+                    "left_bow": "Boog links",
+                    "left_spiral": "Spiraal links",
+                    "mop": "Dweilen",
                     "part": "Gedeelte",
+                    "partial_bow": "Boog gedeeltelijk",
+                    "pick_zone": "Selecteer zone",
                     "point": "Plaats",
                     "pose": "Houding",
                     "random": "Willekeurig",
+                    "right_bow": "Boog rechts",
+                    "right_spiral": "Spiraal rechts",
                     "single": "Enkel",
                     "smart": "Slim",
                     "spiral": "Spiraal",
                     "standby": "Stand-by",
+                    "wall_follow": "Volg muur",
                     "zone": "Zone"
                 }
             },
             "vertical_fan_angle": {
-                "name": "Verticale schommel-flap hoek",
+                "name": "Verticale zwenkklephoek",
                 "state": {
                     "30": "30\u00b0",
                     "60": "60\u00b0",
@@ -420,6 +774,7 @@
                 "name": "Volume"
             },
             "weather_delay": {
+                "name": "Weervertraging",
                 "state": {
                     "120h": "120 uur",
                     "144h": "144 uur",
@@ -427,7 +782,8 @@
                     "24h": "24 uur",
                     "48h": "48 uur",
                     "72h": "72 uur",
-                    "96h": "96 uur"
+                    "96h": "96 uur",
+                    "cancel": "Annuleren"
                 }
             }
         },
@@ -445,6 +801,7 @@
                 }
             },
             "air_quality_index": {
+                "name": "Luchtkwaliteitsindex",
                 "state": {
                     "level_1": "Niveau 1",
                     "level_2": "Niveau 2",
@@ -460,6 +817,9 @@
             "battery_power": {
                 "name": "Batterijvermogen"
             },
+            "battery_soc": {
+                "name": "Laadniveau batterij"
+            },
             "battery_state": {
                 "name": "Batterijstatus"
             },
@@ -472,20 +832,47 @@
             "cat_litter_box_status": {
                 "name": "Status",
                 "state": {
-                    "standby": "Stand-by"
+                    "clean": "Schoonmaken",
+                    "empty": "Legen",
+                    "level": "Egaliseren",
+                    "sleep": "Slaapstand",
+                    "standby": "Stand-by",
+                    "uv": "Reinigen"
                 }
             },
             "cat_weight": {
                 "name": "Gewicht van kat"
             },
+            "charger_status": {
+                "name": "Status",
+                "state": {
+                    "charger_charging": "Opladen",
+                    "charger_end": "Afgerond",
+                    "charger_fault": "Fout",
+                    "charger_free": "Inactief",
+                    "charger_free_fault": "Storing in rust",
+                    "charger_insert": "Ingeplugd",
+                    "charger_pause": "Gepauzeerd",
+                    "charger_wait": "Wachten"
+                }
+            },
             "cleaning_area": {
-                "name": "Schoonmaakgebied"
+                "name": "Schoongemaakte oppervlakte"
             },
             "cleaning_time": {
                 "name": "Schoonmaaktijd"
             },
+            "coil_temperature": {
+                "name": "Spiraaltemperatuur"
+            },
+            "compressor_strength": {
+                "name": "Compressorsterkte"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Kooldioxideconcentratie"
+            },
+            "countdown_end": {
+                "name": "Einde aftellen"
             },
             "current": {
                 "name": "Stroom"
@@ -493,14 +880,29 @@
             "current_temperature": {
                 "name": "Huidige temperatuur"
             },
+            "depth": {
+                "name": "Diepte"
+            },
             "dew_point_temperature": {
                 "name": "Dauwpunt"
             },
             "duster_cloth_life": {
                 "name": "Levensduur stofdoek"
             },
+            "energy_today": {
+                "name": "Energie vandaag"
+            },
+            "excretion_time_day": {
+                "name": "Duur uitwerpselen"
+            },
+            "excretion_times_day": {
+                "name": "Aantal keer uitwerpselen (dag)"
+            },
             "feels_like_temperature": {
-                "name": "Voelt als"
+                "name": "Gevoelstemperatuur"
+            },
+            "filter_duration": {
+                "name": "Filterduur"
             },
             "filter_life": {
                 "name": "Levensduur filter"
@@ -508,23 +910,84 @@
             "filter_utilization": {
                 "name": "Filtergebruik"
             },
+            "flow_temperature": {
+                "name": "Aanvoertemperatuur"
+            },
+            "food_level": {
+                "name": "Voerniveau",
+                "state": {
+                    "full": "Vol",
+                    "lack": "Leeg",
+                    "less": "Laag"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehyde"
             },
             "gas": {
                 "name": "Gas"
             },
+            "heat_exchanger_temperature": {
+                "name": "Temperatuur warmtewisselaar"
+            },
+            "heat_index_temperature": {
+                "name": "Hitte-index"
+            },
             "humidity": {
                 "name": "Luchtvochtigheid"
             },
+            "humidity_outdoor": {
+                "name": "Luchtvochtigheid buiten"
+            },
             "illuminance": {
-                "name": "Licht"
+                "name": "Verlichtingssterkte"
+            },
+            "indexed_humidity_outdoor": {
+                "name": "Luchtvochtigheid buiten kanaal {index}"
+            },
+            "indexed_temperature_external": {
+                "name": "Temperatuur sonde kanaal {index}"
+            },
+            "inlet_temperature": {
+                "name": "Inlaattemperatuur"
+            },
+            "inverter_output_power": {
+                "name": "Uitgangsvermogen omvormer"
+            },
+            "irrigation_status": {
+                "name": "Status",
+                "state": {
+                    "auto": "Automatisch",
+                    "idle": "Inactief",
+                    "manual": "Handmatig"
+                }
             },
             "last_amount": {
                 "name": "Laatste hoeveelheid"
             },
             "last_operation_duration": {
                 "name": "Duur laatste operatie"
+            },
+            "last_watering_time": {
+                "name": "Laatste besproeiingstijd"
+            },
+            "leakage_current": {
+                "name": "Lekstroom"
+            },
+            "lifetime_battery_charge_energy": {
+                "name": "Totale laadenergie batterij"
+            },
+            "lifetime_battery_discharge_energy": {
+                "name": "Totale ontlaadenergie batterij"
+            },
+            "lifetime_inverter_output_energy": {
+                "name": "Totale uitgangsenergie omvormer"
+            },
+            "lifetime_offgrid_port_energy": {
+                "name": "Totale energie off-grid-poort"
+            },
+            "lifetime_pv_energy": {
+                "name": "Totale PV-energie"
             },
             "liquid_depth": {
                 "name": "Vloeistofdiepte"
@@ -533,7 +996,7 @@
                 "name": "Vloeistofniveau"
             },
             "liquid_state": {
-                "name": "Vloeistof toestand",
+                "name": "Vloeistoftoestand",
                 "state": {
                     "lower_alarm": "Laag",
                     "normal": "Normaal",
@@ -543,41 +1006,90 @@
             "luminosity": {
                 "name": "Helderheid"
             },
+            "meter_status": {
+                "name": "Status",
+                "state": {
+                    "close": "Dicht",
+                    "idle": "Inactief",
+                    "monitor": "Monitoring",
+                    "warning": "Waarschuwing",
+                    "working": "Bezig"
+                }
+            },
             "methane": {
                 "name": "Methaan"
             },
             "odor_elimination_status": {
+                "name": "Status",
                 "state": {
+                    "charge_done": "Opladen voltooid",
                     "charging": "Opladen",
-                    "standby": "Stand-by"
+                    "standby": "Stand-by",
+                    "work": "Bezig"
                 }
             },
+            "outlet_temperature": {
+                "name": "Uitlaattemperatuur"
+            },
+            "outside_temperature": {
+                "name": "Buitentemperatuur"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Redox (ORP)"
+            },
+            "phase_a_apparent_power": {
+                "name": "Fase A schijnbaar vermogen"
+            },
             "phase_a_current": {
-                "name": "Fase A stroom"
+                "name": "Stroom fase A"
             },
             "phase_a_power": {
-                "name": "Fase A vermogen"
+                "name": "Vermogen fase A"
+            },
+            "phase_a_power_factor": {
+                "name": "Fase A arbeidsfactor"
+            },
+            "phase_a_reactive_power": {
+                "name": "Fase A blindvermogen"
             },
             "phase_a_voltage": {
-                "name": "Fase A spanning"
+                "name": "Spanning fase A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Fase B schijnbaar vermogen"
             },
             "phase_b_current": {
-                "name": "Fase B stroom"
+                "name": "Stroom fase B"
             },
             "phase_b_power": {
-                "name": "Fase B vermogen"
+                "name": "Vermogen fase B"
+            },
+            "phase_b_power_factor": {
+                "name": "Fase B arbeidsfactor"
+            },
+            "phase_b_reactive_power": {
+                "name": "Fase B blindvermogen"
             },
             "phase_b_voltage": {
-                "name": "Fase B spanning"
+                "name": "Spanning fase B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Fase C schijnbaar vermogen"
             },
             "phase_c_current": {
-                "name": "Fase C stroom"
+                "name": "Stroom fase C"
             },
             "phase_c_power": {
-                "name": "Fase C vermogen"
+                "name": "Vermogen fase C"
+            },
+            "phase_c_power_factor": {
+                "name": "Fase C arbeidsfactor"
+            },
+            "phase_c_reactive_power": {
+                "name": "Fase C blindvermogen"
             },
             "phase_c_voltage": {
-                "name": "Fase C spanning"
+                "name": "Spanning fase C"
             },
             "pm1": {
                 "name": "PM1"
@@ -597,14 +1109,29 @@
             "precipitation_today": {
                 "name": "Totale neerslag vandaag"
             },
+            "pump_speed": {
+                "name": "Snelheid"
+            },
+            "pump_time": {
+                "name": "Duur waterpomp"
+            },
+            "pv_channel_power": {
+                "name": "PV-kanaal {index} vermogen"
+            },
+            "reactive_power": {
+                "name": "Reactief vermogen"
+            },
             "remaining_time": {
                 "name": "Resterende tijd"
             },
             "rolling_brush_life": {
-                "name": "Rolborstel levensduur"
+                "name": "Levensduur rolborstel"
+            },
+            "session_energy": {
+                "name": "Sessie-energie"
             },
             "side_brush_life": {
-                "name": "Zijborstel levensduur"
+                "name": "Levensduur zijborstel"
             },
             "smoke_amount": {
                 "name": "Hoeveelheid rook"
@@ -620,17 +1147,20 @@
                     "reserve_2": "Reserve 2",
                     "reserve_3": "Reserve 3",
                     "standby": "Stand-by",
-                    "warm": "Warmtebesparing"
+                    "warm": "Warmhouden"
                 }
             },
             "status": {
                 "name": "Status"
             },
+            "supply_frequency": {
+                "name": "Netfrequentie"
+            },
             "temperature": {
                 "name": "Temperatuur"
             },
             "temperature_external": {
-                "name": "Sonde temperatuur"
+                "name": "Sondetemperatuur"
             },
             "total_absorption_particles": {
                 "name": "Totale opname van deeltjes"
@@ -644,17 +1174,35 @@
             "total_cleaning_times": {
                 "name": "Totaal aantal schoonmaakbeurten"
             },
+            "total_dissolved_solids": {
+                "name": "Totaal opgeloste stoffen"
+            },
             "total_energy": {
                 "name": "Totaal energieverbruik"
             },
             "total_operating_time": {
                 "name": "Totale bedrijfstijd"
             },
+            "total_power": {
+                "name": "Totaal vermogen"
+            },
+            "total_production": {
+                "name": "Totale productie"
+            },
+            "total_pv_power": {
+                "name": "Totaal PV-vermogen"
+            },
             "total_volatile_organic_compound": {
-                "name": "Totaal aan vluchtige organische stof"
+                "name": "Totaal vluchtige organische stoffen"
+            },
+            "total_watering_time": {
+                "name": "Totale besproeiingstijd"
             },
             "uv_index": {
-                "name": "UV index"
+                "name": "UV-index"
+            },
+            "uv_runtime": {
+                "name": "UV-looptijd"
             },
             "voc": {
                 "name": "Vluchtige organische stoffen"
@@ -663,22 +1211,52 @@
                 "name": "Spanning"
             },
             "water_level": {
-                "name": "Waterniveau"
+                "name": "Waterpeil"
             },
             "water_level_state": {
+                "name": "Waterpeil",
                 "state": {
                     "level_1": "Laag",
                     "level_2": "Gemiddeld",
                     "level_3": "Vol"
                 }
             },
+            "water_once": {
+                "name": "Waterverbruik sessie"
+            },
+            "water_time": {
+                "name": "Duur waterverbruik"
+            },
+            "water_total": {
+                "name": "Totaal waterverbruik"
+            },
+            "wind_chill_index_temperature": {
+                "name": "Gevoelstemperatuur (windchill)"
+            },
             "wind_direction": {
                 "name": "Windrichting"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sirene"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Pushnotificaties alarm"
+            },
             "anion": {
                 "name": "Anion"
+            },
+            "arm_beep": {
+                "name": "Pieptoon bij inschakelen alarm"
+            },
+            "auto_clean": {
+                "name": "Automatisch reinigen"
+            },
+            "auto_siren": {
+                "name": "Sirene automatisch activeren"
             },
             "battery_lock": {
                 "name": "Batterijvergrendeling"
@@ -695,14 +1273,17 @@
             "do_not_disturb": {
                 "name": "Niet storen"
             },
+            "eco_mode": {
+                "name": "Eco-modus"
+            },
             "energy_saving": {
                 "name": "Energiebesparing"
             },
             "filter_cartridge_reset": {
-                "name": "Filter cartridge reset"
+                "name": "Filterpatroon resetten"
             },
             "filter_reset": {
-                "name": "Filter reset"
+                "name": "Filter resetten"
             },
             "flip": {
                 "name": "Omdraaien"
@@ -711,22 +1292,37 @@
                 "name": "Vorstbeveiliging"
             },
             "heat_preservation": {
-                "name": "Warmtebesparing"
+                "name": "Warmhouden"
             },
             "humidification": {
                 "name": "Luchtbevochting"
             },
+            "indexed_alarm": {
+                "name": "Alarm {index}"
+            },
+            "indexed_switch": {
+                "name": "Schakelaar {index}"
+            },
+            "indexed_usb": {
+                "name": "USB {index}"
+            },
             "ionizer": {
                 "name": "Ionisator"
             },
+            "keypad_sound": {
+                "name": "Toetsenbordgeluid"
+            },
             "motion_alarm": {
                 "name": "Bewegingsalarm"
+            },
+            "motion_detection_zone": {
+                "name": "Bewegingsdetectiezone gebruiken"
             },
             "motion_recording": {
                 "name": "Bewegingsopname"
             },
             "motion_tracking": {
-                "name": "Bewegingsdetectie"
+                "name": "Beweging volgen"
             },
             "music": {
                 "name": "Muziek"
@@ -741,25 +1337,31 @@
                 "name": "Natuurlijke wind"
             },
             "open_window_detection": {
-                "name": "Open raam detectie"
+                "name": "Open-raamdetectie"
+            },
+            "output_power_limit": {
+                "name": "Vermogenslimiet uitgang"
             },
             "oxygen_bar": {
-                "name": "Zuurstof balk"
+                "name": "Zuurstofbar"
             },
             "plug": {
                 "name": "Stekker"
             },
             "power": {
-                "name": "Vermogen"
+                "name": "Aan/uit"
             },
             "privacy_mode": {
-                "name": "Privacy mode"
+                "name": "Privacymodus"
+            },
+            "pump": {
+                "name": "Pomp"
             },
             "radio": {
                 "name": "Radio"
             },
             "reset_of_water_usage_days": {
-                "name": "Waterverbruik resetten dag"
+                "name": "Waterverbruiksdagen resetten"
             },
             "reverse": {
                 "name": "Omkeren"
@@ -771,10 +1373,10 @@
                 "name": "Slaap"
             },
             "sleep_aid": {
-                "name": "Slaapmiddel"
+                "name": "Slaaphulp"
             },
             "slow_feed": {
-                "name": "Langzame voeding"
+                "name": "Langzaam voeren"
             },
             "snooze": {
                 "name": "Snooze"
@@ -801,13 +1403,13 @@
                 "name": "Schakelaar"
             },
             "time_watermark": {
-                "name": "Tijd watermerk"
+                "name": "Tijdwatermerk"
             },
             "uv_sterilization": {
-                "name": "UV sterilisatie"
+                "name": "UV-sterilisatie"
             },
             "video_recording": {
-                "name": "Opname video"
+                "name": "Video-opname"
             },
             "voice": {
                 "name": "Spraak"
@@ -816,19 +1418,122 @@
                 "name": "Water"
             },
             "water_pump_reset": {
-                "name": "Waterpomp reset"
+                "name": "Waterpomp resetten"
             },
             "wide_dynamic_range": {
                 "name": "Breed dynamisch bereik"
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Klep {index}"
-            },
             "valve": {
                 "name": "Klep"
             }
+        }
+    },
+    "exceptions": {
+        "action_dpcode_not_found": {
+            "message": "Kan de actie niet uitvoeren, omdat het apparaat geen bijbehorende functiecode heeft (verwacht een van {expected} in {available})."
+        },
+        "cannot_connect": {
+            "message": "Kan geen verbinding maken met de Tuya-cloud."
+        },
+        "command_not_accepted": {
+            "message": "De Tuya-cloud accepteert dit commando of deze waarde niet voor dit apparaat (fout {code})."
+        },
+        "command_rate_limited": {
+            "message": "De Tuya-cloud beperkt het aantal verzoeken, probeer het later opnieuw."
+        },
+        "command_rejected": {
+            "message": "De Tuya-cloud heeft het commando geweigerd."
+        },
+        "command_rejected_with_reason": {
+            "message": "De Tuya-cloud heeft het commando geweigerd (fout {code})."
+        },
+        "command_sign_invalid": {
+            "message": "De Tuya-cloud heeft het commando geweigerd, omdat de handtekening van het verzoek ongeldig is."
+        },
+        "device_not_found": {
+            "message": "Voerautomaat met ID {device_id} is niet gevonden."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Voerautomaat met ID {device_id} ondersteunt geen voedingsschema's."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Voerautomaat met ID {device_id} ondersteunt de status van het voedingsschema niet."
+        },
+        "device_not_tuya_device": {
+            "message": "Apparaat met ID {device_id} is geen Tuya-voerautomaat."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Kan de gegevens van het voedingsschema niet verwerken."
+        },
+        "send_command_failed": {
+            "message": "Versturen van het commando naar de Tuya-cloud mislukt."
+        }
+    },
+    "issues": {
+        "deprecated_entity_new_valve": {
+            "description": "De Tuya-entiteit `{entity}` is verouderd en vervangen door een nieuwe klepentiteit.\nWerk je dashboards, automatiseringen en scripts bij, schakel `{entity}` uit en herlaad de integratie of herstart Home Assistant om dit probleem op te lossen.",
+            "title": "{name} is verouderd"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Vrijdag",
+                "monday": "Maandag",
+                "saturday": "Zaterdag",
+                "sunday": "Zondag",
+                "thursday": "Donderdag",
+                "tuesday": "Dinsdag",
+                "wednesday": "Woensdag"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Dagen van de week voor het voedingsschema.",
+                    "name": "Dagen"
+                },
+                "enabled": {
+                    "description": "Of het voedingsschema is ingeschakeld.",
+                    "name": "Ingeschakeld"
+                },
+                "portion": {
+                    "description": "Hoeveelheid in gram",
+                    "name": "Portie"
+                },
+                "time": {
+                    "description": "Tijdstip van de maaltijd.",
+                    "name": "Tijd"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Haalt het voedingsschema op van een Tuya-voerautomaat.",
+            "fields": {
+                "device_id": {
+                    "description": "De Tuya-voerautomaat.",
+                    "name": "Apparaat"
+                }
+            },
+            "name": "Voedingsschema van voerautomaat ophalen"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Stelt een voedingsschema in op een Tuya-voerautomaat.",
+            "fields": {
+                "device_id": {
+                    "description": "De Tuya-voerautomaat.",
+                    "name": "Apparaat"
+                },
+                "meal_plan": {
+                    "description": "De gegevens van het voedingsschema om in te stellen.",
+                    "name": "Voedingsschema"
+                }
+            },
+            "name": "Voedingsschema van voerautomaat instellen"
         }
     }
 }

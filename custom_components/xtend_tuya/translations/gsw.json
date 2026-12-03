@@ -11,12 +11,6 @@
                     "2": "Anne"
                 }
             },
-            "relay_status": {
-                "state": {
-                    "on": "Anne",
-                    "power_on": "Anne"
-                }
-            },
             "vacuum_cistern": {
                 "state": {
                     "closed": "Zue"

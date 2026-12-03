@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Taastuvastamine \u00f5nnestus"
-        },
         "error": {
             "invalid_auth": "Tuvastamise viga",
             "login_error": "Sisenemine nurjus ( {code} ): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Smart Life'i v\u00f5i Tuya Smarti konto tuleb uuesti autentida.\n\nRakendusega skannimiseks QR-koodi saamiseks vali **Esita**.",
+                "title": "{name} autentimine aegus"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Kasutaja kood"
@@ -15,6 +16,9 @@
                 "description": "Tuya sidumine kasutab n\u00fc\u00fcd t\u00e4iustatud sisselogimismeetodit. Smart Life v\u00f5i Tuya Smart kontoga uuesti autentimiseks pead sisestama oma kasutajakoodi. \n\n Selle koodi leiad rakendusest Smart Life v\u00f5i rakendusest Tuya Smart men\u00fc\u00fcs **Seaded** > **Konto ja turvalisus** ning sisesta v\u00e4ljal **Kasutajakood** n\u00e4idatud kood. Kasutajakood on t\u00f5stutundlik, sisesta see kindlasti t\u00e4pselt nii, nagu rakenduses n\u00e4idatud."
             },
             "scan": {
+                "data": {
+                    "QR": "QR kood"
+                },
                 "description": "Kasuta rakendust Smart Life v\u00f5i rakendust Tuya Smart, et skannida sisselogimise l\u00f5petamiseks j\u00e4rgmine QR-kood.\n\n J\u00e4tka j\u00e4rgmise sammuga kui oled selle toimingu rakenduses l\u00f5petanud."
             },
             "user": {
@@ -23,6 +27,11 @@
                 },
                 "description": "Sisesta oma Smart Life v\u00f5i Tuya Smart kasutajakood. \n\n Selle koodi leiad rakendusest Smart Life v\u00f5i rakendusest Tuya Smart men\u00fc\u00fcs **Seaded** > **Konto ja turvalisus** ning sisesta v\u00e4ljal **Kasutajakood** n\u00e4idatud kood. Kasutajakood on t\u00f5stutundlik, sisesta see kindlasti t\u00e4pselt nii, nagu rakenduses n\u00e4idatud."
             }
+        }
+    },
+    "device": {
+        "channel": {
+            "name": "Kanal {index}"
         }
     },
     "entity": {
@@ -36,6 +45,9 @@
             "carbon_monoxide": {
                 "name": "Vingugaas"
             },
+            "coil_freeze": {
+                "name": "Spiraali k\u00fclmutamine/sulatamine"
+            },
             "cover_off": {
                 "name": "Kate eest"
             },
@@ -48,11 +60,26 @@
             "feeding": {
                 "name": "S\u00f6\u00f6tmine"
             },
+            "filter_cleaning": {
+                "name": "Filtri puhastamine"
+            },
             "formaldehyde": {
                 "name": "Formaldeh\u00fc\u00fcd"
             },
+            "high_temp": {
+                "name": "K\u00f5rge temperatuur"
+            },
+            "low_humidity": {
+                "name": "Madal \u00f5huniiskus"
+            },
+            "low_temp": {
+                "name": "Madal temperatuur"
+            },
             "methane": {
                 "name": "Metaan"
+            },
+            "motor_fault": {
+                "name": "Mootori rike"
             },
             "pm25": {
                 "name": "PM2,5"
@@ -62,6 +89,9 @@
             },
             "tankfull": {
                 "name": "Paak t\u00e4is"
+            },
+            "temp_error": {
+                "name": "Temperatuuri viga"
             },
             "tilt": {
                 "name": "Kallutamine"
@@ -144,7 +174,7 @@
                 "name": "Valgusti {index}"
             },
             "light": {
-                "name": "Tuled"
+                "name": "Valgus"
             },
             "night_light": {
                 "name": "\u00d6\u00f6valgus"
@@ -196,9 +226,6 @@
             "indexed_cook_temperature": {
                 "name": "K\u00fcpsetamistemperatuur {index}"
             },
-            "indexed_irrigation_duration": {
-                "name": "Kastmise kestus {index}"
-            },
             "indexed_maximum_brightness": {
                 "name": "Maksimaalne heledus {index}"
             },
@@ -213,6 +240,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Inverteri v\u00e4ljundv\u00f5imsuse piirang"
+            },
+            "irrigation_duration": {
+                "name": "Kastmise kestus"
             },
             "maximum_brightness": {
                 "name": "Maksimaalne heledus"
@@ -255,6 +285,15 @@
             },
             "time": {
                 "name": "Kellaaeg"
+            },
+            "video_brightness": {
+                "name": "Video heledus"
+            },
+            "video_contrast": {
+                "name": "Video kontrastsus"
+            },
+            "video_sharpness": {
+                "name": "Video teravus"
             },
             "voice_times": {
                 "name": "H\u00e4\u00e4le ajad"
@@ -445,6 +484,15 @@
                     "1": "Pidev t\u00f6\u00f6re\u017eiim"
                 }
             },
+            "kettle_work_mode": {
+                "name": "T\u00f6\u00f6re\u017eiim",
+                "state": {
+                    "boiling_quick": "Kiire keetmine",
+                    "setting_quick": "Kiire kuumus",
+                    "temp_boiling": "Keeda ja hoia soojas",
+                    "temp_setting": "Kuumuta ja hoia soojas"
+                }
+            },
             "led_type": {
                 "name": "Valgusti t\u00fc\u00fcp",
                 "state": {
@@ -457,6 +505,7 @@
                 "name": "Indikaatortule re\u017eiim",
                 "state": {
                     "none": "V\u00e4ljas",
+                    "on": "Sees",
                     "pos": "Kuva l\u00fcliti olekut p\u00f6\u00f6ratuna",
                     "relay": "Kuva l\u00fcliti sees/v\u00e4ljas olekut"
                 }
@@ -482,22 +531,21 @@
                     "smart": "Nutikas"
                 }
             },
+            "quick_heat_temperature": {
+                "name": "Kiirkuumutuse temperatuur",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "name": "Salvestusre\u017eiim",
                 "state": {
                     "1": "Salvesta ainult s\u00fcndmused",
                     "2": "Pidev salvestamine"
-                }
-            },
-            "relay_status": {
-                "name": "K\u00e4itumine sissel\u00fclitamisel",
-                "state": {
-                    "last": "Eelmine olek",
-                    "memory": "Eelmine olek",
-                    "off": "V\u00e4ljas",
-                    "on": "Sees",
-                    "power_off": "V\u00e4ljas",
-                    "power_on": "Sees"
                 }
             },
             "siren_mode": {
@@ -643,6 +691,12 @@
             "cleaning_time": {
                 "name": "Koristusaeg"
             },
+            "coil_temperature": {
+                "name": "M\u00e4hise temperatuur"
+            },
+            "compressor_strength": {
+                "name": "Kompressori tugevus"
+            },
             "concentration_carbon_dioxide": {
                 "name": "S\u00fcsinikdioksiidi kontsentratsioon"
             },
@@ -679,11 +733,17 @@
             "filter_utilization": {
                 "name": "Filtri kasutatus"
             },
+            "flow_temperature": {
+                "name": "Pealevoolu temperatuur"
+            },
             "formaldehyde": {
                 "name": "Formaldeh\u00fc\u00fcd"
             },
             "gas": {
                 "name": "Gaas"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Soojusvaheti temperatuur"
             },
             "heat_index_temperature": {
                 "name": "Kuumaindeks"
@@ -706,11 +766,22 @@
             "inverter_output_power": {
                 "name": "Inverteri v\u00e4ljundv\u00f5imsus"
             },
+            "irrigation_status": {
+                "name": "Olek",
+                "state": {
+                    "auto": "Automaatne",
+                    "idle": "Ootel",
+                    "manual": "K\u00e4sitsi"
+                }
+            },
             "last_amount": {
                 "name": "Viimatine kogus"
             },
             "last_operation_duration": {
                 "name": "Viimatise tegevuse kestus"
+            },
+            "last_watering_time": {
+                "name": "Viimane kastmisaeg"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Eluaegne aku laadimisenergia"
@@ -755,6 +826,12 @@
                     "standby": "Unere\u017eiimil",
                     "work": "T\u00f6\u00f6tab"
                 }
+            },
+            "outside_temperature": {
+                "name": "V\u00e4listemperatuur"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Hapniku v\u00e4hendamise v\u00f5ime"
             },
             "phase_a_current": {
                 "name": "Faas A vool"
@@ -914,6 +991,11 @@
                 "name": "Tuule suund"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sireen"
+            }
+        },
         "switch": {
             "anion": {
                 "name": "Anioonid"
@@ -923,6 +1005,9 @@
             },
             "auto_clean": {
                 "name": "Automaatne puhastamine"
+            },
+            "auto_siren": {
+                "name": "Automaatne sireen"
             },
             "battery_lock": {
                 "name": "Aku lukustus"
@@ -963,9 +1048,6 @@
             "indexed_alarm": {
                 "name": "H\u00e4ire {index}"
             },
-            "indexed_socket": {
-                "name": "Pistikupesa {index}"
-            },
             "indexed_switch": {
                 "name": "L\u00fcliti {index}"
             },
@@ -977,6 +1059,9 @@
             },
             "motion_alarm": {
                 "name": "Liikumise h\u00e4ire"
+            },
+            "motion_detection_zone": {
+                "name": "Kasuta liikumistuvastuse tsooni"
             },
             "motion_recording": {
                 "name": "Liikumise salvestamine"
@@ -1085,9 +1170,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Klapp {index}"
-            },
             "valve": {
                 "name": "Klapp"
             }
@@ -1096,12 +1178,86 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Toimingut ei saa t\u00f6\u00f6delda kuna seade ei paku vastavat funktsioonikoodi (oodatav oli \u00fcks koodidest {expected} valikust {available} )."
+        },
+        "device_not_found": {
+            "message": "S\u00f6\u00f6tjat ID {device_id} ei leitud."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "S\u00f6\u00f6tja ID {device_id} ei toeta s\u00f6\u00f6giplaani funktsioone."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "S\u00f6\u00f6tja mille ID on {device_id} ei toeta s\u00f6\u00f6giplaani olekut."
+        },
+        "device_not_tuya_device": {
+            "message": "Seade ID {device_id} ei ole Tuya s\u00f6\u00f6tja."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Ei ole v\u00f5imalik anal\u00fc\u00fcsida s\u00f6\u00f6giplaani andmeid."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Tuya \u00fcksus \"{entity}' on kasutuselt k\u00f5rvaldatud ja asendatud uue klapi\u00fcksusega.\nV\u00e4rskenda oma vaateid, automatiseerimisi ja skripte, keela `{entity}`  ja lae selle probleemi lahendamiseks sidumine uuesti / taask\u00e4ivita Home Assistant.",
             "title": "{name} on aegunud"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Reede",
+                "monday": "Esmasp\u00e4ev",
+                "saturday": "Laup\u00e4ev",
+                "sunday": "P\u00fchap\u00e4ev",
+                "thursday": "Neljap\u00e4ev",
+                "tuesday": "Teisip\u00e4ev",
+                "wednesday": "Kolmap\u00e4ev"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "S\u00f6\u00f6gikava n\u00e4dalap\u00e4evad.",
+                    "name": "p\u00e4eva"
+                },
+                "enabled": {
+                    "description": "Kas toitlustuskava on lubatud.",
+                    "name": "Lubatud"
+                },
+                "portion": {
+                    "description": "Kogus grammides",
+                    "name": "Portsjon"
+                },
+                "time": {
+                    "description": "S\u00f6\u00f6gi aeg.",
+                    "name": "Aeg"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "V\u00f5tab toidukava Tuya s\u00f6\u00f6tjast.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya s\u00f6\u00f6tja.",
+                    "name": "Seade"
+                }
+            },
+            "name": "S\u00f6\u00f6tja toitlustusplaani andmete hankimine"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Seadistab Tuya s\u00f6\u00f6tja s\u00f6\u00f6giplaani.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya s\u00f6\u00f6tja.",
+                    "name": "Seade"
+                },
+                "meal_plan": {
+                    "description": "Toitumiskava andmed mis tuleb m\u00e4\u00e4rata.",
+                    "name": "Toitlustusplaan"
+                }
+            },
+            "name": "S\u00f6\u00f6tja toitlustusplaani andmete m\u00e4\u00e4ramine"
         }
     }
 }

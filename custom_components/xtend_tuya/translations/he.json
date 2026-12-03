@@ -1,11 +1,13 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "\u05d4\u05d0\u05d9\u05de\u05d5\u05ea \u05de\u05d7\u05d3\u05e9 \u05d4\u05e6\u05dc\u05d9\u05d7"
-        },
         "error": {
             "invalid_auth": "\u05d0\u05d9\u05de\u05d5\u05ea \u05dc\u05d0 \u05d7\u05d5\u05e7\u05d9",
             "login_error": "\u05e9\u05d2\u05d9\u05d0\u05ea \u05d4\u05ea\u05d7\u05d1\u05e8\u05d5\u05ea ({code}): {msg}"
+        },
+        "step": {
+            "reauth_confirm": {
+                "title": "\u05e4\u05d2 \u05ea\u05d5\u05e7\u05e3 \u05d4\u05d0\u05d9\u05de\u05d5\u05ea \u05e2\u05d1\u05d5\u05e8 {name}"
+            }
         }
     },
     "entity": {
@@ -63,7 +65,7 @@
         },
         "cover": {
             "blind": {
-                "name": "\u05d5\u05d9\u05dc\u05d5\u05df \u05d4\u05e6\u05dc\u05dc\u05d4"
+                "name": "\u05d4\u05e6\u05dc\u05dc\u05d4"
             },
             "curtain": {
                 "name": "\u05d5\u05d9\u05dc\u05d5\u05df"
@@ -321,6 +323,7 @@
                 "name": "\u05de\u05e6\u05d1 \u05e0\u05d5\u05e8\u05d9\u05ea \u05d7\u05d9\u05d5\u05d5\u05d9",
                 "state": {
                     "none": "\u05db\u05d1\u05d5\u05d9",
+                    "on": "\u05de\u05d5\u05e4\u05e2\u05dc",
                     "relay": "\u05e6\u05d9\u05d5\u05df \u05de\u05e6\u05d1 \u05d4\u05e4\u05e2\u05dc\u05d4/\u05db\u05d9\u05d1\u05d5\u05d9 \u05e9\u05dc \u05de\u05ea\u05d2"
                 }
             },
@@ -343,14 +346,6 @@
                 "state": {
                     "1": "\u05d4\u05e7\u05dc\u05d8 \u05d0\u05d9\u05e8\u05d5\u05e2\u05d9\u05dd \u05d1\u05dc\u05d1\u05d3",
                     "2": "\u05d4\u05e7\u05dc\u05d8\u05d4 \u05e8\u05e6\u05d9\u05e4\u05d4"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "\u05db\u05d1\u05d5\u05d9",
-                    "on": "\u05de\u05d5\u05e4\u05e2\u05dc",
-                    "power_off": "\u05db\u05d1\u05d5\u05d9",
-                    "power_on": "\u05de\u05d5\u05e4\u05e2\u05dc"
                 }
             },
             "siren_mode": {
@@ -454,6 +449,14 @@
                     "standby": "\u05d1\u05d4\u05de\u05ea\u05e0\u05d4"
                 }
             },
+            "charger_status": {
+                "state": {
+                    "charger_charging": "\u05d8\u05e2\u05d9\u05e0\u05d4",
+                    "charger_fault": "\u05ea\u05e7\u05dc\u05d4",
+                    "charger_free": "\u05de\u05e6\u05d1 \u05e1\u05e8\u05e7",
+                    "charger_pause": "\u05de\u05d5\u05e9\u05d4\u05d4"
+                }
+            },
             "cleaning_area": {
                 "name": "\u05de\u05e0\u05e7\u05d4 \u05d0\u05d6\u05d5\u05e8"
             },
@@ -490,6 +493,13 @@
             "illuminance": {
                 "name": "\u05e2\u05d5\u05e6\u05de\u05ea \u05d4\u05d0\u05e8\u05d4"
             },
+            "irrigation_status": {
+                "state": {
+                    "auto": "\u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9",
+                    "idle": "\u05de\u05e6\u05d1 \u05e1\u05e8\u05e7",
+                    "manual": "\u05d9\u05d3\u05e0\u05d9"
+                }
+            },
             "last_amount": {
                 "name": "\u05e1\u05db\u05d5\u05dd \u05d0\u05d7\u05e8\u05d5\u05df"
             },
@@ -505,6 +515,12 @@
             },
             "luminosity": {
                 "name": "\u05d1\u05d4\u05d9\u05e8\u05d5\u05ea"
+            },
+            "meter_status": {
+                "state": {
+                    "close": "\u05e0\u05e1\u05d2\u05e8",
+                    "idle": "\u05de\u05e6\u05d1 \u05e1\u05e8\u05e7"
+                }
             },
             "methane": {
                 "name": "\u05de\u05ea\u05d0\u05df"
@@ -770,6 +786,35 @@
         "valve": {
             "valve": {
                 "name": "\u05e9\u05e1\u05ea\u05d5\u05dd"
+            }
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "\u05d9\u05d5\u05dd \u05e9\u05d9\u05e9\u05d9",
+                "monday": "\u05d9\u05d5\u05dd \u05e9\u05e0\u05d9",
+                "saturday": "\u05d9\u05d5\u05dd \u05e9\u05d1\u05ea",
+                "sunday": "\u05d9\u05d5\u05dd \u05e8\u05d0\u05e9\u05d5\u05df",
+                "thursday": "\u05d9\u05d5\u05dd \u05d7\u05de\u05d9\u05e9\u05d9",
+                "tuesday": "\u05d9\u05d5\u05dd \u05e9\u05dc\u05d9\u05e9\u05d9",
+                "wednesday": "\u05d9\u05d5\u05dd \u05e8\u05d1\u05d9\u05e2\u05d9"
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "name": "\u05de\u05db\u05e9\u05d9\u05e8"
+                }
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "name": "\u05de\u05db\u05e9\u05d9\u05e8"
+                }
             }
         }
     }

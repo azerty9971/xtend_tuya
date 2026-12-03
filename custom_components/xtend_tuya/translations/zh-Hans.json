@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "\u91cd\u65b0\u8ba4\u8bc1\u6210\u529f"
-        },
         "error": {
             "invalid_auth": "\u8eab\u4efd\u9a8c\u8bc1\u65e0\u6548",
             "login_error": "\u767b\u5f55\u5931\u8d25({code}): {msg}"
@@ -15,6 +12,9 @@
                 "description": "Tuya \u96c6\u6210\u73b0\u5728\u4f7f\u7528\u6539\u8fdb\u7684\u767b\u5f55\u65b9\u6cd5\u3002\u8981\u4f7f\u7528\u60a8\u7684 Smart Life \u6216 Tuya Smart \u8d26\u6237\u91cd\u65b0\u8fdb\u884c\u8eab\u4efd\u9a8c\u8bc1\uff0c\u60a8\u9700\u8981\u8f93\u5165\u60a8\u7684\u7528\u6237\u4ee3\u7801\u3002\n\n\u60a8\u53ef\u4ee5\u5728 Smart Life \u5e94\u7528\u7a0b\u5e8f\u6216 Tyya Smart \u5e94\u7528\u7a0b\u5e8f\u7684\u201d\u8bbe\u7f6e\u201c>\u201d\u8d26\u6237\u548c\u5b89\u5168\u201c\u5c4f\u5e55\u4e2d\u627e\u5230\u6b64\u4ee3\u7801\uff0c\u8f93\u5165\u201d\u7528\u6237\u4ee3\u7801\u201c\u5b57\u6bb5\u663e\u793a\u7684\u4ee3\u7801\u5373\u53ef\u3002\u7528\u6237\u4ee3\u7801\u533a\u5206\u5927\u5c0f\u5199\uff0c\u8f93\u5165\u65f6\u8bf7\u52a1\u5fc5\u4e0e\u5e94\u7528\u7a0b\u5e8f\u4e2d\u663e\u793a\u7684\u4ee3\u7801\u5b8c\u5168\u4e00\u81f4\u3002"
             },
             "scan": {
+                "data": {
+                    "QR": "\u4e8c\u7ef4\u7801"
+                },
                 "description": "\u4f7f\u7528 Smart Life \u5e94\u7528\u7a0b\u5e8f\u6216 Tuya Smart \u5e94\u7528\u7a0b\u5e8f\u626b\u63cf\u4ee5\u4e0b\u4e8c\u7ef4\u7801\u5b8c\u6210\u767b\u5f55\u3002\n\n\u5728\u5e94\u7528\u7a0b\u5e8f\u4e2d\u5b8c\u6210\u6b64\u6b65\u9aa4\u540e\uff0c\u7ee7\u7eed\u4e0b\u4e00\u6b65\u3002"
             },
             "user": {
@@ -36,6 +36,9 @@
             "carbon_monoxide": {
                 "name": "\u4e00\u6c27\u5316\u78b3"
             },
+            "coil_freeze": {
+                "name": "\u7ebf\u5708\u51b7\u51bb/\u9664\u971c"
+            },
             "cover_off": {
                 "name": "\u76d6\u4f4f"
             },
@@ -48,11 +51,26 @@
             "feeding": {
                 "name": "\u6295\u5582\u4e2d"
             },
+            "filter_cleaning": {
+                "name": "\u8fc7\u6ee4\u5668\u6e05\u6d01"
+            },
             "formaldehyde": {
                 "name": "\u7532\u919b"
             },
+            "high_temp": {
+                "name": "\u9ad8\u6e29"
+            },
+            "low_humidity": {
+                "name": "\u6e7f\u5ea6\u4f4e"
+            },
+            "low_temp": {
+                "name": "\u4f4e\u6e29"
+            },
             "methane": {
                 "name": "\u7532\u70f7"
+            },
+            "motor_fault": {
+                "name": "\u7535\u673a\u6545\u969c"
             },
             "pm25": {
                 "name": "PM2.5"
@@ -62,6 +80,9 @@
             },
             "tankfull": {
                 "name": "\u7bb1\u5df2\u6ee1"
+            },
+            "temp_error": {
+                "name": "\u6e29\u5ea6\u51fa\u9519"
             },
             "tilt": {
                 "name": "\u503e\u659c"
@@ -195,9 +216,6 @@
             },
             "indexed_cook_temperature": {
                 "name": "\u70f9\u996a\u6e29\u5ea6 {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "\u704c\u6e89\u65f6\u957f {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "\u6700\u9ad8\u4eae\u5ea6 {index}"
@@ -482,19 +500,20 @@
                     "smart": "\u667a\u80fd"
                 }
             },
+            "quick_heat_temperature": {
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "name": "\u5f55\u5236\u6a21\u5f0f",
                 "state": {
                     "1": "\u4ec5\u5f55\u5236\u4e8b\u4ef6",
                     "2": "\u6301\u7eed\u5f55\u5236"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "\u5173\u95ed",
-                    "on": "\u5f00\u542f",
-                    "power_off": "\u5173\u95ed",
-                    "power_on": "\u5f00\u542f"
                 }
             },
             "siren_mode": {
@@ -586,7 +605,7 @@
                 "name": "\u7a7a\u6c14\u8d28\u91cf",
                 "state": {
                     "good": "\u826f\u597d",
-                    "great": "\u6781\u4f73",
+                    "great": "\u4f1f\u5927",
                     "mild": "\u8f7b\u5fae",
                     "severe": "\u4e25\u91cd"
                 }
@@ -639,6 +658,9 @@
             },
             "cleaning_time": {
                 "name": "\u6e05\u626b\u65f6\u95f4"
+            },
+            "coil_temperature": {
+                "name": "\u7ebf\u5708\u6e29\u5ea6"
             },
             "concentration_carbon_dioxide": {
                 "name": "\u4e8c\u6c27\u5316\u78b3\u6d53\u5ea6"
@@ -703,6 +725,14 @@
             "inverter_output_power": {
                 "name": "\u9006\u53d8\u5668\u8f93\u51fa\u529f\u7387"
             },
+            "irrigation_status": {
+                "name": "\u72b6\u6001",
+                "state": {
+                    "auto": "\u81ea\u52a8",
+                    "idle": "\u7a7a\u95f2",
+                    "manual": "\u624b\u52a8"
+                }
+            },
             "last_amount": {
                 "name": "\u4e0a\u6b21\u6570\u91cf"
             },
@@ -752,6 +782,12 @@
                     "standby": "\u5f85\u673a",
                     "work": "\u5de5\u4f5c\u4e2d"
                 }
+            },
+            "outside_temperature": {
+                "name": "\u5ba4\u5916\u6e29\u5ea6"
+            },
+            "oxydo_reduction_potential": {
+                "name": "\u6c27\u8fd8\u539f\u7535\u4f4d"
             },
             "phase_a_current": {
                 "name": "\u76f8\u4f4d A \u7535\u6d41"
@@ -911,6 +947,11 @@
                 "name": "\u98ce\u5411"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "\u8b66\u62a5\u5668"
+            }
+        },
         "switch": {
             "anion": {
                 "name": "\u8d1f\u79bb\u5b50"
@@ -959,9 +1000,6 @@
             },
             "indexed_alarm": {
                 "name": "\u8b66\u62a5 {index}"
-            },
-            "indexed_socket": {
-                "name": "\u63d2\u5ea7 {index}"
             },
             "indexed_switch": {
                 "name": "\u5f00\u5173 {index}"
@@ -1082,9 +1120,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "\u9600\u95e8 {index}"
-            },
             "valve": {
                 "name": "\u9600\u95e8"
             }
@@ -1099,6 +1134,43 @@
         "deprecated_entity_new_valve": {
             "description": "Tuya \u5b9e\u4f53 \u201c{entity}\u201d \u5df2\u5f03\u7528\uff0c\u7531\u65b0\u7684\u9600\u95e8\u5b9e\u4f53\u53d6\u4ee3\u3002\n\u8bf7\u66f4\u65b0\u60a8\u7684\u4eea\u8868\u677f\u3001\u81ea\u52a8\u5316\u548c\u811a\u672c\uff0c\u7981\u7528 \u201c{entity}\u201d \u5e76\u91cd\u65b0\u52a0\u8f7d\u96c6\u6210/\u91cd\u65b0\u542f\u52a8 Home Assistant \u4ee5\u89e3\u51b3\u6b64\u95ee\u9898\u3002",
             "title": "\u201c{name}\u201d\u5df2\u5f03\u7528"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "\u5468\u4e94",
+                "monday": "\u5468\u4e00",
+                "saturday": "\u5468\u516d",
+                "sunday": "\u5468\u65e5",
+                "thursday": "\u5468\u56db",
+                "tuesday": "\u5468\u4e8c",
+                "wednesday": "\u5468\u4e09"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "time": {
+                    "name": "\u65f6\u95f4"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "name": "\u8bbe\u5907"
+                }
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "description": "\u6d82\u9e26\u5582\u98df\u5668\u3002",
+                    "name": "\u8bbe\u5907"
+                }
+            }
         }
     }
 }

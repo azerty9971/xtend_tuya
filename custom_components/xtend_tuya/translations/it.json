@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "La riautenticazione \u00e8 avvenuta con successo"
-        },
         "error": {
             "invalid_auth": "Autenticazione non valida",
             "login_error": "Errore di accesso ({code}): {msg}"
@@ -110,6 +107,12 @@
             },
             "cloud_recipe": {
                 "name": "Ricetta Cloud"
+            },
+            "cook_temperature": {
+                "name": "Temperatura di cottura"
+            },
+            "cook_time": {
+                "name": "Tempo di cottura"
             },
             "delay_clean_time": {
                 "name": "Ritardo del tempo di pulizia"
@@ -385,14 +388,6 @@
                     "2": "Registrazione continua"
                 }
             },
-            "relay_status": {
-                "state": {
-                    "off": "Spento",
-                    "on": "Acceso",
-                    "power_off": "Spento",
-                    "power_on": "Acceso"
-                }
-            },
             "siren_mode": {
                 "name": "Modalit\u00e0 sirena",
                 "state": {
@@ -542,6 +537,9 @@
             "duster_cloth_life": {
                 "name": "Durata del panno per spolverare"
             },
+            "excretion_time_day": {
+                "name": "Tempo di escrezione (giorno)"
+            },
             "excretion_times_day": {
                 "name": "Tempi di escrezione (giorno)"
             },
@@ -601,6 +599,11 @@
             "methane": {
                 "name": "Metano"
             },
+            "odor_elimination_status": {
+                "state": {
+                    "charge_done": "Carica completata"
+                }
+            },
             "phase_a_current": {
                 "name": "Corrente di fase A"
             },
@@ -645,6 +648,9 @@
             },
             "rolling_brush_life": {
                 "name": "Durata della spazzola rotante"
+            },
+            "session_energy": {
+                "name": "Energia della sessione"
             },
             "side_brush_life": {
                 "name": "Durata della spazzola laterale"

@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "La autenticaci\u00f3n se volvi\u00f3 a realizar correctamente"
-        },
         "error": {
             "invalid_auth": "Autenticaci\u00f3n no v\u00e1lida",
             "login_error": "Error de inicio de sesi\u00f3n ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Tu cuenta de Smart Life o Tuya Smart debe volver a autenticarse.\n\nSelecciona Enviar para obtener un c\u00f3digo QR que puedes escanear con la aplicaci\u00f3n.",
+                "title": "Autenticaci\u00f3n caducada para {name}"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "C\u00f3digo de usuario"
@@ -15,6 +16,9 @@
                 "description": "La integraci\u00f3n Tuya ahora utiliza un m\u00e9todo de inicio de sesi\u00f3n mejorado. Para volver a autenticarte con tu cuenta de Smart Life o Tuya Smart, debes introducir tu c\u00f3digo de usuario.\n\nPuedes encontrar este c\u00f3digo en la aplicaci\u00f3n Smart Life o Tuya Smart, en la pantalla **Ajustes** > **Cuenta y Seguridad**, e introducir el c\u00f3digo que se muestra en el campo **C\u00f3digo de Usuario**. El c\u00f3digo de usuario distingue entre may\u00fasculas y min\u00fasculas; por favor, aseg\u00farate de introducirlo exactamente como se muestra en la aplicaci\u00f3n."
             },
             "scan": {
+                "data": {
+                    "QR": "C\u00f3digo QR"
+                },
                 "description": "Utiliza la aplicaci\u00f3n Smart Life o la aplicaci\u00f3n Tuya Smart para escanear el siguiente c\u00f3digo QR para completar el inicio de sesi\u00f3n. \n \nContin\u00faa con el siguiente paso una vez que hayas completado este paso en la aplicaci\u00f3n."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Canal{index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Corte por impago"
+            },
             "bag_full": {
                 "name": "Bolsa llena"
+            },
+            "battery_alarm": {
+                "name": "Alarma de bater\u00eda"
             },
             "carbon_dioxide": {
                 "name": "Di\u00f3xido de carbono"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "Mon\u00f3xido de carbono"
             },
+            "coil_freeze": {
+                "name": "Congelaci\u00f3n/descongelaci\u00f3n del serpent\u00edn"
+            },
+            "cover_alarm": {
+                "name": "Alarma de cubierta"
+            },
             "cover_off": {
                 "name": "Destapar"
+            },
+            "current_unbalance": {
+                "name": "Desequilibrio de corriente"
             },
             "defrost": {
                 "name": "Descongelar"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Gota"
             },
+            "fall": {
+                "name": "Ca\u00edda"
+            },
+            "feed_blocked": {
+                "name": "Alimentaci\u00f3n bloqueada"
+            },
             "feeding": {
                 "name": "Alimentaci\u00f3n"
+            },
+            "filter_cleaning": {
+                "name": "Limpieza del filtro"
+            },
+            "fire": {
+                "name": "Incendio"
+            },
+            "food_stuck": {
+                "name": "Comida atascada"
             },
             "formaldehyde": {
                 "name": "Formaldeh\u00eddo"
             },
+            "high_power": {
+                "name": "Potencia elevada"
+            },
+            "high_temp": {
+                "name": "Temperatura alta"
+            },
+            "high_temperature_early_warning": {
+                "name": "Aviso de temperatura alta"
+            },
+            "leakage_current_alarm": {
+                "name": "Alarma de corriente de fuga"
+            },
+            "leakage_current_early_warning": {
+                "name": "Aviso de corriente de fuga"
+            },
+            "low_credit": {
+                "name": "Saldo bajo"
+            },
+            "low_humidity": {
+                "name": "Baja humedad"
+            },
+            "low_temp": {
+                "name": "Baja temperatura"
+            },
+            "magnetic_interference": {
+                "name": "Interferencia magn\u00e9tica"
+            },
+            "meter_hardware_alarm": {
+                "name": "Alarma del hardware del contador"
+            },
             "methane": {
                 "name": "Metano"
+            },
+            "motor_fault": {
+                "name": "Fallo del motor"
+            },
+            "no_credit": {
+                "name": "Sin saldo"
+            },
+            "overcurrent": {
+                "name": "Sobrecorriente"
+            },
+            "overcurrent_early_warning": {
+                "name": "Aviso de sobrecorriente"
+            },
+            "overload": {
+                "name": "Sobrecarga"
+            },
+            "overpower": {
+                "name": "Sobrecarga"
+            },
+            "overpower_early_warning": {
+                "name": "Aviso de sobrecarga"
+            },
+            "overvoltage": {
+                "name": "Sobretensi\u00f3n"
+            },
+            "overvoltage_early_warning": {
+                "name": "Aviso de sobretensi\u00f3n"
+            },
+            "phase_a_overpower": {
+                "name": "Sobrecarga de la fase A"
+            },
+            "phase_a_underpower": {
+                "name": "Potencia insuficiente de la fase A"
+            },
+            "phase_b_overpower": {
+                "name": "Sobrecarga de la fase B"
+            },
+            "phase_b_underpower": {
+                "name": "Potencia insuficiente de la fase B"
+            },
+            "phase_c_overpower": {
+                "name": "Sobrecarga de la fase C"
+            },
+            "phase_c_underpower": {
+                "name": "Potencia insuficiente de la fase C"
+            },
+            "phase_loss": {
+                "name": "P\u00e9rdida de fase"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Factor de potencia anormal"
+            },
+            "power_outage": {
+                "name": "Corte de suministro el\u00e9ctrico"
+            },
             "pressure": {
                 "name": "Presi\u00f3n"
+            },
+            "self_test": {
+                "name": "Autodiagn\u00f3stico"
+            },
+            "short_circuit": {
+                "name": "Cortocircuito"
+            },
+            "surge": {
+                "name": "Sobretensi\u00f3n transitoria"
             },
             "tankfull": {
                 "name": "Dep\u00f3sito lleno"
             },
+            "temp_error": {
+                "name": "Error de temperatura"
+            },
+            "temperature_difference": {
+                "name": "Fallo por diferencia de temperatura"
+            },
+            "terminal_alarm": {
+                "name": "Alarma del terminal"
+            },
             "tilt": {
                 "name": "Inclinaci\u00f3n"
+            },
+            "total_overpower": {
+                "name": "Sobrecarga total"
+            },
+            "total_underpower": {
+                "name": "Potencia insuficiente total"
+            },
+            "undervoltage": {
+                "name": "Subtensi\u00f3n"
+            },
+            "undervoltage_early_warning": {
+                "name": "Aviso de subtensi\u00f3n"
             },
             "valve": {
                 "name": "V\u00e1lvula"
@@ -73,27 +226,15 @@
                 "name": "COV"
             },
             "wet": {
-                "name": "H\u00famedo"
-            },
-            "in_clean": {
-                "name": "Limpieza autom\u00e1tica completada"
-            },
-            "dp_time_clear_flag": {
-                "name": "Limpieza programada activada"
+                "name": "Mojado"
             }
         },
         "button": {
-            "deep_clean": {
-                "name": "Limpieza a fondo"
-            },
             "factory_reset": {
                 "name": "Restablecimiento de f\u00e1brica"
             },
             "manual_clean": {
                 "name": "Limpieza manual"
-            },
-            "one_click_cleanup": {
-                "name": "Limpieza r\u00e1pida"
             },
             "reset_duster_cloth": {
                 "name": "Restablecer pa\u00f1o de limpieza"
@@ -181,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Reserva de bater\u00eda de respaldo"
             },
+            "charging_current": {
+                "name": "Corriente de carga"
+            },
             "cloud_recipe": {
                 "name": "Receta en la nube"
             },
@@ -190,14 +334,8 @@
             "cook_time": {
                 "name": "Tiempo de cocci\u00f3n"
             },
-            "capacity_calibration": {
-                "name": "Calibraci\u00f3n de capacidad"
-            },
             "delay_clean_time": {
                 "name": "Retrasar el tiempo de limpieza"
-            },
-            "detection_sensitivity": {
-                "name": "Sensibilidad de detecci\u00f3n"
             },
             "down_delay": {
                 "name": "Espera de bajada"
@@ -211,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "Tiempo de conservaci\u00f3n del calor"
             },
+            "height": {
+                "name": "Altura"
+            },
             "indexed_cook_temperature": {
                 "name": "Temperatura de cocci\u00f3n {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Duraci\u00f3n del riego {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Brillo m\u00e1ximo {index}"
@@ -231,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "L\u00edmite de potencia de salida del inversor"
+            },
+            "irrigation_duration": {
+                "name": "Duraci\u00f3n del riego"
             },
             "maximum_brightness": {
                 "name": "Brillo m\u00e1ximo"
@@ -253,11 +394,17 @@
             "powder": {
                 "name": "Polvo"
             },
+            "power_warning_threshold": {
+                "name": "Umbral de advertencia de potencia"
+            },
             "sensitivity": {
                 "name": "Sensibilidad"
             },
             "siren_duration": {
                 "name": "Duraci\u00f3n de la sirena"
+            },
+            "speed": {
+                "name": "Velocidad"
             },
             "target_dis_closest": {
                 "name": "Distancia del objetivo m\u00e1s cercano"
@@ -274,6 +421,15 @@
             "time": {
                 "name": "Hora"
             },
+            "video_brightness": {
+                "name": "Brillo del v\u00eddeo"
+            },
+            "video_contrast": {
+                "name": "Contraste de v\u00eddeo"
+            },
+            "video_sharpness": {
+                "name": "Nitidez de v\u00eddeo"
+            },
             "voice_times": {
                 "name": "Tiempos de voz"
             },
@@ -282,36 +438,6 @@
             },
             "water_level": {
                 "name": "Nivel del agua"
-            },
-            "sensitivity_cz": {
-                "name": "Sensibilidad CZ"
-            },
-            "sensitivity_wd": {
-                "name": "Sensibilidad WD"
-            },
-            "false_alarm": {
-                "name": "Umbral de falsas alarmas"
-            },
-            "study_timer": {
-                "name": "Temporizador de estudio"
-            },
-            "wd_detection": {
-                "name": "Distancia de detección WD"
-            },
-            "mov_min_detection": {
-                "name": "Distancia mínima de detección de movimiento"
-            },
-            "micro_min_detection": {
-                "name": "Distancia mínima de microdetección (ZG-205Z)"
-            },
-            "bre_min_detection": {
-                "name": "Distancia m\u00ednima de detecci\u00f3n de respiraci\u00f3n"
-            },
-            "sand_surface_calibration": {
-                "name": "Calibraci\u00f3n de superficie de arena"
-            },
-            "time_clear": {
-                "name": "Hora de limpieza programada"
             }
         },
         "select": {
@@ -348,6 +474,15 @@
             },
             "brightness": {
                 "name": "Brillo"
+            },
+            "charger_work_mode": {
+                "name": "Modo de carga",
+                "state": {
+                    "charge_energy": "Cargar por energ\u00eda",
+                    "charge_now": "Cargar ahora",
+                    "charge_pct": "Cargar hasta un porcentaje",
+                    "charge_schedule": "Programado"
+                }
             },
             "concentration": {
                 "name": "Concentraci\u00f3n"
@@ -493,6 +628,15 @@
                     "1": "Modo de funcionamiento continuo"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Modo de trabajo",
+                "state": {
+                    "boiling_quick": "Hervido r\u00e1pido",
+                    "setting_quick": "Calor r\u00e1pido",
+                    "temp_boiling": "Hervir y mantener caliente",
+                    "temp_setting": "Calentar y mantener caliente"
+                }
+            },
             "led_type": {
                 "name": "Tipo de fuente de luz",
                 "state": {
@@ -505,6 +649,7 @@
                 "name": "Modo de luz indicadora",
                 "state": {
                     "none": "Apagado",
+                    "on": "Encendido",
                     "pos": "Indica el estado del interruptor invertido",
                     "relay": "Indicar el estado de encendido/apagado"
                 }
@@ -530,14 +675,7 @@
                     "smart": "Inteligente"
                 }
             },
-            "record_mode": {
-                "name": "Modo de grabaci\u00f3n",
-                "state": {
-                    "1": "Grabar solo eventos",
-                    "2": "Grabaci\u00f3n continua"
-                }
-            },
-            "relay_status": {
+            "power_on_behavior": {
                 "name": "Comportamiento de encendido",
                 "state": {
                     "last": "Estado anterior",
@@ -546,6 +684,26 @@
                     "on": "Encendido",
                     "power_off": "Apagado",
                     "power_on": "Encendido"
+                }
+            },
+            "pump_mode": {
+                "name": "Modo"
+            },
+            "quick_heat_temperature": {
+                "name": "Temperatura de calentamiento r\u00e1pido",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "Modo de grabaci\u00f3n",
+                "state": {
+                    "1": "Grabar solo eventos",
+                    "2": "Grabaci\u00f3n continua"
                 }
             },
             "siren_mode": {
@@ -566,7 +724,7 @@
             "vacuum_cistern": {
                 "name": "Ajuste del dep\u00f3sito de agua",
                 "state": {
-                    "closed": "Cerrada",
+                    "closed": "Cerrado",
                     "high": "Alto",
                     "low": "Bajo",
                     "middle": "Media"
@@ -627,13 +785,6 @@
                     "96h": "96h",
                     "cancel": "Cancelar"
                 }
-            },
-            "unit_switch": {
-                "name": "Unidad de peso",
-                "state": {
-                    "kg": "Kilogramos",
-                    "lb": "Libras"
-                }
             }
         },
         "sensor": {
@@ -681,24 +832,29 @@
             "cat_litter_box_status": {
                 "name": "Estado",
                 "state": {
-                    "cleaning": "Limpiando",
-                    "clock": "Temporizador",
-                    "deodorization": "Desodorizando",
-                    "empty": "Vaciando",
-                    "level": "Nivelando",
-                    "off": "Apagado",
-                    "sleep": "Reposo",
+                    "clean": "Limpiando",
+                    "empty": "Vaciado",
+                    "level": "Nivelaci\u00f3n",
+                    "sleep": "Ahorro de energ\u00eda",
                     "standby": "En espera",
-                    "standly": "En espera",
-                    "uv": "UV",
-                    "waiting_cluster": "Esperando"
+                    "uv": "Desinfecci\u00f3n"
                 }
-            },
-            "bag_change_counting": {
-                "name": "Contador de cambios de bolsa"
             },
             "cat_weight": {
                 "name": "Peso del gato"
+            },
+            "charger_status": {
+                "name": "Estado",
+                "state": {
+                    "charger_charging": "Cargando",
+                    "charger_end": "Finalizado",
+                    "charger_fault": "Fallo",
+                    "charger_free": "Inactivo",
+                    "charger_free_fault": "Fallo en reposo",
+                    "charger_insert": "Enchufado",
+                    "charger_pause": "En pausa",
+                    "charger_wait": "Esperando"
+                }
             },
             "cleaning_area": {
                 "name": "\u00c1rea de limpieza"
@@ -706,8 +862,17 @@
             "cleaning_time": {
                 "name": "Tiempo de limpieza"
             },
+            "coil_temperature": {
+                "name": "Temperatura de la bobina"
+            },
+            "compressor_strength": {
+                "name": "Fuerza del compresor"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Concentraci\u00f3n de di\u00f3xido de carbono"
+            },
+            "countdown_end": {
+                "name": "Fin de la cuenta atr\u00e1s"
             },
             "current": {
                 "name": "Intensidad de corriente"
@@ -718,26 +883,20 @@
             "depth": {
                 "name": "Profundidad"
             },
-            "detection_near": {
-                "name": "Detecci\u00f3n cercana"
-            },
-            "distance": {
-                "name": "Distancia al objetivo"
-            },
             "dew_point_temperature": {
                 "name": "Punto de roc\u00edo"
             },
             "duster_cloth_life": {
                 "name": "Vida \u00fatil de la gamuza"
             },
+            "energy_today": {
+                "name": "Energ\u00eda de hoy"
+            },
             "excretion_time_day": {
                 "name": "Duraci\u00f3n de la excreci\u00f3n"
             },
             "excretion_times_day": {
                 "name": "Tiempos de excreci\u00f3n (d\u00eda)"
-            },
-            "fault": {
-                "name": "Error"
             },
             "feels_like_temperature": {
                 "name": "Se siente como"
@@ -751,11 +910,25 @@
             "filter_utilization": {
                 "name": "Utilizaci\u00f3n del filtro"
             },
+            "flow_temperature": {
+                "name": "Temperatura del flujo"
+            },
+            "food_level": {
+                "name": "Nivel de alimentos",
+                "state": {
+                    "full": "Lleno",
+                    "lack": "Vac\u00edo",
+                    "less": "Bajo"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldeh\u00eddo"
             },
             "gas": {
                 "name": "Gas"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Temperatura del intercambiador de calor"
             },
             "heat_index_temperature": {
                 "name": "\u00cdndice de calor"
@@ -775,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "Canal de temperatura de la sonda {index}"
             },
+            "inlet_temperature": {
+                "name": "Temperatura de entrada"
+            },
             "inverter_output_power": {
                 "name": "Potencia de salida del inversor"
+            },
+            "irrigation_status": {
+                "name": "Estado",
+                "state": {
+                    "auto": "Auto",
+                    "idle": "Inactivo",
+                    "manual": "Manual"
+                }
             },
             "last_amount": {
                 "name": "\u00daltima cantidad"
             },
             "last_operation_duration": {
                 "name": "Duraci\u00f3n de la \u00faltima operaci\u00f3n"
+            },
+            "last_watering_time": {
+                "name": "\u00daltimo riego"
+            },
+            "leakage_current": {
+                "name": "Corriente de fuga"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Energ\u00eda de carga de bater\u00eda en su vida \u00fatil"
@@ -816,11 +1006,18 @@
             "luminosity": {
                 "name": "Luminosidad"
             },
+            "meter_status": {
+                "name": "Estado",
+                "state": {
+                    "close": "Cerrado",
+                    "idle": "Inactivo",
+                    "monitor": "Supervisando",
+                    "warning": "Advertencia",
+                    "working": "En funcionamiento"
+                }
+            },
             "methane": {
                 "name": "Metano"
-            },
-            "mov_status": {
-                "name": "Estado de movimiento"
             },
             "odor_elimination_status": {
                 "name": "Estado",
@@ -831,17 +1028,35 @@
                     "work": "En funcionamiento"
                 }
             },
+            "outlet_temperature": {
+                "name": "Temperatura de salida"
+            },
+            "outside_temperature": {
+                "name": "Temperatura exterior"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Potencial de reducci\u00f3n de \u00f3xido"
+            },
+            "phase_a_apparent_power": {
+                "name": "Potencia aparente de la fase A"
+            },
             "phase_a_current": {
                 "name": "Corriente de la fase A"
-            },
-            "ponud": {
-                "name": "Peso del gato (lb)"
             },
             "phase_a_power": {
                 "name": "Potencia de la fase A"
             },
+            "phase_a_power_factor": {
+                "name": "Factor de potencia de la fase A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Potencia reactiva de la fase A"
+            },
             "phase_a_voltage": {
                 "name": "Tensi\u00f3n de la fase A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Potencia aparente de la fase B"
             },
             "phase_b_current": {
                 "name": "Corriente de la fase B"
@@ -849,14 +1064,29 @@
             "phase_b_power": {
                 "name": "Potencia de la fase B"
             },
+            "phase_b_power_factor": {
+                "name": "Factor de potencia de la fase B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Potencia reactiva de la fase B"
+            },
             "phase_b_voltage": {
                 "name": "Tensi\u00f3n de la fase B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Potencia aparente de la fase C"
             },
             "phase_c_current": {
                 "name": "Corriente de la fase C"
             },
             "phase_c_power": {
                 "name": "Potencia de la fase C"
+            },
+            "phase_c_power_factor": {
+                "name": "Factor de potencia de la fase C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Potencia reactiva de la fase C"
             },
             "phase_c_voltage": {
                 "name": "Tensi\u00f3n de la fase C"
@@ -879,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Precipitaci\u00f3n total hoy"
             },
+            "pump_speed": {
+                "name": "Velocidad"
+            },
             "pump_time": {
                 "name": "Duraci\u00f3n de la bomba de agua"
             },
             "pv_channel_power": {
                 "name": "Potencia del canal FV {index}"
             },
+            "reactive_power": {
+                "name": "Potencia reactiva"
+            },
             "remaining_time": {
                 "name": "Tiempo restante"
             },
             "rolling_brush_life": {
                 "name": "Vida \u00fatil del cepillo giratorio"
+            },
+            "session_energy": {
+                "name": "Energ\u00eda de la sesi\u00f3n"
             },
             "side_brush_life": {
                 "name": "Vida \u00fatil del cepillo lateral"
@@ -982,8 +1221,14 @@
                     "level_3": "Completa"
                 }
             },
+            "water_once": {
+                "name": "Consumo de agua de la sesi\u00f3n"
+            },
             "water_time": {
                 "name": "Duraci\u00f3n del consumo de agua"
+            },
+            "water_total": {
+                "name": "Consumo total de agua"
             },
             "wind_chill_index_temperature": {
                 "name": "\u00cdndice de sensaci\u00f3n t\u00e9rmica"
@@ -992,7 +1237,15 @@
                 "name": "Direcci\u00f3n del viento"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Notificaciones push de alarma"
+            },
             "anion": {
                 "name": "Ani\u00f3n"
             },
@@ -1001,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Limpieza autom\u00e1tica"
+            },
+            "auto_siren": {
+                "name": "Sirena de disparo autom\u00e1tico"
             },
             "battery_lock": {
                 "name": "Bloqueo de la bater\u00eda"
@@ -1011,20 +1267,17 @@
             "cry_detection": {
                 "name": "Detecci\u00f3n de llanto"
             },
-            "developer_mode": {
-                "name": "Modo desarrollador"
-            },
             "disinfection": {
                 "name": "Desinfecci\u00f3n"
             },
             "do_not_disturb": {
                 "name": "No molestar"
             },
+            "eco_mode": {
+                "name": "Modo Eco"
+            },
             "energy_saving": {
                 "name": "Ahorro de energ\u00eda"
-            },
-            "false_breath": {
-                "name": "Filtro de falsa respiraci\u00f3n"
             },
             "filter_cartridge_reset": {
                 "name": "Reinicio del cartucho de filtro"
@@ -1047,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Alarma {index}"
             },
-            "indexed_socket": {
-                "name": "Enchufe {index}"
-            },
             "indexed_switch": {
                 "name": "Interruptor {index}"
             },
@@ -1059,8 +1309,14 @@
             "ionizer": {
                 "name": "Ionizador"
             },
+            "keypad_sound": {
+                "name": "Sonido del teclado"
+            },
             "motion_alarm": {
                 "name": "Alarma de movimiento"
+            },
+            "motion_detection_zone": {
+                "name": "Utilice la zona de detecci\u00f3n de movimiento"
             },
             "motion_recording": {
                 "name": "Grabaci\u00f3n de movimiento"
@@ -1116,9 +1372,6 @@
             "sleep": {
                 "name": "Dormir"
             },
-            "sleep_new": {
-                "name": "Modo silencioso"
-            },
             "sleep_aid": {
                 "name": "Ayuda para dormir"
             },
@@ -1172,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "V\u00e1lvula {index}"
-            },
             "valve": {
                 "name": "V\u00e1lvula"
             }
@@ -1183,12 +1433,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "No se puede procesar la acci\u00f3n porque el dispositivo no proporciona un c\u00f3digo de funci\u00f3n correspondiente (se esperaba uno de {expected} en {available})."
+        },
+        "cannot_connect": {
+            "message": "No se ha podido conectar con la nube de Tuya."
+        },
+        "command_not_accepted": {
+            "message": "La nube de Tuya no acepta este comando o valor para este dispositivo (error {code})."
+        },
+        "command_rate_limited": {
+            "message": "La nube de Tuya est\u00e1 limitando las solicitudes. Int\u00e9ntalo de nuevo m\u00e1s tarde."
+        },
+        "command_rejected": {
+            "message": "La nube de Tuya ha rechazado el comando."
+        },
+        "command_rejected_with_reason": {
+            "message": "La nube de Tuya ha rechazado el comando (error {code})."
+        },
+        "command_sign_invalid": {
+            "message": "La nube de Tuya ha rechazado el comando porque la firma de la solicitud no es v\u00e1lida."
+        },
+        "device_not_found": {
+            "message": "No se ha encontrado el alimentador con ID {device_id}."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "El alimentador con ID {device_id} no admite la funci\u00f3n de plan de comidas."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "El alimentador con ID {device_id} no admite el estado de plan de comidas."
+        },
+        "device_not_tuya_device": {
+            "message": "Dispositivo con ID {device_id} no es un alimentador Tuya."
+        },
+        "invalid_meal_plan_data": {
+            "message": "No se pudieron analizar los datos del plan de comidas."
+        },
+        "send_command_failed": {
+            "message": "No se pudo enviar el comando a la nube de Tuya."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "La entidad Tuya `{entity}` est\u00e1 obsoleta y fue reemplazada por una nueva entidad de v\u00e1lvula. \nPor favor, actualiza tus paneles, automatizaciones y scripts, desactiva `{entity}` y vuelve a cargar la integraci\u00f3n/reinicia Home Assistant para solucionar este problema.",
             "title": "{name} est\u00e1 obsoleto"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Viernes",
+                "monday": "Lunes",
+                "saturday": "S\u00e1bado",
+                "sunday": "Domingo",
+                "thursday": "Jueves",
+                "tuesday": "Martes",
+                "wednesday": "Mi\u00e9rcoles"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "D\u00edas de la semana para el plan de comidas.",
+                    "name": "D\u00edas"
+                },
+                "enabled": {
+                    "description": "Si el plan de comidas est\u00e1 habilitado.",
+                    "name": "Habilitado"
+                },
+                "portion": {
+                    "description": "Cantidad en gramos",
+                    "name": "Porci\u00f3n"
+                },
+                "time": {
+                    "description": "Hora de la comida.",
+                    "name": "Hora"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Recupera un plan de alimentaci\u00f3n de un alimentador Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "El alimentador Tuya.",
+                    "name": "Dispositivo"
+                }
+            },
+            "name": "Obtener datos del plan de comidas"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Configura un plan de comidas en un alimentador Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "El alimentador Tuya.",
+                    "name": "Dispositivo"
+                },
+                "meal_plan": {
+                    "description": "Los datos del plan de comidas a establecer.",
+                    "name": "Plan de comidas"
+                }
+            },
+            "name": "Establecer los datos del plan de comidas del alimentador"
         }
     }
 }

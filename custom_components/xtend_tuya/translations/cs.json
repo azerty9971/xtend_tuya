@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Op\u011btovn\u00e9 ov\u011b\u0159en\u00ed bylo \u00fasp\u011b\u0161n\u00e9"
-        },
         "error": {
             "invalid_auth": "Neplatn\u00e9 ov\u011b\u0159en\u00ed",
             "login_error": "Chyba p\u0159ihl\u00e1\u0161en\u00ed ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Je nutn\u00e9 znovu ov\u011b\u0159it v\u00e1\u0161 \u00fa\u010det Smart Life nebo Tuya Smart.\n\nKlepn\u011bte na tla\u010d\u00edtko **Odeslat**, abyste z\u00edskali QR k\u00f3d, kter\u00fd naskenujete pomoc\u00ed aplikace.",
+                "title": "Platnost ov\u011b\u0159en\u00ed pro {name} vypr\u0161ela"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "U\u017eivatelsk\u00fd k\u00f3d"
@@ -15,6 +16,9 @@
                 "description": "Integrace Tuya nyn\u00ed pou\u017e\u00edv\u00e1 vylep\u0161enou metodu p\u0159ihla\u0161ov\u00e1n\u00ed. Chcete-li se znovu ov\u011b\u0159it pomoc\u00ed \u00fa\u010dtu Smart Life nebo Tuya Smart, mus\u00edte zadat sv\u016fj u\u017eivatelsk\u00fd k\u00f3d.\n\nTento k\u00f3d najdete v aplikaci Smart Life nebo Tuya Smart na obrazovce **Settings** > **Account and Security** a zadejte k\u00f3d zobrazen\u00fd v poli **User Code**. V tomto k\u00f3du se rozli\u0161uj\u00ed velk\u00e1 a mal\u00e1 p\u00edsmena, nezapome\u0148te jej zadat p\u0159esn\u011b tak, jak je uvedeno v aplikaci."
             },
             "scan": {
+                "data": {
+                    "QR": "QR k\u00f3d"
+                },
                 "description": "Pomoc\u00ed aplikace Smart Life nebo Tuya Smart naskenujte n\u00e1sleduj\u00edc\u00ed QR k\u00f3d a dokon\u010dete p\u0159ihl\u00e1\u0161en\u00ed.\n\nPo dokon\u010den\u00ed tohoto kroku v aplikaci pokra\u010dujte dal\u0161\u00edm krokem."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Kan\u00e1l {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "V\u00fdpadek z d\u016fvodu nedoplatk\u016f"
+            },
             "bag_full": {
                 "name": "Pln\u00e1 ta\u0161ka"
+            },
+            "battery_alarm": {
+                "name": "Alarm baterie"
             },
             "carbon_dioxide": {
                 "name": "Oxid uhli\u010dit\u00fd"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "Oxid uhelnat\u00fd"
             },
+            "coil_freeze": {
+                "name": "Zmrazen\u00ed/Odmrazen\u00ed c\u00edvky"
+            },
+            "cover_alarm": {
+                "name": "Alarm krytu"
+            },
             "cover_off": {
                 "name": "Kryt je pry\u010d"
+            },
+            "current_unbalance": {
+                "name": "Nerovnov\u00e1ha proudu"
             },
             "defrost": {
                 "name": "Rozmrazit"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Kapka"
             },
+            "fall": {
+                "name": "Podzim"
+            },
+            "feed_blocked": {
+                "name": "Zablokov\u00e1n kan\u00e1l"
+            },
             "feeding": {
                 "name": "Krmen\u00ed"
+            },
+            "filter_cleaning": {
+                "name": "\u010ci\u0161t\u011bn\u00ed filtru"
+            },
+            "fire": {
+                "name": "Ohe\u0148"
+            },
+            "food_stuck": {
+                "name": "Zaseknut\u00e9 \u017er\u00e1dlo"
             },
             "formaldehyde": {
                 "name": "Formaldehyd"
             },
+            "high_power": {
+                "name": "Vysok\u00fd v\u00fdkon"
+            },
+            "high_temp": {
+                "name": "Vysok\u00e1 teplota"
+            },
+            "high_temperature_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed vysok\u00e9 teploty"
+            },
+            "leakage_current_alarm": {
+                "name": "Porucha svodov\u00e9ho proudu"
+            },
+            "leakage_current_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed svodov\u00e9ho proudu"
+            },
+            "low_credit": {
+                "name": "N\u00edzk\u00fd kredit"
+            },
+            "low_humidity": {
+                "name": "N\u00edzk\u00e1 vlhkost"
+            },
+            "low_temp": {
+                "name": "N\u00edzk\u00e1 teplota"
+            },
+            "magnetic_interference": {
+                "name": "Magnetick\u00e9 ru\u0161en\u00ed"
+            },
+            "meter_hardware_alarm": {
+                "name": "Alarm hardwarov\u00e9ho m\u011b\u0159idla"
+            },
             "methane": {
                 "name": "Metan"
+            },
+            "motor_fault": {
+                "name": "Porucha motoru"
+            },
+            "no_credit": {
+                "name": "\u017d\u00e1dn\u00fd kredit"
+            },
+            "overcurrent": {
+                "name": "Nadproud"
+            },
+            "overcurrent_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed nadproudu"
+            },
+            "overload": {
+                "name": "P\u0159et\u00ed\u017een\u00ed"
+            },
+            "overpower": {
+                "name": "P\u0159et\u00ed\u017een\u00ed"
+            },
+            "overpower_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed p\u0159et\u00ed\u017een\u00ed"
+            },
+            "overvoltage": {
+                "name": "P\u0159ep\u011bt\u00ed"
+            },
+            "overvoltage_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed p\u0159ep\u011bt\u00ed"
+            },
+            "phase_a_overpower": {
+                "name": "P\u0159et\u00ed\u017een\u00ed f\u00e1ze A"
+            },
+            "phase_a_underpower": {
+                "name": "Nedostate\u010dn\u00fd v\u00fdkon f\u00e1ze A"
+            },
+            "phase_b_overpower": {
+                "name": "P\u0159et\u00ed\u017een\u00ed f\u00e1ze B"
+            },
+            "phase_b_underpower": {
+                "name": "Nedostate\u010dn\u00fd v\u00fdkon f\u00e1ze B"
+            },
+            "phase_c_overpower": {
+                "name": "P\u0159et\u00ed\u017een\u00ed f\u00e1ze C"
+            },
+            "phase_c_underpower": {
+                "name": "Nedostate\u010dn\u00fd v\u00fdkon f\u00e1ze C"
+            },
+            "phase_loss": {
+                "name": "Ztr\u00e1ta f\u00e1ze"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Abnorm\u00e1ln\u00ed \u00fa\u010din\u00edk"
+            },
+            "power_outage": {
+                "name": "V\u00fdpadek proudu"
+            },
             "pressure": {
                 "name": "Tlak"
+            },
+            "self_test": {
+                "name": "Autotest"
+            },
+            "short_circuit": {
+                "name": "Zkrat"
+            },
+            "surge": {
+                "name": "N\u00e1r\u016fst"
             },
             "tankfull": {
                 "name": "Pln\u00e1 n\u00e1dr\u017e"
             },
+            "temp_error": {
+                "name": "Chyba teploty"
+            },
+            "temperature_difference": {
+                "name": "Porucha teplotn\u00edho rozd\u00edlu"
+            },
+            "terminal_alarm": {
+                "name": "Alarm termin\u00e1lu"
+            },
             "tilt": {
                 "name": "N\u00e1klon"
+            },
+            "total_overpower": {
+                "name": "Celkov\u00e9 p\u0159et\u00ed\u017een\u00ed"
+            },
+            "total_underpower": {
+                "name": "Celkov\u00fd nedostatek v\u00fdkonu"
+            },
+            "undervoltage": {
+                "name": "Podp\u011bt\u00ed"
+            },
+            "undervoltage_early_warning": {
+                "name": "V\u010dasn\u00e9 varov\u00e1n\u00ed podp\u011bt\u00ed"
             },
             "valve": {
                 "name": "Ventil"
@@ -110,7 +263,7 @@
                 "name": "Z\u00e1v\u011bs"
             },
             "indexed_curtain": {
-                "name": "Z\u00e1clona {index}"
+                "name": "Z\u00e1v\u011bs {index}"
             },
             "indexed_door": {
                 "name": "Dve\u0159e {index}"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Rezerva z\u00e1lo\u017en\u00ed baterie"
             },
+            "charging_current": {
+                "name": "Nab\u00edjec\u00ed proud"
+            },
             "cloud_recipe": {
                 "name": "Cloudov\u00fd recept"
             },
@@ -193,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "Doba uchov\u00e1n\u00ed tepla"
             },
+            "height": {
+                "name": "V\u00fd\u0161ka"
+            },
             "indexed_cook_temperature": {
                 "name": "Teplota va\u0159en\u00ed {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Doba zavla\u017eov\u00e1n\u00ed {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Maxim\u00e1ln\u00ed jas {index}"
@@ -213,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Omezen\u00ed v\u00fdstupn\u00edho v\u00fdkonu st\u0159\u00edda\u010de"
+            },
+            "irrigation_duration": {
+                "name": "D\u00e9lka zavla\u017eov\u00e1n\u00ed"
             },
             "maximum_brightness": {
                 "name": "Maxim\u00e1ln\u00ed jas"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "Pr\u00e1\u0161ek"
             },
+            "power_warning_threshold": {
+                "name": "Prahov\u00e1 hodnota varov\u00e1n\u00ed p\u0159ed nap\u00e1jen\u00edm"
+            },
             "sensitivity": {
                 "name": "Citlivost"
             },
             "siren_duration": {
                 "name": "D\u00e9lka sir\u00e9ny"
+            },
+            "speed": {
+                "name": "Rychlost"
             },
             "target_dis_closest": {
                 "name": "Nejbli\u017e\u0161\u00ed c\u00edlov\u00e1 vzd\u00e1lenost"
@@ -255,6 +420,15 @@
             },
             "time": {
                 "name": "\u010cas"
+            },
+            "video_brightness": {
+                "name": "Jas videa"
+            },
+            "video_contrast": {
+                "name": "Kontrast videa"
+            },
+            "video_sharpness": {
+                "name": "Ostrost videa"
             },
             "voice_times": {
                 "name": "\u010casy hlasem"
@@ -286,8 +460,8 @@
             "blanket_level": {
                 "name": "\u00darove\u0148",
                 "state": {
-                    "level_1": "N\u00edzk\u00fd",
-                    "level_10": "Vysok\u00fd",
+                    "level_1": "N\u00edzk\u00e9",
+                    "level_10": "Vysok\u00e9",
                     "level_2": "\u00darove\u0148 2",
                     "level_3": "\u00darove\u0148 3",
                     "level_4": "\u00darove\u0148 4",
@@ -300,6 +474,15 @@
             },
             "brightness": {
                 "name": "Jas"
+            },
+            "charger_work_mode": {
+                "name": "Re\u017eim nab\u00edjen\u00ed",
+                "state": {
+                    "charge_energy": "Nab\u00edjen\u00ed energi\u00ed",
+                    "charge_now": "Nab\u00edt nyn\u00ed",
+                    "charge_pct": "Nab\u00edjen\u00ed na procento",
+                    "charge_schedule": "Napl\u00e1nov\u00e1no"
+                }
             },
             "concentration": {
                 "name": "Koncentrace"
@@ -410,8 +593,8 @@
             "indexed_blanket_level": {
                 "name": "\u00darove\u0148 {index}",
                 "state": {
-                    "level_1": "N\u00edzk\u00fd",
-                    "level_10": "Vysok\u00fd",
+                    "level_1": "N\u00edzk\u00e9",
+                    "level_10": "Vysok\u00e9",
                     "level_2": "\u00darove\u0148 2",
                     "level_3": "\u00darove\u0148 3",
                     "level_4": "\u00darove\u0148 4",
@@ -445,6 +628,15 @@
                     "1": "Nep\u0159etr\u017eit\u00fd pracovn\u00ed re\u017eim"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Pracovn\u00ed re\u017eim",
+                "state": {
+                    "boiling_quick": "Rychl\u00e9 va\u0159en\u00ed",
+                    "setting_quick": "Rychl\u00fd oh\u0159ev",
+                    "temp_boiling": "Va\u0159it a udr\u017eovat tepl\u00e9",
+                    "temp_setting": "Zah\u0159\u00e1t a udr\u017eovat tepl\u00e9"
+                }
+            },
             "led_type": {
                 "name": "Typ sv\u011bteln\u00e9ho zdroje",
                 "state": {
@@ -457,6 +649,7 @@
                 "name": "Re\u017eim sv\u011bteln\u00e9ho indik\u00e1toru",
                 "state": {
                     "none": "Vypnuto",
+                    "on": "Zapnuto",
                     "pos": "Indikace obr\u00e1cen\u00e9ho stavu sp\u00edna\u010de",
                     "relay": "Indikuje stav zapnut\u00ed/vypnut\u00ed"
                 }
@@ -470,9 +663,9 @@
             "motion_sensitivity": {
                 "name": "Citlivost detekce pohybu",
                 "state": {
-                    "0": "N\u00edzk\u00fd",
+                    "0": "N\u00edzk\u00e9",
                     "1": "St\u0159edn\u00ed",
-                    "2": "Vysok\u00fd"
+                    "2": "Vysok\u00e9"
                 }
             },
             "odor_elimination_mode": {
@@ -482,14 +675,7 @@
                     "smart": "Chytr\u00fd"
                 }
             },
-            "record_mode": {
-                "name": "Re\u017eim z\u00e1znamu",
-                "state": {
-                    "1": "Nahr\u00e1t jen ud\u00e1lost",
-                    "2": "Nep\u0159etr\u017eit\u00e9 nahr\u00e1v\u00e1n\u00ed"
-                }
-            },
-            "relay_status": {
+            "power_on_behavior": {
                 "name": "Chov\u00e1n\u00ed p\u0159i zapnut\u00ed",
                 "state": {
                     "last": "P\u0159edchoz\u00ed stav",
@@ -498,6 +684,26 @@
                     "on": "Zapnuto",
                     "power_off": "Vypnuto",
                     "power_on": "Zapnuto"
+                }
+            },
+            "pump_mode": {
+                "name": "Re\u017eim"
+            },
+            "quick_heat_temperature": {
+                "name": "Teplota rychl\u00e9ho oh\u0159evu",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "Re\u017eim z\u00e1znamu",
+                "state": {
+                    "1": "Nahr\u00e1t jen ud\u00e1lost",
+                    "2": "Nep\u0159etr\u017eit\u00e9 nahr\u00e1v\u00e1n\u00ed"
                 }
             },
             "siren_mode": {
@@ -519,8 +725,8 @@
                 "name": "Nastaven\u00ed n\u00e1dr\u017ee na vodu",
                 "state": {
                     "closed": "Zav\u0159eno",
-                    "high": "Vysok\u00fd",
-                    "low": "N\u00edzk\u00fd",
+                    "high": "Vysok\u00e9",
+                    "low": "N\u00edzk\u00e9",
                     "middle": "St\u0159edn\u00ed"
                 }
             },
@@ -637,14 +843,36 @@
             "cat_weight": {
                 "name": "Hmotnost ko\u010dky"
             },
+            "charger_status": {
+                "name": "Stav",
+                "state": {
+                    "charger_charging": "Nab\u00edjen\u00ed",
+                    "charger_end": "Dokon\u010deno",
+                    "charger_fault": "Porucha",
+                    "charger_free": "Ne\u010dinn\u00e9",
+                    "charger_free_fault": "Chyba v klidu",
+                    "charger_insert": "Zapojeno",
+                    "charger_pause": "Pozastaveno",
+                    "charger_wait": "\u010cek\u00e1n\u00ed"
+                }
+            },
             "cleaning_area": {
-                "name": "Oblast \u00faklidu"
+                "name": "Ukl\u00edzen\u00e1 oblast"
             },
             "cleaning_time": {
                 "name": "Doba \u00faklidu"
             },
+            "coil_temperature": {
+                "name": "Teplota c\u00edvky"
+            },
+            "compressor_strength": {
+                "name": "S\u00edla kompresoru"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Koncentrace oxidu uhli\u010dit\u00e9ho"
+            },
+            "countdown_end": {
+                "name": "Konec odpo\u010d\u00edt\u00e1v\u00e1n\u00ed"
             },
             "current": {
                 "name": "Proud"
@@ -660,6 +888,9 @@
             },
             "duster_cloth_life": {
                 "name": "\u017divotnost prachovky"
+            },
+            "energy_today": {
+                "name": "Energie dnes"
             },
             "excretion_time_day": {
                 "name": "Doba vylu\u010dov\u00e1n\u00ed"
@@ -679,11 +910,25 @@
             "filter_utilization": {
                 "name": "Vyu\u017eit\u00ed filtru"
             },
+            "flow_temperature": {
+                "name": "Teplota pr\u016ftoku"
+            },
+            "food_level": {
+                "name": "Objem \u017er\u00e1dla",
+                "state": {
+                    "full": "Pln\u00e9",
+                    "lack": "Pr\u00e1zdn\u00e9",
+                    "less": "N\u00edzk\u00e9"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehyd"
             },
             "gas": {
                 "name": "Plyn"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Teplota v\u00fdm\u011bn\u00edku tepla"
             },
             "heat_index_temperature": {
                 "name": "Teplotn\u00ed index"
@@ -703,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "Teplotn\u00ed kan\u00e1l sondy {index}"
             },
+            "inlet_temperature": {
+                "name": "Vstupn\u00ed teplota"
+            },
             "inverter_output_power": {
                 "name": "V\u00fdstupn\u00ed v\u00fdkon st\u0159\u00edda\u010de"
+            },
+            "irrigation_status": {
+                "name": "Stav",
+                "state": {
+                    "auto": "Automaticky",
+                    "idle": "Ne\u010dinn\u00e9",
+                    "manual": "Ru\u010dn\u011b"
+                }
             },
             "last_amount": {
                 "name": "Posledn\u00ed objem"
             },
             "last_operation_duration": {
                 "name": "Doba trv\u00e1n\u00ed posledn\u00ed operace"
+            },
+            "last_watering_time": {
+                "name": "\u010cas posledn\u00edho zal\u00e9v\u00e1n\u00ed"
+            },
+            "leakage_current": {
+                "name": "Svodov\u00fd proud"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Dobit\u00e1 energie baterie za dobu \u017eivotnosti"
@@ -736,13 +998,23 @@
             "liquid_state": {
                 "name": "Stav kapaliny",
                 "state": {
-                    "lower_alarm": "N\u00edzk\u00fd",
+                    "lower_alarm": "N\u00edzk\u00e9",
                     "normal": "Norm\u00e1ln\u00ed",
-                    "upper_alarm": "Vysok\u00fd"
+                    "upper_alarm": "Vysok\u00e9"
                 }
             },
             "luminosity": {
                 "name": "Sv\u00edtivost"
+            },
+            "meter_status": {
+                "name": "Stav",
+                "state": {
+                    "close": "Zav\u0159eno",
+                    "idle": "Ne\u010dinn\u00e9",
+                    "monitor": "Sledov\u00e1n\u00ed",
+                    "warning": "Varov\u00e1n\u00ed",
+                    "working": "Pracuje"
+                }
             },
             "methane": {
                 "name": "Metan"
@@ -756,14 +1028,35 @@
                     "work": "Pracuje"
                 }
             },
+            "outlet_temperature": {
+                "name": "V\u00fdstupn\u00ed teplota"
+            },
+            "outside_temperature": {
+                "name": "Venkovn\u00ed teplota"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Oxida\u010dn\u011b-reduk\u010dn\u00ed potenci\u00e1l"
+            },
+            "phase_a_apparent_power": {
+                "name": "Zd\u00e1nliv\u00fd v\u00fdkon f\u00e1ze A"
+            },
             "phase_a_current": {
                 "name": "Proud f\u00e1ze A"
             },
             "phase_a_power": {
                 "name": "V\u00fdkon f\u00e1ze A"
             },
+            "phase_a_power_factor": {
+                "name": "\u00da\u010din\u00edk f\u00e1ze A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Jalov\u00fd v\u00fdkon f\u00e1ze A"
+            },
             "phase_a_voltage": {
                 "name": "Nap\u011bt\u00ed f\u00e1ze A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Zd\u00e1nliv\u00fd v\u00fdkon f\u00e1ze B"
             },
             "phase_b_current": {
                 "name": "Proud f\u00e1ze B"
@@ -771,14 +1064,29 @@
             "phase_b_power": {
                 "name": "V\u00fdkon f\u00e1ze B"
             },
+            "phase_b_power_factor": {
+                "name": "\u00da\u010din\u00edk f\u00e1ze B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Jalov\u00fd v\u00fdkon f\u00e1ze B"
+            },
             "phase_b_voltage": {
                 "name": "Nap\u011bt\u00ed f\u00e1ze B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Zd\u00e1nliv\u00fd v\u00fdkon f\u00e1ze C"
             },
             "phase_c_current": {
                 "name": "Proud f\u00e1ze C"
             },
             "phase_c_power": {
                 "name": "V\u00fdkon f\u00e1ze C"
+            },
+            "phase_c_power_factor": {
+                "name": "\u00da\u010din\u00edk f\u00e1ze C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Jalov\u00fd v\u00fdkon f\u00e1ze C"
             },
             "phase_c_voltage": {
                 "name": "Nap\u011bt\u00ed f\u00e1ze C"
@@ -801,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Celkov\u00fd \u00fahrn sr\u00e1\u017eek dnes"
             },
+            "pump_speed": {
+                "name": "Rychlost"
+            },
             "pump_time": {
                 "name": "Doba trv\u00e1n\u00ed vodn\u00edho \u010derpadla"
             },
             "pv_channel_power": {
                 "name": "V\u00fdkon FV kan\u00e1lu {index}"
             },
+            "reactive_power": {
+                "name": "Jalov\u00fd v\u00fdkon"
+            },
             "remaining_time": {
                 "name": "Zb\u00fdvaj\u00edc\u00ed \u010das"
             },
             "rolling_brush_life": {
                 "name": "\u017divotnost oto\u010dn\u00e9ho kart\u00e1\u010de"
+            },
+            "session_energy": {
+                "name": "Energie relace"
             },
             "side_brush_life": {
                 "name": "\u017divotnost bo\u010dn\u00edho kart\u00e1\u010de"
@@ -849,7 +1166,7 @@
                 "name": "Celkov\u00e1 absorpce \u010d\u00e1stic"
             },
             "total_cleaning_area": {
-                "name": "Celkov\u00e1 uklizen\u00e1 plocha"
+                "name": "Celkov\u00e1 ukl\u00edzen\u00e1 oblast"
             },
             "total_cleaning_time": {
                 "name": "Celkov\u00e1 doba \u00faklidu"
@@ -899,13 +1216,19 @@
             "water_level_state": {
                 "name": "Hladina vody",
                 "state": {
-                    "level_1": "N\u00edzk\u00fd",
+                    "level_1": "N\u00edzk\u00e9",
                     "level_2": "St\u0159edn\u00ed",
-                    "level_3": "Pln\u00e1"
+                    "level_3": "Pln\u00e9"
                 }
+            },
+            "water_once": {
+                "name": "Spot\u0159eba vody b\u011bhem relace"
             },
             "water_time": {
                 "name": "Doba spot\u0159eby vody"
+            },
+            "water_total": {
+                "name": "Celkov\u00e1 spot\u0159eba vody"
             },
             "wind_chill_index_temperature": {
                 "name": "Index chladn\u00e9ho v\u011btru"
@@ -914,7 +1237,15 @@
                 "name": "Sm\u011br v\u011btru"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Sir\u00e9na"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Push ozn\u00e1men\u00ed alarmu"
+            },
             "anion": {
                 "name": "Anion"
             },
@@ -923,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Automatick\u00e9 \u010di\u0161t\u011bn\u00ed"
+            },
+            "auto_siren": {
+                "name": "Automaticky spustit sir\u00e9nu"
             },
             "battery_lock": {
                 "name": "Z\u00e1mek baterie"
@@ -938,6 +1272,9 @@
             },
             "do_not_disturb": {
                 "name": "Neru\u0161it"
+            },
+            "eco_mode": {
+                "name": "Re\u017eim ECO"
             },
             "energy_saving": {
                 "name": "\u00daspora energie"
@@ -963,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Alarm {index}"
             },
-            "indexed_socket": {
-                "name": "Z\u00e1suvka {index}"
-            },
             "indexed_switch": {
                 "name": "Sp\u00edna\u010d {index}"
             },
@@ -975,8 +1309,14 @@
             "ionizer": {
                 "name": "Ioniz\u00e1tor"
             },
+            "keypad_sound": {
+                "name": "Zvuk kl\u00e1vesnice"
+            },
             "motion_alarm": {
                 "name": "Pohybov\u00fd alarm"
+            },
+            "motion_detection_zone": {
+                "name": "Pou\u017e\u00edt z\u00f3nu detekce pohybu"
             },
             "motion_recording": {
                 "name": "Z\u00e1znam pohybu"
@@ -1085,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Ventil {index}"
-            },
             "valve": {
                 "name": "Ventil"
             }
@@ -1096,12 +1433,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Akci nelze zpracovat, proto\u017ee za\u0159\u00edzen\u00ed neposkytuje odpov\u00eddaj\u00edc\u00ed funk\u010dn\u00ed k\u00f3d (o\u010dek\u00e1v\u00e1 se jeden z {expected} z {available})."
+        },
+        "cannot_connect": {
+            "message": "Nelze se p\u0159ipojit ke cloudu Tuya."
+        },
+        "command_not_accepted": {
+            "message": "Cloud Tuya tento p\u0159\u00edkaz nebo hodnotu pro toto za\u0159\u00edzen\u00ed nep\u0159ij\u00edm\u00e1 (chyba {code})."
+        },
+        "command_rate_limited": {
+            "message": "Cloud Tuya omezuje po\u017eadavky, zkuste to znovu pozd\u011bji."
+        },
+        "command_rejected": {
+            "message": "Cloud Tuya p\u0159\u00edkaz odm\u00edtl."
+        },
+        "command_rejected_with_reason": {
+            "message": "Cloud Tuya odm\u00edtl p\u0159\u00edkaz (chyba {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Cloud Tuya p\u0159\u00edkaz odm\u00edtl, proto\u017ee podpis po\u017eadavku je neplatn\u00fd."
+        },
+        "device_not_found": {
+            "message": "Krm\u00edtko s ID {device_id} nebylo mo\u017en\u00e9 nal\u00e9zt."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Krm\u00edtko s ID {device_id} nepodporuje funkci j\u00eddeln\u00ed\u010dku."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Krm\u00edtko s ID {device_id} nepodporuje stav j\u00eddeln\u00ed\u010dku."
+        },
+        "device_not_tuya_device": {
+            "message": "Za\u0159\u00edzen\u00ed s ID {device_id} nen\u00ed krm\u00edtko Tuya."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Nelze analyzovat data j\u00eddeln\u00ed\u010dku."
+        },
+        "send_command_failed": {
+            "message": "Nepoda\u0159ilo se odeslat p\u0159\u00edkaz do cloudu Tuya."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Entita Tuya \"{entity}\" je zastaral\u00e1 a byla nahrazena novou entitou ventilu.\nAktualizujte ovl\u00e1dac\u00ed panely, automatizace a skripty, deaktivujte \"{entity}\" a znovu na\u010dt\u011bte integraci/restartujte Home Assistanta, abyste tento probl\u00e9m vy\u0159e\u0161ili.",
             "title": "{name} je zastaral\u00fd"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "P\u00e1tek",
+                "monday": "Pond\u011bl\u00ed",
+                "saturday": "Sobota",
+                "sunday": "Ned\u011ble",
+                "thursday": "\u010ctvrtek",
+                "tuesday": "\u00dater\u00fd",
+                "wednesday": "St\u0159eda"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Dny v t\u00fddnu pro j\u00eddeln\u00ed\u010dek.",
+                    "name": "Dny"
+                },
+                "enabled": {
+                    "description": "Zda je j\u00eddeln\u00ed\u010dek povolen.",
+                    "name": "Povoleno"
+                },
+                "portion": {
+                    "description": "Mno\u017estv\u00ed v gramech",
+                    "name": "Porce"
+                },
+                "time": {
+                    "description": "\u010cas j\u00eddla.",
+                    "name": "\u010cas"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Na\u010dte j\u00eddeln\u00ed\u010dek z krm\u00edtka Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "Krm\u00edtko Tuya.",
+                    "name": "Za\u0159\u00edzen\u00ed"
+                }
+            },
+            "name": "Z\u00edskat data o j\u00eddeln\u00ed\u010dku z krm\u00edtka"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Nastav\u00ed j\u00eddeln\u00ed\u010dek v krm\u00edtku Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "Krm\u00edtko Tuya.",
+                    "name": "Za\u0159\u00edzen\u00ed"
+                },
+                "meal_plan": {
+                    "description": "Data j\u00eddeln\u00ed\u010dku, kter\u00e1 maj\u00ed b\u00fdt nastavena.",
+                    "name": "J\u00eddeln\u00ed\u010dek"
+                }
+            },
+            "name": "Nastavit data o j\u00eddeln\u00ed\u010dku do krm\u00edtka"
         }
     }
 }

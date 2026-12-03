@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Autentikasi ulang berhasil"
-        },
         "error": {
             "invalid_auth": "Autentikasi tidak valid",
             "login_error": "Kesalahan masuk ({code}): {msg}"
@@ -264,14 +261,6 @@
                 "state": {
                     "1": "Rekam peristiwa saja",
                     "2": "Perekaman terus menerus"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Mati",
-                    "on": "Nyala",
-                    "power_off": "Mati",
-                    "power_on": "Nyala"
                 }
             },
             "target_humidity": {

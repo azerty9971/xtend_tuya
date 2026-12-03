@@ -263,14 +263,6 @@
                     "2": "\u00cenregistrare continu\u0103"
                 }
             },
-            "relay_status": {
-                "state": {
-                    "off": "Oprit",
-                    "on": "Pornit",
-                    "power_off": "Oprit",
-                    "power_on": "Pornit"
-                }
-            },
             "target_humidity": {
                 "name": "Umiditate \u021bint\u0103"
             },

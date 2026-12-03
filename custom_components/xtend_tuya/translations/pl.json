@@ -1,14 +1,19 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Ponowne uwierzytelnienie si\u0119 powiod\u0142o"
-        },
         "error": {
             "invalid_auth": "Niepoprawne uwierzytelnienie",
             "login_error": "B\u0142\u0105d logowania ({code}): {msg}"
         }
     },
     "entity": {
+        "binary_sensor": {
+            "carbon_dioxide": {
+                "name": "Dwutlenek w\u0119gla"
+            },
+            "carbon_monoxide": {
+                "name": "Tlenek w\u0119gla"
+            }
+        },
         "cover": {
             "blind": {
                 "name": "\u017baluzja"
@@ -70,7 +75,7 @@
             },
             "curtain_mode": {
                 "state": {
-                    "morning": "ranek",
+                    "morning": "Poranek",
                     "night": "noc"
                 }
             },
@@ -130,6 +135,14 @@
                     "work": "praca"
                 }
             },
+            "indexed_led_type": {
+                "name": "Typ \u017ar\u00f3d\u0142a \u015bwiat\u0142a {index}",
+                "state": {
+                    "halogen": "halogen",
+                    "incandescent": "jarzeni\u00f3wka",
+                    "led": "LED"
+                }
+            },
             "ipc_work_mode": {
                 "state": {
                     "0": "tryb niskiego poboru mocy",
@@ -155,12 +168,9 @@
                     "2": "ci\u0105g\u0142e nagrywanie"
                 }
             },
-            "relay_status": {
+            "siren_mode": {
                 "state": {
-                    "off": "wy\u0142\u0105czono",
-                    "on": "w\u0142\u0105czono",
-                    "power_off": "wy\u0142\u0105czono",
-                    "power_on": "w\u0142\u0105czono"
+                    "normal": "normalny"
                 }
             },
             "target_humidity": {
@@ -269,6 +279,9 @@
             "power": {
                 "name": "Moc"
             },
+            "precipitation_intensity": {
+                "name": "Intensywno\u015b\u0107 opad\u00f3w"
+            },
             "sous_vide_status": {
                 "state": {
                     "standby": "tryb czuwania"
@@ -285,11 +298,14 @@
             },
             "voltage": {
                 "name": "Napi\u0119cie"
+            },
+            "wind_direction": {
+                "name": "Kierunek wiatru"
             }
         },
         "switch": {
             "child_lock": {
-                "name": "Blokada dzieci\u0119ca"
+                "name": "Blokada przed dzie\u0107mi"
             }
         }
     }

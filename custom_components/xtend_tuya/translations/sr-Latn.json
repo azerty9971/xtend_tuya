@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Ponovna prijava je uspe\u0161na"
-        },
         "error": {
-            "invalid_auth": "Neispravna prijava",
+            "invalid_auth": "Neva\u017ee\u0107i podaci za prijavu",
             "login_error": "Login error ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Potrebno je ponovo autentifikovati va\u0161 Smart Life ili Tuya Smart nalog.\n\nIzaberite **Po\u0161alji** da biste dobili QR kod za skeniranje aplikacijom.",
+                "title": "Prijava je istekla za {name}"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Korisni\u010dki kod"
@@ -15,6 +16,9 @@
                 "description": "Tuya integracija sada koristi unapre\u0111eni metod prijave. Da ponovo potvrdite va\u0161 Smart Life ili Tuya Smart nalog, potrebno je da unesete va\u0161 korisni\u010dki kod.\n\nOvaj kod mo\u017eete prona\u0107i u aplikaciji Smart Life ili Tuya Smart u meniju **Pode\u0161avanja** > **Nalog i bezbednost**, i uneti kod prikazan u polju **Korisni\u010dki kod**. Kod razlikuje velika i mala slova, zato ga unesi ta\u010dno onako kako je prikazan u aplikaciji."
             },
             "scan": {
+                "data": {
+                    "QR": "QR k\u00f4d"
+                },
                 "description": "Koristi aplikaciju Smart Life ili Tuya Smart da skenira\u0161 slede\u0107i QR kod i zavr\u0161i\u0161 prijavu.\n\nNastavi na slede\u0107i korak kada zavr\u0161i\u0161 ovaj korak u aplikaciji."
             },
             "user": {
@@ -25,19 +29,39 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Kanal {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Prekid zbog dugovanja"
+            },
             "bag_full": {
                 "name": "Kesa puna"
             },
+            "battery_alarm": {
+                "name": "Alarm baterije"
+            },
             "carbon_dioxide": {
-                "name": "Ugljen dioksid"
+                "name": "Ugljen-dioksid"
             },
             "carbon_monoxide": {
                 "name": "Ugljen-monoksid"
             },
+            "coil_freeze": {
+                "name": "Zamrzavanje/odmrzavanje zavojnice"
+            },
+            "cover_alarm": {
+                "name": "Alarm poklopca"
+            },
             "cover_off": {
                 "name": "Poklopac skinut"
+            },
+            "current_unbalance": {
+                "name": "Neravnote\u017ea struje"
             },
             "defrost": {
                 "name": "Odmrzavanje"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Ispusti"
             },
+            "fall": {
+                "name": "Pad"
+            },
+            "feed_blocked": {
+                "name": "Hranjenje blokirano"
+            },
             "feeding": {
                 "name": "Hranjenje"
+            },
+            "filter_cleaning": {
+                "name": "\u010ci\u0161\u0107enje filtera"
+            },
+            "fire": {
+                "name": "Po\u017ear"
+            },
+            "food_stuck": {
+                "name": "Hrana je zaglavljena"
             },
             "formaldehyde": {
                 "name": "Formaldehid"
             },
+            "high_power": {
+                "name": "Velika snaga"
+            },
+            "high_temp": {
+                "name": "Visoka temperatura"
+            },
+            "high_temperature_early_warning": {
+                "name": "Rano upozorenje na visoku temperaturu"
+            },
+            "leakage_current_alarm": {
+                "name": "Alarm struje curenja"
+            },
+            "leakage_current_early_warning": {
+                "name": "Rano upozorenje na struju curenja"
+            },
+            "low_credit": {
+                "name": "Nizak kredit"
+            },
+            "low_humidity": {
+                "name": "Niska vla\u017enost"
+            },
+            "low_temp": {
+                "name": "Niska temperatura"
+            },
+            "magnetic_interference": {
+                "name": "Magnetne smetnje"
+            },
+            "meter_hardware_alarm": {
+                "name": "Hardverski alarm brojila"
+            },
             "methane": {
                 "name": "Metan"
+            },
+            "motor_fault": {
+                "name": "Gre\u0161ka motora"
+            },
+            "no_credit": {
+                "name": "Nema kredita"
+            },
+            "overcurrent": {
+                "name": "Prekomerna struja"
+            },
+            "overcurrent_early_warning": {
+                "name": "Rano upozorenje na prekomernu struju"
+            },
+            "overload": {
+                "name": "Preoptere\u0107enje"
+            },
+            "overpower": {
+                "name": "Preoptere\u0107enje snage"
+            },
+            "overpower_early_warning": {
+                "name": "Rano upozorenje na prekora\u010denje snage"
+            },
+            "overvoltage": {
+                "name": "Prenapon"
+            },
+            "overvoltage_early_warning": {
+                "name": "Rano upozorenje na prenapon"
+            },
+            "phase_a_overpower": {
+                "name": "Preoptere\u0107enje snage faze A"
+            },
+            "phase_a_underpower": {
+                "name": "Preniska snaga faze A"
+            },
+            "phase_b_overpower": {
+                "name": "Preoptere\u0107enje snage faze B"
+            },
+            "phase_b_underpower": {
+                "name": "Preniska snaga faze B"
+            },
+            "phase_c_overpower": {
+                "name": "Preoptere\u0107enje snage faze C"
+            },
+            "phase_c_underpower": {
+                "name": "Preniska snaga faze C"
+            },
+            "phase_loss": {
+                "name": "Gubitak faze"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Neispravan faktor snage"
+            },
+            "power_outage": {
+                "name": "Nestanak struje"
+            },
             "pressure": {
                 "name": "Pritisak"
+            },
+            "self_test": {
+                "name": "Samotestiranje"
+            },
+            "short_circuit": {
+                "name": "Kratak spoj"
+            },
+            "surge": {
+                "name": "Naponski udar"
             },
             "tankfull": {
                 "name": "Rezervoar pun"
             },
+            "temp_error": {
+                "name": "Gre\u0161ka temperature"
+            },
+            "temperature_difference": {
+                "name": "Gre\u0161ka temperaturne razlike"
+            },
+            "terminal_alarm": {
+                "name": "Alarm priklju\u010dka"
+            },
             "tilt": {
                 "name": "Nagib"
+            },
+            "total_overpower": {
+                "name": "Ukupno preoptere\u0107enje snage"
+            },
+            "total_underpower": {
+                "name": "Ukupna preniska snaga"
+            },
+            "undervoltage": {
+                "name": "Podnapon"
+            },
+            "undervoltage_early_warning": {
+                "name": "Rano upozorenje na podnapon"
             },
             "valve": {
                 "name": "Ventil"
@@ -104,7 +257,7 @@
         },
         "cover": {
             "blind": {
-                "name": "Venecijaner"
+                "name": "Roletna"
             },
             "curtain": {
                 "name": "Zavesa"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Rezerva baterijskog napajanja"
             },
+            "charging_current": {
+                "name": "Struja punjenja"
+            },
             "cloud_recipe": {
                 "name": "Recept iz oblaka"
             },
@@ -193,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "Vreme o\u010duvanja toplote"
             },
+            "height": {
+                "name": "Visina"
+            },
             "indexed_cook_temperature": {
                 "name": "Temperatura kuvanja {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Trajanje navodnjavanja {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Maksimalna osvetljenost {index}"
@@ -213,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Inverter output power limit"
+            },
+            "irrigation_duration": {
+                "name": "Trajanje navodnjavanja"
             },
             "maximum_brightness": {
                 "name": "Maksimalna osvetljenost"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "Prah"
             },
+            "power_warning_threshold": {
+                "name": "Prag upozorenja za snagu"
+            },
             "sensitivity": {
                 "name": "Osetljivost"
             },
             "siren_duration": {
                 "name": "Trajanje sirene"
+            },
+            "speed": {
+                "name": "Brzina"
             },
             "target_dis_closest": {
                 "name": "Najbli\u017ea udaljenost cilja"
@@ -255,6 +420,15 @@
             },
             "time": {
                 "name": "Time"
+            },
+            "video_brightness": {
+                "name": "Osvetljenost video zapisa"
+            },
+            "video_contrast": {
+                "name": "Kontrast video zapisa"
+            },
+            "video_sharpness": {
+                "name": "O\u0161trina video zapisa"
             },
             "voice_times": {
                 "name": "Voice times"
@@ -300,6 +474,15 @@
             },
             "brightness": {
                 "name": "Osvetljenost"
+            },
+            "charger_work_mode": {
+                "name": "Re\u017eim punjenja",
+                "state": {
+                    "charge_energy": "Puni do odre\u0111ene energije",
+                    "charge_now": "Puni odmah",
+                    "charge_pct": "Puni do procenta",
+                    "charge_schedule": "Po rasporedu"
+                }
             },
             "concentration": {
                 "name": "Koncentracija"
@@ -403,7 +586,7 @@
                     "auto": "Automatski",
                     "health": "Zdravlje",
                     "humidity": "Vla\u017enost",
-                    "sleep": "Spavanje",
+                    "sleep": "Tihi rad",
                     "work": "Rad"
                 }
             },
@@ -445,6 +628,15 @@
                     "1": "Neprekidni re\u017eim rada"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Radni re\u017eim",
+                "state": {
+                    "boiling_quick": "Brzo kuvanje",
+                    "setting_quick": "Brzo grejanje",
+                    "temp_boiling": "Kuvanje i odr\u017eavanje toplote",
+                    "temp_setting": "Grejanje i odr\u017eavanje toplote"
+                }
+            },
             "led_type": {
                 "name": "Tip izvora svetla",
                 "state": {
@@ -457,6 +649,7 @@
                 "name": "Re\u017eim indikatorskog svetla",
                 "state": {
                     "none": "Isklju\u010deno",
+                    "on": "Uklju\u010deno",
                     "pos": "Nazna\u010di obrnut stanje prekida\u010da",
                     "relay": "Prika\u017ei stanje prekida\u010da (uklju\u010deno/isklju\u010deno)"
                 }
@@ -482,19 +675,35 @@
                     "smart": "Pametno"
                 }
             },
+            "power_on_behavior": {
+                "name": "Pona\u0161anje pri uklju\u010divanju napajanja",
+                "state": {
+                    "last": "Prethodno stanje",
+                    "memory": "Prethodno stanje",
+                    "off": "Isklju\u010deno",
+                    "on": "Uklju\u010deno",
+                    "power_off": "Isklju\u010deno",
+                    "power_on": "Uklju\u010deno"
+                }
+            },
+            "pump_mode": {
+                "name": "Re\u017eim"
+            },
+            "quick_heat_temperature": {
+                "name": "Temperatura brzog grejanja",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "name": "Re\u017eim snimanja",
                 "state": {
                     "1": "Snimaj samo doga\u0111aje",
                     "2": "Neprekidno snimanje"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Isklju\u010deno",
-                    "on": "Uklju\u010deno",
-                    "power_off": "Isklju\u010deno",
-                    "power_on": "Uklju\u010deno"
                 }
             },
             "siren_mode": {
@@ -548,9 +757,9 @@
                     "single": "Jedno",
                     "smart": "Pametno",
                     "spiral": "Spiralno",
-                    "standby": "Pripravno",
+                    "standby": "Pripravnost",
                     "wall_follow": "Prati zid",
-                    "zone": "Oblast"
+                    "zone": "Zona"
                 }
             },
             "vertical_fan_angle": {
@@ -615,7 +824,7 @@
                 "name": "Stanje baterije"
             },
             "carbon_dioxide": {
-                "name": "Ugljen dioksid"
+                "name": "Ugljen-dioksid"
             },
             "carbon_monoxide": {
                 "name": "Ugljen-monoksid"
@@ -627,12 +836,25 @@
                     "empty": "Pra\u017enjenje",
                     "level": "Nivelisanje",
                     "sleep": "Spava",
-                    "standby": "Pripravno",
+                    "standby": "Pripravnost",
                     "uv": "Dezinfekcija"
                 }
             },
             "cat_weight": {
                 "name": "Te\u017eina ma\u010dke"
+            },
+            "charger_status": {
+                "name": "Status",
+                "state": {
+                    "charger_charging": "Punjenje",
+                    "charger_end": "Zavr\u0161eno",
+                    "charger_fault": "Gre\u0161ka",
+                    "charger_free": "Mirovanje",
+                    "charger_free_fault": "Gre\u0161ka tokom mirovanja",
+                    "charger_insert": "Priklju\u010den",
+                    "charger_pause": "Pauzirano",
+                    "charger_wait": "\u010cekanje"
+                }
             },
             "cleaning_area": {
                 "name": "Povr\u0161ina \u010di\u0161\u0107enja"
@@ -640,8 +862,17 @@
             "cleaning_time": {
                 "name": "Vreme \u010di\u0161\u0107enja"
             },
+            "coil_temperature": {
+                "name": "Temperatura zavojnice"
+            },
+            "compressor_strength": {
+                "name": "Snaga kompresora"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Koncentracija ugljen-dioksida"
+            },
+            "countdown_end": {
+                "name": "Kraj odbrojavanja"
             },
             "current": {
                 "name": "Struja"
@@ -658,6 +889,12 @@
             "duster_cloth_life": {
                 "name": "Vek trajanja krpe za brisanje pra\u0161ine"
             },
+            "energy_today": {
+                "name": "Energija danas"
+            },
+            "excretion_time_day": {
+                "name": "Trajanje pra\u017enjenja"
+            },
             "excretion_times_day": {
                 "name": "Dnevna u\u010destalost izlu\u010divanja"
             },
@@ -673,11 +910,25 @@
             "filter_utilization": {
                 "name": "Iskori\u0161\u0107enost filtera"
             },
+            "flow_temperature": {
+                "name": "Temperatura protoka"
+            },
+            "food_level": {
+                "name": "Nivo hrane",
+                "state": {
+                    "full": "Puno",
+                    "lack": "Prazno",
+                    "less": "Nisko"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehid"
             },
             "gas": {
                 "name": "Gas"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Temperatura izmenjiva\u010da"
             },
             "heat_index_temperature": {
                 "name": "Indeks toplote"
@@ -697,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "Kanal temperature sonde {index}"
             },
+            "inlet_temperature": {
+                "name": "Ulazna temperatura"
+            },
             "inverter_output_power": {
                 "name": "Izlazna snaga invertora"
+            },
+            "irrigation_status": {
+                "name": "Status",
+                "state": {
+                    "auto": "Automatski",
+                    "idle": "Mirovanje",
+                    "manual": "Ru\u010dno"
+                }
             },
             "last_amount": {
                 "name": "Poslednja koli\u010dina"
             },
             "last_operation_duration": {
                 "name": "Trajanje poslednje operacije"
+            },
+            "last_watering_time": {
+                "name": "Vreme poslednjeg zalivanja"
+            },
+            "leakage_current": {
+                "name": "Struja curenja"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Ukupna energija punjenja baterije tokom veka trajanja"
@@ -738,6 +1006,16 @@
             "luminosity": {
                 "name": "Luminost"
             },
+            "meter_status": {
+                "name": "Status",
+                "state": {
+                    "close": "Zatvoreno",
+                    "idle": "Mirovanje",
+                    "monitor": "Nadgledanje",
+                    "warning": "Upozorenje",
+                    "working": "Rad"
+                }
+            },
             "methane": {
                 "name": "Metan"
             },
@@ -746,9 +1024,21 @@
                 "state": {
                     "charge_done": "Punjenje zavr\u0161eno",
                     "charging": "Punjenje",
-                    "standby": "Pripravno",
+                    "standby": "Pripravnost",
                     "work": "Radi"
                 }
+            },
+            "outlet_temperature": {
+                "name": "Izlazna temperatura"
+            },
+            "outside_temperature": {
+                "name": "Spolja\u0161nja temperatura"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Oksido-redukcioni potencijal"
+            },
+            "phase_a_apparent_power": {
+                "name": "Prividna snaga faze A"
             },
             "phase_a_current": {
                 "name": "Struja faze A"
@@ -756,8 +1046,17 @@
             "phase_a_power": {
                 "name": "Snaga faze A"
             },
+            "phase_a_power_factor": {
+                "name": "Faktor snage faze A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Reaktivna snaga faze A"
+            },
             "phase_a_voltage": {
                 "name": "Napon faze A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Prividna snaga faze B"
             },
             "phase_b_current": {
                 "name": "Struja faze B"
@@ -765,14 +1064,29 @@
             "phase_b_power": {
                 "name": "Snaga faze B"
             },
+            "phase_b_power_factor": {
+                "name": "Faktor snage faze B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Reaktivna snaga faze B"
+            },
             "phase_b_voltage": {
                 "name": "Napon faze B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Prividna snaga faze C"
             },
             "phase_c_current": {
                 "name": "Struja faze C"
             },
             "phase_c_power": {
                 "name": "Snaga faze C"
+            },
+            "phase_c_power_factor": {
+                "name": "Faktor snage faze C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Reaktivna snaga faze C"
             },
             "phase_c_voltage": {
                 "name": "Napon faze C"
@@ -795,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Ukupne padavine danas"
             },
+            "pump_speed": {
+                "name": "Brzina"
+            },
             "pump_time": {
                 "name": "Trajanje rada pumpe za vodu"
             },
             "pv_channel_power": {
                 "name": "Snaga solarnog kanala {index}"
             },
+            "reactive_power": {
+                "name": "Reaktivna snaga"
+            },
             "remaining_time": {
                 "name": "Preostalo vreme"
             },
             "rolling_brush_life": {
                 "name": "Vek trajanja valjkaste \u010detke"
+            },
+            "session_energy": {
+                "name": "Energija sesije"
             },
             "side_brush_life": {
                 "name": "Vek trajanja bo\u010dne \u010detke"
@@ -823,7 +1146,7 @@
                     "reserve_1": "Rezerva 1",
                     "reserve_2": "Rezerva 2",
                     "reserve_3": "Rezerva 3",
-                    "standby": "Pripravno",
+                    "standby": "Pripravnost",
                     "warm": "O\u010duvanje toplote"
                 }
             },
@@ -867,7 +1190,7 @@
                 "name": "Ukupna proizvodnja"
             },
             "total_pv_power": {
-                "name": "Ukupna solarna snaga"
+                "name": "Ukupna PV snaga"
             },
             "total_volatile_organic_compound": {
                 "name": "Ukupna koli\u010dina isparljivih organskih jedinjenja"
@@ -898,17 +1221,31 @@
                     "level_3": "Puno"
                 }
             },
+            "water_once": {
+                "name": "Potro\u0161nja vode tokom sesije"
+            },
             "water_time": {
                 "name": "Trajanje kori\u0161\u0107enja vode"
             },
+            "water_total": {
+                "name": "Ukupna potro\u0161nja vode"
+            },
             "wind_chill_index_temperature": {
-                "name": "Indeks hladnog vetra"
+                "name": "Indeks hla\u0111enja vetrom"
             },
             "wind_direction": {
-                "name": "Pravac vetra"
+                "name": "Smer vetra"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
             }
         },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Push obave\u0161tenja alarma"
+            },
             "anion": {
                 "name": "Anjon"
             },
@@ -917,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Automatsko \u010di\u0161\u0107enje"
+            },
+            "auto_siren": {
+                "name": "Automatsko aktiviranje sirene"
             },
             "battery_lock": {
                 "name": "Zaklju\u010davanje baterije"
@@ -932,6 +1272,9 @@
             },
             "do_not_disturb": {
                 "name": "Ne uznemiravaj"
+            },
+            "eco_mode": {
+                "name": "Eco re\u017eim"
             },
             "energy_saving": {
                 "name": "U\u0161teda energije"
@@ -957,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Alarm {index}"
             },
-            "indexed_socket": {
-                "name": "Uti\u010dnica {index}"
-            },
             "indexed_switch": {
                 "name": "Prekida\u010d {index}"
             },
@@ -969,8 +1309,14 @@
             "ionizer": {
                 "name": "Jonizator"
             },
+            "keypad_sound": {
+                "name": "Zvuk tastature"
+            },
             "motion_alarm": {
                 "name": "Alarm pokreta"
+            },
+            "motion_detection_zone": {
+                "name": "Koristi zonu detekcije pokreta"
             },
             "motion_recording": {
                 "name": "Snimanje pokreta"
@@ -1024,7 +1370,7 @@
                 "name": "Sirena"
             },
             "sleep": {
-                "name": "Spavanje"
+                "name": "Re\u017eim spavanja"
             },
             "sleep_aid": {
                 "name": "Pomo\u0107 pri spavanju"
@@ -1045,7 +1391,7 @@
                 "name": "Detekcija zvuka"
             },
             "spray": {
-                "name": "Spray"
+                "name": "Prskanje"
             },
             "start": {
                 "name": "Pokreni"
@@ -1079,9 +1425,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Ventil {index}"
-            },
             "valve": {
                 "name": "Ventil"
             }
@@ -1090,12 +1433,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Nije mogu\u0107e izvr\u0161iti akciju jer ure\u0111aj ne pru\u017ea odgovaraju\u0107i funkcijski kod (o\u010dekivan jedan od {expected} u {available})."
+        },
+        "cannot_connect": {
+            "message": "Nije mogu\u0107e povezivanje sa Tuya oblakom."
+        },
+        "command_not_accepted": {
+            "message": "Tuya klaud ne prihvata ovu komandu ili vrednost za ovaj ure\u0111aj (gre\u0161ka {code})."
+        },
+        "command_rate_limited": {
+            "message": "Tuya klaud ograni\u010dava broj zahteva, poku\u0161ajte ponovo kasnije."
+        },
+        "command_rejected": {
+            "message": "Tuya oblak je odbio komandu."
+        },
+        "command_rejected_with_reason": {
+            "message": "Tuya klaud je odbio komandu (gre\u0161ka {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Tuya klaud je odbio komandu jer je potpis zahteva neva\u017ee\u0107i."
+        },
+        "device_not_found": {
+            "message": "Hranilica sa ID-om {device_id} nije prona\u0111ena."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Hranilica sa ID-om {device_id} ne podr\u017eava funkcionalnost plana obroka."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Hranilica sa ID-om {device_id} ne podr\u017eava status plana obroka."
+        },
+        "device_not_tuya_device": {
+            "message": "Ure\u0111aj sa ID-om {device_id} nije Tuya hranilica."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Nije mogu\u0107e obraditi podatke o planu obroka."
+        },
+        "send_command_failed": {
+            "message": "Slanje komande na Tuya oblak (cloud) nije uspelo."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Tuya entitet {entity} je zastareo, zamenjen novim entitetom ventila.  \nA\u017eurirajte va\u0161e kontrolne table, automatizacije i skripte, onemogu\u0107ite {entity} i ponovo u\u010ditajte integraciju/ponovo pokrenite Home Assistant da biste re\u0161ili ovaj problem.",
             "title": "{name} je zastareo"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Petak",
+                "monday": "Ponedeljak",
+                "saturday": "Subota",
+                "sunday": "Nedelja",
+                "thursday": "\u010cetvrtak",
+                "tuesday": "Utorak",
+                "wednesday": "Sreda"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Dani u nedelji za plan obroka.",
+                    "name": "Dani"
+                },
+                "enabled": {
+                    "description": "Da li je plan obroka omogu\u0107en.",
+                    "name": "Omogu\u0107eno"
+                },
+                "portion": {
+                    "description": "Koli\u010dina u gramima",
+                    "name": "Porcija"
+                },
+                "time": {
+                    "description": "Vreme obroka.",
+                    "name": "Vreme"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Preuzima plan obroka sa Tuya hranilice.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya hranilica.",
+                    "name": "Ure\u0111aj"
+                }
+            },
+            "name": "Preuzmi podatke o planu obroka sa hranilice"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Postavlja plan obroka na Tuya hranilici.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya hranilica.",
+                    "name": "Ure\u0111aj"
+                },
+                "meal_plan": {
+                    "description": "Podaci o planu obroka za postavljanje.",
+                    "name": "Plan obroka"
+                }
+            },
+            "name": "Postavi podatke o planu obroka za hranilicu"
         }
     }
 }

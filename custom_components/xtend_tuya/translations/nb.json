@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Autentisering p\u00e5 nytt var vellykket"
-        },
         "error": {
             "invalid_auth": "Ugyldig godkjenning",
             "login_error": "P\u00e5loggingsfeil ( {code} ): {msg}"
@@ -151,14 +148,6 @@
                     "2": "Kontinuerlig opptak"
                 }
             },
-            "relay_status": {
-                "state": {
-                    "off": "Av",
-                    "on": "P\u00e5",
-                    "power_off": "Av",
-                    "power_on": "P\u00e5"
-                }
-            },
             "vacuum_cistern": {
                 "state": {
                     "closed": "Lukket",
@@ -242,7 +231,7 @@
                 "name": "Svevest\u00f8v 2,5 \u03bcm"
             },
             "power": {
-                "name": "Kraft"
+                "name": "Effekt"
             },
             "sous_vide_status": {
                 "state": {

@@ -1,8 +1,5 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Re-autenticaci\u00f3 realitzada correctament"
-        },
         "error": {
             "invalid_auth": "Autenticaci\u00f3 inv\u00e0lida",
             "login_error": "Error d'inici de sessi\u00f3 ({code}): {msg}"
@@ -11,6 +8,11 @@
             "reauth_user_code": {
                 "data": {
                     "user_code": "Codi d'usuari"
+                }
+            },
+            "scan": {
+                "data": {
+                    "QR": "Codi QR"
                 }
             }
         }
@@ -251,6 +253,7 @@
                 "name": "Mode de l'indicador de llum",
                 "state": {
                     "none": "OFF",
+                    "on": "ON",
                     "pos": "Indica l'estat d'interruptor invertit",
                     "relay": "Indica l'estat, ON/OFF, de l'interruptor"
                 }
@@ -269,18 +272,24 @@
                     "2": "Alt/a"
                 }
             },
+            "power_on_behavior": {
+                "state": {
+                    "last": "Estat anterior"
+                }
+            },
+            "quick_heat_temperature": {
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "state": {
                     "1": "Nom\u00e9s enregistra esdeveniments",
                     "2": "Enregistrament continu"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "OFF",
-                    "on": "ON",
-                    "power_off": "OFF",
-                    "power_on": "ON"
                 }
             },
             "siren_mode": {
@@ -297,7 +306,7 @@
             "vacuum_cistern": {
                 "name": "Ajust del dip\u00f2sit d'aigua",
                 "state": {
-                    "closed": "Tancada",
+                    "closed": "Tancat/ada",
                     "high": "Alt/a",
                     "low": "Baix/a",
                     "middle": "Mitj\u00e0"
@@ -390,6 +399,14 @@
                     "standby": "En espera"
                 }
             },
+            "charger_status": {
+                "state": {
+                    "charger_charging": "Carregant",
+                    "charger_fault": "Error",
+                    "charger_free": "Inactiu",
+                    "charger_pause": "Pausat/ada"
+                }
+            },
             "cleaning_area": {
                 "name": "\u00c0rea netejada"
             },
@@ -419,6 +436,13 @@
             },
             "illuminance": {
                 "name": "Il\u00b7luminaci\u00f3"
+            },
+            "irrigation_status": {
+                "state": {
+                    "auto": "Auto",
+                    "idle": "Inactiu",
+                    "manual": "Manual"
+                }
             },
             "last_amount": {
                 "name": "\u00daltima quantitat"
@@ -530,7 +554,7 @@
                 "name": "Temps total de reg"
             },
             "voltage": {
-                "name": "Voltatge"
+                "name": "Tensi\u00f3"
             },
             "water_level": {
                 "name": "Nivell d'aigua"
@@ -541,6 +565,11 @@
                     "level_2": "Mitj\u00e0/na",
                     "level_3": "Ple/na"
                 }
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirena"
             }
         },
         "switch": {
@@ -654,6 +683,35 @@
             },
             "wide_dynamic_range": {
                 "name": "Ampli rang din\u00e0mic"
+            }
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Divendres",
+                "monday": "Dilluns",
+                "saturday": "Dissabte",
+                "sunday": "Diumenge",
+                "thursday": "Dijous",
+                "tuesday": "Dimarts",
+                "wednesday": "Dimecres"
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "name": "Dispositiu"
+                }
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "device_id": {
+                    "name": "Dispositiu"
+                }
             }
         }
     }

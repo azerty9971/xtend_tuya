@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Die erneute Authentifizierung war erfolgreich"
-        },
         "error": {
             "invalid_auth": "Ung\u00fcltige Authentifizierung",
             "login_error": "Anmeldefehler ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Dein Smart-Life- oder Tuya-Smart-Konto muss erneut authentifiziert werden.\n\nW\u00e4hle **OK**, um einen QR-Code zu erhalten, den du mit der App scannen kannst.",
+                "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Benutzercode"
@@ -15,6 +16,9 @@
                 "description": "Die Tuya-Integration verwendet jetzt eine verbesserte Anmeldemethode. Um sich erneut bei deinem Smart Life- oder Tuya Smart-Konto zu authentifizieren, musst du deinen Benutzercode eingeben. \n\nDu findest diesen Code in der Smart Life-App oder Tuya Smart-App im Bildschirm **Einstellungen** \u2192 **Konto und Sicherheit** und gib den im Feld **Benutzercode** angezeigten Code ein. Beim Benutzercode muss die Gro\u00df-/Kleinschreibung beachtet werden, achte darauf, ihn genau wie in der App angezeigt einzugeben."
             },
             "scan": {
+                "data": {
+                    "QR": "QR-Code"
+                },
                 "description": "Verwende die Smart Life-App oder Tuya Smart-App, um den folgenden QR-Code zu scannen, um die Anmeldung abzuschlie\u00dfen.\n\nFahre mit dem n\u00e4chsten Schritt fort, sobald du diesen Schritt in der App abgeschlossen hast."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Kanal {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Ausfall wegen Zahlungsr\u00fcckstand"
+            },
             "bag_full": {
                 "name": "Beutel voll"
+            },
+            "battery_alarm": {
+                "name": "Batteriealarm"
             },
             "carbon_dioxide": {
                 "name": "Kohlendioxid"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "Kohlenmonoxid"
             },
+            "coil_freeze": {
+                "name": "Verdampfer-Vereisung/Abtauen"
+            },
+            "cover_alarm": {
+                "name": "Abdeckungsalarm"
+            },
             "cover_off": {
                 "name": "Deckel ab"
+            },
+            "current_unbalance": {
+                "name": "Schieflast"
             },
             "defrost": {
                 "name": "Abtauen"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Fallenlassen"
             },
+            "fall": {
+                "name": "Sturz"
+            },
+            "feed_blocked": {
+                "name": "Futterausgabe blockiert"
+            },
             "feeding": {
                 "name": "F\u00fctterung"
+            },
+            "filter_cleaning": {
+                "name": "Filterreinigung"
+            },
+            "fire": {
+                "name": "Feuer"
+            },
+            "food_stuck": {
+                "name": "Futter verklemmt"
             },
             "formaldehyde": {
                 "name": "Formaldehyd"
             },
+            "high_power": {
+                "name": "Hohe Leistung"
+            },
+            "high_temp": {
+                "name": "Hohe Temperatur"
+            },
+            "high_temperature_early_warning": {
+                "name": "\u00dcbertemperatur-Vorwarnung"
+            },
+            "leakage_current_alarm": {
+                "name": "Leckstrom-Alarm"
+            },
+            "leakage_current_early_warning": {
+                "name": "Leckstrom-Vorwarnung"
+            },
+            "low_credit": {
+                "name": "Niedriges Guthaben"
+            },
+            "low_humidity": {
+                "name": "Niedrige Luftfeuchtigkeit"
+            },
+            "low_temp": {
+                "name": "Niedrige Temperatur"
+            },
+            "magnetic_interference": {
+                "name": "Magnetische St\u00f6rungen"
+            },
+            "meter_hardware_alarm": {
+                "name": "Z\u00e4hlerhardware-Alarm"
+            },
             "methane": {
                 "name": "Methan"
+            },
+            "motor_fault": {
+                "name": "Motorst\u00f6rung"
+            },
+            "no_credit": {
+                "name": "Kein Guthaben"
+            },
+            "overcurrent": {
+                "name": "\u00dcberstrom"
+            },
+            "overcurrent_early_warning": {
+                "name": "\u00dcberstrom-Vorwarnung"
+            },
+            "overload": {
+                "name": "\u00dcberlast"
+            },
+            "overpower": {
+                "name": "\u00dcberlast"
+            },
+            "overpower_early_warning": {
+                "name": "\u00dcberlast-Vorwarnung"
+            },
+            "overvoltage": {
+                "name": "\u00dcberspannung"
+            },
+            "overvoltage_early_warning": {
+                "name": "\u00dcberspannung-Vorwarnung"
+            },
+            "phase_a_overpower": {
+                "name": "L1 \u00dcberlast"
+            },
+            "phase_a_underpower": {
+                "name": "L1 Unterlast"
+            },
+            "phase_b_overpower": {
+                "name": "L2 \u00dcberlast"
+            },
+            "phase_b_underpower": {
+                "name": "L2 Unterlast"
+            },
+            "phase_c_overpower": {
+                "name": "L3 \u00dcberlast"
+            },
+            "phase_c_underpower": {
+                "name": "L3 Unterlast"
+            },
+            "phase_loss": {
+                "name": "Phasenverlust"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Leistungsfaktor abnormal"
+            },
+            "power_outage": {
+                "name": "Stromausfall"
+            },
             "pressure": {
                 "name": "Druck"
+            },
+            "self_test": {
+                "name": "Selbsttest"
+            },
+            "short_circuit": {
+                "name": "Kurzschluss"
+            },
+            "surge": {
+                "name": "Spannungsspitze"
             },
             "tankfull": {
                 "name": "Tank voll"
             },
+            "temp_error": {
+                "name": "Temperaturfehler"
+            },
+            "temperature_difference": {
+                "name": "Temperaturdifferenzfehler"
+            },
+            "terminal_alarm": {
+                "name": "Klemmen-Alarm"
+            },
             "tilt": {
                 "name": "Kippen"
+            },
+            "total_overpower": {
+                "name": "Gesamt-\u00dcberlast"
+            },
+            "total_underpower": {
+                "name": "Gesamt-Unterlast"
+            },
+            "undervoltage": {
+                "name": "Unterspannung"
+            },
+            "undervoltage_early_warning": {
+                "name": "Unterspannung-Vorwarnung"
             },
             "valve": {
                 "name": "Ventil"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "Reserve f\u00fcr Batteriebetrieb"
             },
+            "charging_current": {
+                "name": "Ladestromst\u00e4rke"
+            },
             "cloud_recipe": {
                 "name": "Cloud-Rezept"
             },
@@ -193,11 +349,11 @@
             "heat_preservation_time": {
                 "name": "W\u00e4rmeerhaltungszeit"
             },
+            "height": {
+                "name": "H\u00f6he"
+            },
             "indexed_cook_temperature": {
                 "name": "Kochtemperatur {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Bew\u00e4sserungsdauer {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Maximale Helligkeit {index}"
@@ -213,6 +369,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Begrenzung der Wechselrichter-Ausgangsleistung"
+            },
+            "irrigation_duration": {
+                "name": "Bew\u00e4sserungsdauer"
             },
             "maximum_brightness": {
                 "name": "Maximale Helligkeit"
@@ -235,11 +394,17 @@
             "powder": {
                 "name": "Pulver"
             },
+            "power_warning_threshold": {
+                "name": "Leistungswarnschwelle"
+            },
             "sensitivity": {
                 "name": "Empfindlichkeit"
             },
             "siren_duration": {
                 "name": "Sirenendauer"
+            },
+            "speed": {
+                "name": "Geschwindigkeit"
             },
             "target_dis_closest": {
                 "name": "Entfernung zum n\u00e4chstgelegenen Ziel"
@@ -256,6 +421,15 @@
             "time": {
                 "name": "Zeit"
             },
+            "video_brightness": {
+                "name": "Video-Helligkeit"
+            },
+            "video_contrast": {
+                "name": "Video-Kontrast"
+            },
+            "video_sharpness": {
+                "name": "Video-Sch\u00e4rfe"
+            },
             "voice_times": {
                 "name": "Sprechzeiten"
             },
@@ -264,12 +438,6 @@
             },
             "water_level": {
                 "name": "Wasserstand"
-            },
-            "qt_ev_charge_current": {
-                "name": "Ladestrom"
-            },
-            "qt_ev_max_current": {
-                "name": "Maximaler Ladestrom"
             }
         },
         "select": {
@@ -306,6 +474,15 @@
             },
             "brightness": {
                 "name": "Helligkeit"
+            },
+            "charger_work_mode": {
+                "name": "Lademodus",
+                "state": {
+                    "charge_energy": "Nach Energie laden",
+                    "charge_now": "Jetzt aufladen",
+                    "charge_pct": "Nach Prozentsatz laden",
+                    "charge_schedule": "Nach Zeitplan"
+                }
             },
             "concentration": {
                 "name": "Konzentration"
@@ -451,6 +628,15 @@
                     "1": "Dauerbetriebsmodus"
                 }
             },
+            "kettle_work_mode": {
+                "name": "Betriebsart",
+                "state": {
+                    "boiling_quick": "Schnell-Aufkochen",
+                    "setting_quick": "Schnell-Erhitzen",
+                    "temp_boiling": "Aufkochen und Warmhalten",
+                    "temp_setting": "Erhitzen und Warmhalten"
+                }
+            },
             "led_type": {
                 "name": "Typ Lichtquelle",
                 "state": {
@@ -463,6 +649,7 @@
                 "name": "Modus der Kontrollleuchte",
                 "state": {
                     "none": "Aus",
+                    "on": "Ein",
                     "pos": "Invertierten Schalterzustand anzeigen",
                     "relay": "Ein/Aus-Zustand des Schalters anzeigen"
                 }
@@ -488,14 +675,7 @@
                     "smart": "Smart"
                 }
             },
-            "record_mode": {
-                "name": "Aufnahmemodus",
-                "state": {
-                    "1": "Nur Ereignisse aufzeichnen",
-                    "2": "Kontinuierliche Aufnahme"
-                }
-            },
-            "relay_status": {
+            "power_on_behavior": {
                 "name": "Wiedereinschaltverhalten",
                 "state": {
                     "last": "Letzter Zustand",
@@ -504,6 +684,26 @@
                     "on": "Ein",
                     "power_off": "Aus",
                     "power_on": "Ein"
+                }
+            },
+            "pump_mode": {
+                "name": "Modus"
+            },
+            "quick_heat_temperature": {
+                "name": "Schnell-Erhitzen-Temperatur",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
+            "record_mode": {
+                "name": "Aufnahmemodus",
+                "state": {
+                    "1": "Nur Ereignisse aufzeichnen",
+                    "2": "Kontinuierliche Aufnahme"
                 }
             },
             "siren_mode": {
@@ -643,14 +843,36 @@
             "cat_weight": {
                 "name": "Katzengewicht"
             },
+            "charger_status": {
+                "name": "Status",
+                "state": {
+                    "charger_charging": "Wird geladen",
+                    "charger_end": "Fertig",
+                    "charger_fault": "St\u00f6rung",
+                    "charger_free": "Leerlauf",
+                    "charger_free_fault": "St\u00f6rung im Leerlauf",
+                    "charger_insert": "Eingesteckt",
+                    "charger_pause": "Pausiert",
+                    "charger_wait": "Warten"
+                }
+            },
             "cleaning_area": {
                 "name": "Reinigungsbereich"
             },
             "cleaning_time": {
                 "name": "Reinigungszeit"
             },
+            "coil_temperature": {
+                "name": "Verdampfer-Temperatur"
+            },
+            "compressor_strength": {
+                "name": "Kompressorst\u00e4rke"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Konzentration von Kohlendioxid"
+            },
+            "countdown_end": {
+                "name": "Countdown-Ende"
             },
             "current": {
                 "name": "Stromst\u00e4rke"
@@ -666,6 +888,9 @@
             },
             "duster_cloth_life": {
                 "name": "Lebensdauer des Staubtuchs"
+            },
+            "energy_today": {
+                "name": "Energie heute"
             },
             "excretion_time_day": {
                 "name": "Ausscheidungsdauer"
@@ -685,11 +910,25 @@
             "filter_utilization": {
                 "name": "Filternutzung"
             },
+            "flow_temperature": {
+                "name": "Vorlauftemperatur"
+            },
+            "food_level": {
+                "name": "Futter-F\u00fcllstand",
+                "state": {
+                    "full": "Voll",
+                    "lack": "Leer",
+                    "less": "Niedrig"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaldehyd"
             },
             "gas": {
                 "name": "Gas"
+            },
+            "heat_exchanger_temperature": {
+                "name": "W\u00e4rmetauscher-Temperatur"
             },
             "heat_index_temperature": {
                 "name": "Hitzeindex"
@@ -709,14 +948,31 @@
             "indexed_temperature_external": {
                 "name": "F\u00fchlertemperatur Kanal {index}"
             },
+            "inlet_temperature": {
+                "name": "Einlasstemperatur"
+            },
             "inverter_output_power": {
                 "name": "Wechselrichter-Ausgangsleistung"
+            },
+            "irrigation_status": {
+                "name": "Status",
+                "state": {
+                    "auto": "Auto",
+                    "idle": "Leerlauf",
+                    "manual": "Manuell"
+                }
             },
             "last_amount": {
                 "name": "Letzte Menge"
             },
             "last_operation_duration": {
                 "name": "Dauer des letzten Vorgangs"
+            },
+            "last_watering_time": {
+                "name": "Letzte Bew\u00e4sserungszeit"
+            },
+            "leakage_current": {
+                "name": "Leckstrom"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Batterieladeenergie \u00fcber Lebensdauer"
@@ -750,6 +1006,16 @@
             "luminosity": {
                 "name": "Helligkeit"
             },
+            "meter_status": {
+                "name": "Status",
+                "state": {
+                    "close": "Geschlossen",
+                    "idle": "Leerlauf",
+                    "monitor": "\u00dcberwachung",
+                    "warning": "Warnung",
+                    "working": "In Betrieb"
+                }
+            },
             "methane": {
                 "name": "Methan"
             },
@@ -762,14 +1028,35 @@
                     "work": "In Betrieb"
                 }
             },
+            "outlet_temperature": {
+                "name": "Auslasstemperatur"
+            },
+            "outside_temperature": {
+                "name": "Au\u00dfentemperatur"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Redoxpotential"
+            },
+            "phase_a_apparent_power": {
+                "name": "Scheinleistung L1"
+            },
             "phase_a_current": {
                 "name": "Stromst\u00e4rke L1"
             },
             "phase_a_power": {
                 "name": "Leistung L1"
             },
+            "phase_a_power_factor": {
+                "name": "Leistungsfaktor L1"
+            },
+            "phase_a_reactive_power": {
+                "name": "Blindleistung L1"
+            },
             "phase_a_voltage": {
                 "name": "Spannung L1"
+            },
+            "phase_b_apparent_power": {
+                "name": "Scheinleistung L2"
             },
             "phase_b_current": {
                 "name": "Stromst\u00e4rke L2"
@@ -777,14 +1064,29 @@
             "phase_b_power": {
                 "name": "Leistung L2"
             },
+            "phase_b_power_factor": {
+                "name": "Leistungsfaktor L2"
+            },
+            "phase_b_reactive_power": {
+                "name": "Blindleistung L2"
+            },
             "phase_b_voltage": {
                 "name": "Spannung L2"
+            },
+            "phase_c_apparent_power": {
+                "name": "Scheinleistung L3"
             },
             "phase_c_current": {
                 "name": "Stromst\u00e4rke L3"
             },
             "phase_c_power": {
                 "name": "Leistung L3"
+            },
+            "phase_c_power_factor": {
+                "name": "Leistungsfaktor L3"
+            },
+            "phase_c_reactive_power": {
+                "name": "Blindleistung L3"
             },
             "phase_c_voltage": {
                 "name": "Spannung L3"
@@ -807,17 +1109,26 @@
             "precipitation_today": {
                 "name": "Gesamtniederschlag heute"
             },
+            "pump_speed": {
+                "name": "Drehzahl"
+            },
             "pump_time": {
                 "name": "Nutzungsdauer der Wasserpumpe"
             },
             "pv_channel_power": {
                 "name": "PV-Leistung Kanal {index}"
             },
+            "reactive_power": {
+                "name": "Blindleistung"
+            },
             "remaining_time": {
                 "name": "Verbleibende Zeit"
             },
             "rolling_brush_life": {
                 "name": "Lebensdauer der Rollb\u00fcrste"
+            },
+            "session_energy": {
+                "name": "Energie Ladevorgang"
             },
             "side_brush_life": {
                 "name": "Lebensdauer der Seitenb\u00fcrste"
@@ -910,152 +1221,31 @@
                     "level_3": "Voll"
                 }
             },
+            "water_once": {
+                "name": "Wasserverbrauch des Vorgangs"
+            },
             "water_time": {
                 "name": "Wassernutzungsdauer"
+            },
+            "water_total": {
+                "name": "Gesamtwasserverbrauch"
             },
             "wind_chill_index_temperature": {
                 "name": "Windchill-Index"
             },
             "wind_direction": {
                 "name": "Windrichtung"
-            },
-            "qt_ev_work_state": {
-                "name": "Ladestatus",
-                "state": {
-                    "offline": "Offline",
-                    "not_connected": "Kein Fahrzeug verbunden",
-                    "connected": "Fahrzeug verbunden",
-                    "charge_complete": "Laden abgeschlossen",
-                    "waiting_scheduled": "Wartet (Zeitplan)",
-                    "waiting_delayed": "Wartet (verz\u00f6gerter Start)",
-                    "paused": "Pausiert",
-                    "charging": "L\u00e4dt",
-                    "overcurrent": "\u00dcberstromschutz",
-                    "overvoltage": "\u00dcberspannungsschutz",
-                    "undervoltage": "Unterspannungsschutz",
-                    "overtemperature": "\u00dcbertemperaturschutz",
-                    "selftest_failed": "Selbsttest fehlgeschlagen",
-                    "residual_current": "Fehlerstromschutz",
-                    "relay_welded": "Relais verklebt",
-                    "residual_current_selftest_failed": "Fehlerstrom-Selbsttest fehlgeschlagen",
-                    "cp_error": "CP-Fehler",
-                    "other_error": "Sonstiger Fehler",
-                    "diode_failure": "Diodendefekt",
-                    "earth_fault": "Erdungsfehler"
-                }
-            },
-            "qt_ev_work_st_debug": {
-                "name": "Interner Zustand",
-                "state": {
-                    "sleep": "Ruhezustand",
-                    "idle": "Bereit",
-                    "idleins": "Bereit (eingesteckt)",
-                    "working": "L\u00e4dt",
-                    "wait": "Wartet",
-                    "errorpause": "Fehlerpause",
-                    "pause": "Pausiert",
-                    "stop": "Gestoppt",
-                    "empty": "Leer"
-                }
-            },
-            "qt_ev_l1_voltage": {
-                "name": "Spannung L1"
-            },
-            "qt_ev_l1_current": {
-                "name": "Strom L1"
-            },
-            "qt_ev_l1_power": {
-                "name": "Leistung L1"
-            },
-            "qt_ev_l2_voltage": {
-                "name": "Spannung L2"
-            },
-            "qt_ev_l2_current": {
-                "name": "Strom L2"
-            },
-            "qt_ev_l2_power": {
-                "name": "Leistung L2"
-            },
-            "qt_ev_l3_voltage": {
-                "name": "Spannung L3"
-            },
-            "qt_ev_l3_current": {
-                "name": "Strom L3"
-            },
-            "qt_ev_l3_power": {
-                "name": "Leistung L3"
-            },
-            "qt_ev_power": {
-                "name": "Ladeleistung"
-            },
-            "qt_ev_temperature": {
-                "name": "Temperatur"
-            },
-            "qt_ev_session_duration": {
-                "name": "Ladedauer"
-            },
-            "qt_ev_session_energy": {
-                "name": "Geladene Energie"
-            },
-            "qt_ev_total_energy": {
-                "name": "Energie gesamt"
-            },
-            "qt_ev_firmware": {
-                "name": "Firmware"
-            },
-            "qt_ev_rcd_type": {
-                "name": "Fehlerstromschutz-Typ"
-            },
-            "qt_ev_cp_voltage": {
-                "name": "CP-Spannung"
-            },
-            "qt_ev_last_session_start": {
-                "name": "Letzte Ladung Start"
-            },
-            "qt_ev_last_session_duration": {
-                "name": "Letzte Ladung Dauer"
-            },
-            "qt_ev_last_session_energy": {
-                "name": "Letzte Ladung Energie"
-            },
-            "qt_ev_last_alarm": {
-                "name": "Letzte St\u00f6rung",
-                "state": {
-                    "offline": "Offline",
-                    "not_connected": "Kein Fahrzeug verbunden",
-                    "connected": "Fahrzeug verbunden",
-                    "charge_complete": "Laden abgeschlossen",
-                    "waiting_scheduled": "Wartet (Zeitplan)",
-                    "waiting_delayed": "Wartet (verz\u00f6gerter Start)",
-                    "paused": "Pausiert",
-                    "charging": "L\u00e4dt",
-                    "overcurrent": "\u00dcberstromschutz",
-                    "overvoltage": "\u00dcberspannungsschutz",
-                    "undervoltage": "Unterspannungsschutz",
-                    "overtemperature": "\u00dcbertemperaturschutz",
-                    "selftest_failed": "Selbsttest fehlgeschlagen",
-                    "residual_current": "Fehlerstromschutz",
-                    "relay_welded": "Relais verklebt",
-                    "residual_current_selftest_failed": "Fehlerstrom-Selbsttest fehlgeschlagen",
-                    "cp_error": "CP-Fehler",
-                    "other_error": "Sonstiger Fehler",
-                    "diode_failure": "Diodendefekt",
-                    "earth_fault": "Erdungsfehler"
-                }
-            },
-            "qt_ev_last_alarm_time": {
-                "name": "Letzte St\u00f6rung Zeitpunkt"
-            },
-            "qt_ev_charge_mode": {
-                "name": "Lademodus",
-                "state": {
-                    "immediate": "Sofort",
-                    "delayed": "Verz\u00f6gerter Start",
-                    "scheduled": "Zeitplan"
-                }
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "Sirene"
             }
         },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Alarm-Push-Benachrichtigungen"
+            },
             "anion": {
                 "name": "Anion"
             },
@@ -1064,6 +1254,9 @@
             },
             "auto_clean": {
                 "name": "Automatische Reinigung"
+            },
+            "auto_siren": {
+                "name": "Sirene automatisch ausl\u00f6sen"
             },
             "battery_lock": {
                 "name": "Batterieschloss"
@@ -1079,6 +1272,9 @@
             },
             "do_not_disturb": {
                 "name": "Bitte nicht st\u00f6ren"
+            },
+            "eco_mode": {
+                "name": "Eco-Modus"
             },
             "energy_saving": {
                 "name": "Energie sparen"
@@ -1104,9 +1300,6 @@
             "indexed_alarm": {
                 "name": "Alarm {index}"
             },
-            "indexed_socket": {
-                "name": "Steckdose {index}"
-            },
             "indexed_switch": {
                 "name": "Schalter {index}"
             },
@@ -1116,8 +1309,14 @@
             "ionizer": {
                 "name": "Ionisator"
             },
+            "keypad_sound": {
+                "name": "Tastenton"
+            },
             "motion_alarm": {
                 "name": "Bewegungsalarm"
+            },
+            "motion_detection_zone": {
+                "name": "Bewegungserkennungszone verwenden"
             },
             "motion_recording": {
                 "name": "Bewegungsaufzeichnung"
@@ -1223,15 +1422,9 @@
             },
             "wide_dynamic_range": {
                 "name": "Gro\u00dfer Dynamikbereich"
-            },
-            "qt_ev_charging": {
-                "name": "Laden"
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Ventil {index}"
-            },
             "valve": {
                 "name": "Ventil"
             }
@@ -1240,12 +1433,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Aktion kann nicht verarbeitet werden, da das Ger\u00e4t keinen entsprechenden Funktionscode liefert (erwartet wird einer von {expected} in {available})."
+        },
+        "cannot_connect": {
+            "message": "Verbindung zur Tuya-Cloud kann nicht hergestellt werden."
+        },
+        "command_not_accepted": {
+            "message": "Die Tuya-Cloud akzeptiert diesen Befehl oder Wert f\u00fcr dieses Ger\u00e4t nicht (Fehler {code})."
+        },
+        "command_rate_limited": {
+            "message": "Die Tuya-Cloud begrenzt die Anzahl der Anfragen. Bitte versuche es sp\u00e4ter erneut."
+        },
+        "command_rejected": {
+            "message": "Die Tuya-Cloud hat den Befehl abgelehnt."
+        },
+        "command_rejected_with_reason": {
+            "message": "Die Tuya-Cloud hat den Befehl abgelehnt (Fehler {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Die Tuya-Cloud hat den Befehl abgelehnt, da die Signatur der Anfrage ung\u00fcltig ist."
+        },
+        "device_not_found": {
+            "message": "Futterspender mit ID {device_id} konnte nicht gefunden werden."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "Futterspender mit ID {device_id} unterst\u00fctzt keine Funktionen f\u00fcr F\u00fctterungspl\u00e4ne."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "Futterspender mit ID {device_id} unterst\u00fctzt keinen Zustand f\u00fcr F\u00fctterungspl\u00e4ne."
+        },
+        "device_not_tuya_device": {
+            "message": "Ger\u00e4t mit ID {device_id} ist kein Tuya-Futterspender."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Die Daten des F\u00fctterungsplans konnten nicht analysiert werden."
+        },
+        "send_command_failed": {
+            "message": "Der Befehl konnte nicht an die Tuya-Cloud gesendet werden."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Die Tuya-Entit\u00e4t `{entity}` ist veraltet und wurde durch eine neue Ventil-Entit\u00e4t ersetzt.\nBitte aktualisiere deine Dashboards, Automationen und Skripte, deaktiviere `{entity}` und lade die Integration bzw. starte Home Assistant neu, um dieses Problem zu beheben.",
             "title": "{name} ist veraltet"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Freitag",
+                "monday": "Montag",
+                "saturday": "Samstag",
+                "sunday": "Sonntag",
+                "thursday": "Donnerstag",
+                "tuesday": "Dienstag",
+                "wednesday": "Mittwoch"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Wochentage f\u00fcr den F\u00fctterungsplan.",
+                    "name": "Tage"
+                },
+                "enabled": {
+                    "description": "Ob der F\u00fctterungsplan aktiviert ist.",
+                    "name": "Aktiviert"
+                },
+                "portion": {
+                    "description": "Menge in Gramm",
+                    "name": "Portion"
+                },
+                "time": {
+                    "description": "F\u00fctterungszeit.",
+                    "name": "Zeit"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Ruft einen F\u00fctterungsplan von einem Tuya-Futterspender ab.",
+            "fields": {
+                "device_id": {
+                    "description": "Der Tuya-Futterspender.",
+                    "name": "Ger\u00e4t"
+                }
+            },
+            "name": "F\u00fctterungsplan-Daten abrufen"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Legt einen F\u00fctterungsplan auf einem Tuya-Futterspender fest.",
+            "fields": {
+                "device_id": {
+                    "description": "Der Tuya-Futterspender.",
+                    "name": "Ger\u00e4t"
+                },
+                "meal_plan": {
+                    "description": "Die einzustellenden F\u00fctterungsplan-Daten.",
+                    "name": "F\u00fctterungsplan"
+                }
+            },
+            "name": "F\u00fctterungsplan-Daten einstellen"
         }
     }
 }

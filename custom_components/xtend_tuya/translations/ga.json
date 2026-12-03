@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "D'\u00e9irigh leis an athfh\u00edordheimhni\u00fa"
-        },
         "error": {
             "invalid_auth": "F\u00edordheimhni\u00fa neamhbhail\u00ed",
             "login_error": "Earr\u00e1id log\u00e1la isteach ({code}): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Caithfear do chuntas Smart Life n\u00f3 Tuya Smart a athfh\u00edordheimhni\u00fa.\n\nRoghnaigh **Cuir isteach** chun c\u00f3d QR a fh\u00e1il ar f\u00e9idir leat a scanadh leis an aip.",
+                "title": "T\u00e1 an f\u00edordheimhni\u00fa imithe in \u00e9ag do {name}"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "C\u00f3d \u00fas\u00e1ideora"
@@ -15,6 +16,9 @@
                 "description": "\u00das\u00e1ideann comhth\u00e1th\u00fa Tuya modh log\u00e1la isteach feabhsaithe anois. Chun athfh\u00edordheimhni\u00fa le do chuntas Smart Life n\u00f3 Tuya Smart, n\u00ed m\u00f3r duit do ch\u00f3d \u00fas\u00e1ideora a iontr\u00e1il.\n\nIs f\u00e9idir leat an c\u00f3d seo a fh\u00e1il san aip Smart Life n\u00f3 san aip Tuya Smart i **Socruithe** > **Cuntas agus Sl\u00e1nd\u00e1il** an sc\u00e1ile\u00e1n, agus an c\u00f3d a thaispe\u00e1ntar sa r\u00e9imse **C\u00f3d \u00das\u00e1ideora** a iontr\u00e1il. T\u00e1 an c\u00f3d \u00fas\u00e1ideora \u00edogair \u00f3 thaobh c\u00e1s de, d\u00e9an cinnte \u00e9 a iontr\u00e1il d\u00edreach mar a thaispe\u00e1ntar san aip."
             },
             "scan": {
+                "data": {
+                    "QR": "C\u00f3d QR"
+                },
                 "description": "Bain \u00fas\u00e1id as an aip Smart Life n\u00f3 as an aip Tuya Smart chun an c\u00f3d QR seo a leanas a scanadh chun an log\u00e1il isteach a chr\u00edochn\u00fa.\n\nLean ar aghaidh go dt\u00ed an ch\u00e9ad ch\u00e9im eile a luaithe a bheidh an ch\u00e9im seo cr\u00edochnaithe agat san aip."
             },
             "user": {
@@ -25,10 +29,21 @@
             }
         }
     },
+    "device": {
+        "channel": {
+            "name": "Cain\u00e9al {index}"
+        }
+    },
     "entity": {
         "binary_sensor": {
+            "arrear_outage": {
+                "name": "Briste sol\u00e1thair iarmharach"
+            },
             "bag_full": {
                 "name": "M\u00e1la l\u00e1n"
+            },
+            "battery_alarm": {
+                "name": "Al\u00e1raim ceallra\u00ed"
             },
             "carbon_dioxide": {
                 "name": "D\u00e9-ocsa\u00edd charb\u00f3in"
@@ -36,8 +51,17 @@
             "carbon_monoxide": {
                 "name": "Aonocsa\u00edd charb\u00f3in"
             },
+            "coil_freeze": {
+                "name": "Reo/d\u00edreoite coil"
+            },
+            "cover_alarm": {
+                "name": "Al\u00e1raim chl\u00fadaigh"
+            },
             "cover_off": {
                 "name": "Cl\u00fadaigh"
+            },
+            "current_unbalance": {
+                "name": "M\u00edchothroma\u00edocht reatha"
             },
             "defrost": {
                 "name": "D\u00edreoite"
@@ -45,26 +69,155 @@
             "drop": {
                 "name": "Titim"
             },
+            "fall": {
+                "name": "Titim"
+            },
+            "feed_blocked": {
+                "name": "Fotha bloc\u00e1ilte"
+            },
             "feeding": {
                 "name": "Beath\u00fa"
+            },
+            "filter_cleaning": {
+                "name": "Glanadh scagaire"
+            },
+            "fire": {
+                "name": "Tine"
+            },
+            "food_stuck": {
+                "name": "Bia greamaithe"
             },
             "formaldehyde": {
                 "name": "Formaild\u00e9ad"
             },
+            "high_power": {
+                "name": "Ardchumhacht"
+            },
+            "high_temp": {
+                "name": "Teocht ard"
+            },
+            "high_temperature_early_warning": {
+                "name": "R\u00e9amhrabhaidh maidir le teocht ard"
+            },
+            "leakage_current_alarm": {
+                "name": "Al\u00e1raim srutha sceite"
+            },
+            "leakage_current_early_warning": {
+                "name": "R\u00e9amhrabhadh faoi shruth sceite"
+            },
+            "low_credit": {
+                "name": "Creidmheas \u00edseal"
+            },
+            "low_humidity": {
+                "name": "Taise \u00edseal"
+            },
+            "low_temp": {
+                "name": "Teocht \u00edseal"
+            },
+            "magnetic_interference": {
+                "name": "Cur isteach maighn\u00e9adach"
+            },
+            "meter_hardware_alarm": {
+                "name": "Al\u00e1raim crua-earra\u00ed an mh\u00e9adair"
+            },
             "methane": {
                 "name": "Meat\u00e1n"
+            },
+            "motor_fault": {
+                "name": "Locht m\u00f3tair"
+            },
+            "no_credit": {
+                "name": "Gan chreidmheas"
+            },
+            "overcurrent": {
+                "name": "R\u00f3-shruth"
+            },
+            "overcurrent_early_warning": {
+                "name": "R\u00e9amhrabhaidh maidir le r\u00f3-shruth"
+            },
+            "overload": {
+                "name": "R\u00f3-ualach"
+            },
+            "overpower": {
+                "name": "Faigh an ceann is fearr ar"
+            },
+            "overpower_early_warning": {
+                "name": "S\u00e1raigh an luathrabhadh"
+            },
+            "overvoltage": {
+                "name": "R\u00f3voltas"
+            },
+            "overvoltage_early_warning": {
+                "name": "R\u00e9amhrabhaidh maidir le r\u00f3voltas"
+            },
+            "phase_a_overpower": {
+                "name": "R\u00f3-chumhacht\u00fa na C\u00e9ime A"
+            },
+            "phase_a_underpower": {
+                "name": "Fo-chumhacht Ch\u00e9im A"
+            },
+            "phase_b_overpower": {
+                "name": "R\u00f3-chumhacht\u00fa na C\u00e9ime B"
+            },
+            "phase_b_underpower": {
+                "name": "Easpa cumhachta i gC\u00e9im B"
+            },
+            "phase_c_overpower": {
+                "name": "R\u00f3-chumhacht\u00fa na C\u00e9ime C"
+            },
+            "phase_c_underpower": {
+                "name": "Easpa cumhachta i gC\u00e9im C"
+            },
+            "phase_loss": {
+                "name": "Caillteanas c\u00e9ime"
             },
             "pm25": {
                 "name": "PM2.5"
             },
+            "power_factor_abnormal": {
+                "name": "Facht\u00f3ir cumhachta neamhghn\u00e1cha"
+            },
+            "power_outage": {
+                "name": "Teip chumhachta"
+            },
             "pressure": {
                 "name": "Br\u00fa"
+            },
+            "self_test": {
+                "name": "F\u00e9int\u00e1st\u00e1il"
+            },
+            "short_circuit": {
+                "name": "Ciorcad gearr"
+            },
+            "surge": {
+                "name": "Borradh"
             },
             "tankfull": {
                 "name": "Umar l\u00e1n"
             },
+            "temp_error": {
+                "name": "Earr\u00e1id teochta"
+            },
+            "temperature_difference": {
+                "name": "Fabht difr\u00edochta teochta"
+            },
+            "terminal_alarm": {
+                "name": "Al\u00e1raim teirmin\u00e9il"
+            },
             "tilt": {
                 "name": "Claonadh"
+            },
+            "total_overpower": {
+                "name": "Ceannas ioml\u00e1n"
+            },
+            "total_underpower": {
+                "name": "Easpa cumhachta ioml\u00e1n"
+            },
+            "undervoltage": {
+                "name": "Foltas \u00edseal"
+            },
+            "undervoltage_early_warning": {
+                "name": "R\u00e9amhrabhaidh faoi fho-voltas"
             },
             "valve": {
                 "name": "Comhla"
@@ -169,6 +322,9 @@
             "battery_backup_reserve": {
                 "name": "C\u00faltaca ceallra\u00ed"
             },
+            "charging_current": {
+                "name": "Sruth luchtaithe"
+            },
             "cloud_recipe": {
                 "name": "Oideas scamall"
             },
@@ -187,11 +343,11 @@
             "heat_preservation_time": {
                 "name": "Am caomhnaithe teasa"
             },
+            "height": {
+                "name": "Airde"
+            },
             "indexed_cook_temperature": {
                 "name": "Teocht ch\u00f3caireachta {index}"
-            },
-            "indexed_irrigation_duration": {
-                "name": "Fad uisci\u00fach\u00e1in {index}"
             },
             "indexed_maximum_brightness": {
                 "name": "Uasmh\u00e9id gile {index}"
@@ -207,6 +363,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "Teorainn chumhachta aschuir inbh\u00e9art\u00f3ra"
+            },
+            "irrigation_duration": {
+                "name": "Fad uisci\u00fach\u00e1in"
             },
             "maximum_brightness": {
                 "name": "Uasmh\u00e9id gile"
@@ -229,11 +388,17 @@
             "powder": {
                 "name": "P\u00fadar"
             },
+            "power_warning_threshold": {
+                "name": "Tairseach rabhaidh cumhachta"
+            },
             "sensitivity": {
                 "name": "\u00cdogaireacht"
             },
             "siren_duration": {
                 "name": "Fad na sir\u00e9ine"
+            },
+            "speed": {
+                "name": "Luas"
             },
             "temp_correction": {
                 "name": "Ceart\u00fa teochta"
@@ -246,6 +411,15 @@
             },
             "time": {
                 "name": "Am"
+            },
+            "video_brightness": {
+                "name": "Gile f\u00edse"
+            },
+            "video_contrast": {
+                "name": "Codarsnacht f\u00edse"
+            },
+            "video_sharpness": {
+                "name": "G\u00e9ire f\u00edse"
             },
             "voice_times": {
                 "name": "Amanna gutha"
@@ -289,6 +463,15 @@
             },
             "brightness": {
                 "name": "Gile"
+            },
+            "charger_work_mode": {
+                "name": "M\u00f3d luchtaithe",
+                "state": {
+                    "charge_energy": "Muirear de r\u00e9ir fuinnimh",
+                    "charge_now": "Muirearaigh anois",
+                    "charge_pct": "Muirear\u00fa go dt\u00ed c\u00e9atad\u00e1n",
+                    "charge_schedule": "Sceidealaithe"
+                }
             },
             "concentration": {
                 "name": "Ti\u00fachan"
@@ -434,6 +617,15 @@
                     "1": "M\u00f3d oibre lean\u00fanach"
                 }
             },
+            "kettle_work_mode": {
+                "name": "M\u00f3d oibre",
+                "state": {
+                    "boiling_quick": "Fiuchphointe tapa",
+                    "setting_quick": "Teas tapa",
+                    "temp_boiling": "Bruith agus coinnigh te",
+                    "temp_setting": "Teas agus coinnigh te"
+                }
+            },
             "led_type": {
                 "name": "Cine\u00e1l foinse solais",
                 "state": {
@@ -446,6 +638,7 @@
                 "name": "M\u00f3d solais t\u00e1scaire",
                 "state": {
                     "none": "As",
+                    "on": "Ar si\u00fal",
                     "pos": "L\u00e9irigh staid an lasc inbh\u00e9artaithe",
                     "relay": "L\u00e9irigh staid an lasctha ar si\u00fal/as"
                 }
@@ -471,19 +664,35 @@
                     "smart": "Cliste"
                 }
             },
+            "power_on_behavior": {
+                "name": "Iompar ar chasadh air",
+                "state": {
+                    "last": "Staid roimhe seo",
+                    "memory": "Staid roimhe seo",
+                    "off": "As",
+                    "on": "Ar si\u00fal",
+                    "power_off": "As",
+                    "power_on": "Ar si\u00fal"
+                }
+            },
+            "pump_mode": {
+                "name": "Modh"
+            },
+            "quick_heat_temperature": {
+                "name": "Teocht teasa tapa",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "name": "M\u00f3d taifeadta",
                 "state": {
                     "1": "Taifead imeachta\u00ed amh\u00e1in",
                     "2": "Taifeadadh lean\u00fanach"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "As",
-                    "on": "Ar si\u00fal",
-                    "power_off": "As",
-                    "power_on": "Ar si\u00fal"
                 }
             },
             "siren_mode": {
@@ -623,14 +832,36 @@
             "cat_weight": {
                 "name": "Me\u00e1chan cait"
             },
+            "charger_status": {
+                "name": "St\u00e1das",
+                "state": {
+                    "charger_charging": "Muirear\u00fa",
+                    "charger_end": "Cr\u00edochnaithe",
+                    "charger_fault": "Locht",
+                    "charger_free": "D\u00edomhaoin",
+                    "charger_free_fault": "Fabht agus an c\u00f3ras d\u00edomhaoin",
+                    "charger_insert": "Plug\u00e1ilte isteach",
+                    "charger_pause": "Sosaithe",
+                    "charger_wait": "Ag fanacht"
+                }
+            },
             "cleaning_area": {
                 "name": "Limist\u00e9ar glantach\u00e1in"
             },
             "cleaning_time": {
                 "name": "Am glantach\u00e1in"
             },
+            "coil_temperature": {
+                "name": "Teocht an choil"
+            },
+            "compressor_strength": {
+                "name": "Neart an chomhbhr\u00faiteora"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Ti\u00fachan d\u00e9-ocsa\u00edd charb\u00f3in"
+            },
+            "countdown_end": {
+                "name": "Deireadh an chomhair s\u00edos"
             },
             "current": {
                 "name": "Reatha"
@@ -647,6 +878,9 @@
             "duster_cloth_life": {
                 "name": "Saolr\u00e9 \u00e9adach duster"
             },
+            "energy_today": {
+                "name": "Fuinneamh inniu"
+            },
             "excretion_times_day": {
                 "name": "Amanna eisfhearadh (i rith an lae)"
             },
@@ -662,11 +896,25 @@
             "filter_utilization": {
                 "name": "\u00das\u00e1id scagaire"
             },
+            "flow_temperature": {
+                "name": "Teocht an tsreafa"
+            },
+            "food_level": {
+                "name": "Leibh\u00e9al bia",
+                "state": {
+                    "full": "L\u00e1n",
+                    "lack": "Folamh",
+                    "less": "\u00cdseal"
+                }
+            },
             "formaldehyde": {
                 "name": "Formaild\u00e9ad"
             },
             "gas": {
                 "name": "G\u00e1s"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Teocht an mhalart\u00f3ra teasa"
             },
             "heat_index_temperature": {
                 "name": "Inn\u00e9acs teasa"
@@ -686,14 +934,31 @@
             "indexed_temperature_external": {
                 "name": "Cain\u00e9al teochta braiteora {index}"
             },
+            "inlet_temperature": {
+                "name": "Teocht an ionchuir"
+            },
             "inverter_output_power": {
                 "name": "Cumhacht aschuir inbh\u00e9art\u00f3ra"
+            },
+            "irrigation_status": {
+                "name": "St\u00e1das",
+                "state": {
+                    "auto": "Uath",
+                    "idle": "D\u00edomhaoin",
+                    "manual": "L\u00e1mhleabhar"
+                }
             },
             "last_amount": {
                 "name": "An m\u00e9id deireanach"
             },
             "last_operation_duration": {
                 "name": "Fad na hoibr\u00edochta deireana\u00ed"
+            },
+            "last_watering_time": {
+                "name": "An t-am uisce deireanach"
+            },
+            "leakage_current": {
+                "name": "Sruth sceite"
             },
             "lifetime_battery_charge_energy": {
                 "name": "Fuinneamh muirir ceallra\u00ed ar feadh an tsaoil"
@@ -727,6 +992,16 @@
             "luminosity": {
                 "name": "Lonr\u00falacht"
             },
+            "meter_status": {
+                "name": "St\u00e1das",
+                "state": {
+                    "close": "D\u00fanta",
+                    "idle": "D\u00edomhaoin",
+                    "monitor": "Monat\u00f3ireacht",
+                    "warning": "Rabhadh",
+                    "working": "Ag obair"
+                }
+            },
             "methane": {
                 "name": "Meat\u00e1n"
             },
@@ -739,14 +1014,35 @@
                     "work": "Ag obair"
                 }
             },
+            "outlet_temperature": {
+                "name": "Teocht an asraoin"
+            },
+            "outside_temperature": {
+                "name": "Teocht lasmuigh"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Acmhainneacht laghdaithe ocsaid\u00f3"
+            },
+            "phase_a_apparent_power": {
+                "name": "Cumhacht fheice\u00e1lach na C\u00e9ime A"
+            },
             "phase_a_current": {
                 "name": "C\u00e9im A reatha"
             },
             "phase_a_power": {
                 "name": "Cumhacht C\u00e9im A"
             },
+            "phase_a_power_factor": {
+                "name": "Facht\u00f3ir cumhachta na C\u00e9ime A"
+            },
+            "phase_a_reactive_power": {
+                "name": "Cumhacht imoibr\u00edoch na C\u00e9ime A"
+            },
             "phase_a_voltage": {
                 "name": "Voltas C\u00e9im A"
+            },
+            "phase_b_apparent_power": {
+                "name": "Cumhacht fheice\u00e1lach na C\u00e9ime B"
             },
             "phase_b_current": {
                 "name": "C\u00e9im B reatha"
@@ -754,14 +1050,29 @@
             "phase_b_power": {
                 "name": "Cumhacht C\u00e9im B"
             },
+            "phase_b_power_factor": {
+                "name": "Facht\u00f3ir cumhachta na C\u00e9ime B"
+            },
+            "phase_b_reactive_power": {
+                "name": "Cumhacht imoibr\u00edoch na C\u00e9ime B"
+            },
             "phase_b_voltage": {
                 "name": "Voltas C\u00e9im B"
+            },
+            "phase_c_apparent_power": {
+                "name": "Cumhacht fheice\u00e1lach na c\u00e9ime C"
             },
             "phase_c_current": {
                 "name": "C\u00e9im C reatha"
             },
             "phase_c_power": {
                 "name": "Cumhacht C\u00e9im C"
+            },
+            "phase_c_power_factor": {
+                "name": "Facht\u00f3ir cumhachta na c\u00e9ime C"
+            },
+            "phase_c_reactive_power": {
+                "name": "Cumhacht imoibr\u00edoch na c\u00e9ime C"
             },
             "phase_c_voltage": {
                 "name": "Voltas C\u00e9im C"
@@ -784,17 +1095,26 @@
             "precipitation_today": {
                 "name": "Deascadh ioml\u00e1n inniu"
             },
+            "pump_speed": {
+                "name": "Luas"
+            },
             "pump_time": {
                 "name": "Fad an chaid\u00e9il uisce"
             },
             "pv_channel_power": {
                 "name": "Cumhacht cain\u00e9al PV {index}"
             },
+            "reactive_power": {
+                "name": "Cumhacht imoibr\u00edoch"
+            },
             "remaining_time": {
                 "name": "Am at\u00e1 f\u00e1gtha"
             },
             "rolling_brush_life": {
                 "name": "Saolr\u00e9 scuab rollta"
+            },
+            "session_energy": {
+                "name": "Fuinneamh an tseisi\u00fain"
             },
             "side_brush_life": {
                 "name": "Saolr\u00e9 scuab taobh"
@@ -887,8 +1207,14 @@
                     "level_3": "L\u00e1n"
                 }
             },
+            "water_once": {
+                "name": "Tomhaltas uisce sa seisi\u00fan"
+            },
             "water_time": {
                 "name": "Fad \u00fas\u00e1ide uisce"
+            },
+            "water_total": {
+                "name": "Tomhaltas ioml\u00e1n uisce"
             },
             "wind_chill_index_temperature": {
                 "name": "Inn\u00e9acs fuaraithe gaoithe"
@@ -897,7 +1223,15 @@
                 "name": "Treo na gaoithe"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Bbonn\u00e1n"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "F\u00f3gra\u00ed br\u00fa al\u00e1raim"
+            },
             "anion": {
                 "name": "Anion"
             },
@@ -906,6 +1240,9 @@
             },
             "auto_clean": {
                 "name": "Glanadh uathoibr\u00edoch"
+            },
+            "auto_siren": {
+                "name": "Sirean uathghn\u00edomhachtaithe"
             },
             "battery_lock": {
                 "name": "Glas ceallra\u00ed"
@@ -921,6 +1258,9 @@
             },
             "do_not_disturb": {
                 "name": "N\u00e1 cuir isteach"
+            },
+            "eco_mode": {
+                "name": "M\u00f3d \u00e9icea"
             },
             "energy_saving": {
                 "name": "Coigilt fuinnimh"
@@ -946,9 +1286,6 @@
             "indexed_alarm": {
                 "name": "Al\u00e1ram {index}"
             },
-            "indexed_socket": {
-                "name": "Soic\u00e9ad {index}"
-            },
             "indexed_switch": {
                 "name": "Athraigh {index}"
             },
@@ -958,8 +1295,14 @@
             "ionizer": {
                 "name": "Ianaitheoir"
             },
+            "keypad_sound": {
+                "name": "Fuaim an mh\u00e9archl\u00e1ir"
+            },
             "motion_alarm": {
                 "name": "Al\u00e1ram gluaisne"
+            },
+            "motion_detection_zone": {
+                "name": "\u00das\u00e1id crios braite gluaisne"
             },
             "motion_recording": {
                 "name": "Taifeadadh gluaisne"
@@ -1068,9 +1411,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Comhla {index}"
-            },
             "valve": {
                 "name": "Comhla"
             }
@@ -1079,12 +1419,107 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "N\u00ed f\u00e9idir an gn\u00edomh a phr\u00f3ise\u00e1il mar nach sol\u00e1thra\u00edonn an gl\u00e9as c\u00f3d feidhme comhfhreagrach (bh\u00edothas ag s\u00fail le ceann de {expected} i {available})."
+        },
+        "cannot_connect": {
+            "message": "N\u00ed f\u00e9idir ceangal leis an n\u00e9al Tuya."
+        },
+        "command_not_accepted": {
+            "message": "N\u00ed ghlacann n\u00e9al Tuya leis an ord\u00fa n\u00f3 leis an luach seo don fheiste seo (earr\u00e1id {code})."
+        },
+        "command_rate_limited": {
+            "message": "T\u00e1 an scamall Tuya ag srianadh iarratas; bain triail as ar\u00eds n\u00edos d\u00e9ana\u00ed."
+        },
+        "command_rejected": {
+            "message": "Dhi\u00faltaigh n\u00e9al Tuya don ord\u00fa."
+        },
+        "command_rejected_with_reason": {
+            "message": "Dhi\u00faltaigh n\u00e9al Tuya don ord\u00fa (earr\u00e1id {code})."
+        },
+        "command_sign_invalid": {
+            "message": "Dhi\u00faltaigh n\u00e9al Tuya don ord\u00fa toisc go bhfuil s\u00edni\u00fa an iarratais neamhbhail\u00ed."
+        },
+        "device_not_found": {
+            "message": "N\u00edorbh fh\u00e9idir frioth\u00e1la\u00ed leis an aitheant\u00f3ir {device_id} a aimsi\u00fa."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "N\u00ed thaca\u00edonn frioth\u00e1la\u00ed leis an ID {device_id} le feidhmi\u00falacht phlean b\u00e9il\u00ed."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "N\u00ed thaca\u00edonn frioth\u00e1la\u00ed leis an ID {device_id} le st\u00e1das plean b\u00e9il\u00ed."
+        },
+        "device_not_tuya_device": {
+            "message": "N\u00ed frioth\u00e1la\u00ed Tuya \u00e9 an gl\u00e9as leis an ID {device_id}."
+        },
+        "invalid_meal_plan_data": {
+            "message": "N\u00ed f\u00e9idir sonra\u00ed an phlean b\u00e9il\u00ed a phars\u00e1il."
+        },
+        "send_command_failed": {
+            "message": "Theip ar an ord\u00fa a sheoladh chuig n\u00e9al Tuya."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "T\u00e1 an t-eintiteas Tuya `{entity}` imithe i l\u00e9ig, agus t\u00e1 eintiteas comhla nua ina \u00e1it.\nNuashonraigh do phain\u00e9il rialaithe, uathoibrithe agus scripteanna, d\u00edchumasaigh `{entity}` agus athl\u00f3d\u00e1il an comhth\u00e1th\u00fa/atosaigh Home Assistant chun an fhadhb seo a r\u00e9iteach.",
             "title": "T\u00e1 {name} imithe i l\u00e9ig"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "D\u00e9 hAoine",
+                "monday": "D\u00e9 Luain",
+                "saturday": "D\u00e9 Sathairn",
+                "sunday": "D\u00e9 Domhnaigh",
+                "thursday": "D\u00e9ardaoin",
+                "tuesday": "D\u00e9 M\u00e1irt",
+                "wednesday": "D\u00e9 C\u00e9adaoin"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Laethanta na seachtaine don phlean b\u00e9il\u00ed.",
+                    "name": "Laethanta"
+                },
+                "enabled": {
+                    "description": "Cib\u00e9 an bhfuil an plean b\u00e9il\u00ed cumasaithe.",
+                    "name": "Cumasaithe"
+                },
+                "portion": {
+                    "description": "M\u00e9id i ngraim",
+                    "name": "Cuid"
+                },
+                "time": {
+                    "description": "Am an bh\u00e9ile.",
+                    "name": "Am"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Faigheann s\u00e9 plean b\u00e9il\u00ed \u00f3 bheathaitheoir Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "An frioth\u00e1la\u00ed Tuya.",
+                    "name": "Gl\u00e9as"
+                }
+            },
+            "name": "Faigh sonra\u00ed plean b\u00e9ile beathaitheora"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Socra\u00edonn s\u00e9 plean b\u00e9ile ar bheathaitheoir Tuya.",
+            "fields": {
+                "device_id": {
+                    "description": "An frioth\u00e1la\u00ed Tuya.",
+                    "name": "Gl\u00e9as"
+                },
+                "meal_plan": {
+                    "description": "Na sonra\u00ed plean b\u00e9il\u00ed le socr\u00fa.",
+                    "name": "Plean b\u00e9il\u00ed"
+                }
+            },
+            "name": "Socraigh sonra\u00ed phlean b\u00e9ile beathaitheora"
         }
     }
 }

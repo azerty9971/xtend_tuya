@@ -1,13 +1,14 @@
 {
     "config": {
-        "abort": {
-            "reauth_successful": "Yeniden kimlik do\u011frulama ba\u015far\u0131l\u0131 oldu"
-        },
         "error": {
             "invalid_auth": "Ge\u00e7ersiz kimlik do\u011frulama",
             "login_error": "Giri\u015f hatas\u0131 ( {code} ): {msg}"
         },
         "step": {
+            "reauth_confirm": {
+                "description": "Smart Life veya Tuya Smart hesab\u0131n\u0131z\u0131n yeniden do\u011frulanmas\u0131 gerekiyor.\n\nUygulama ile tarayabilece\u011finiz bir QR kodu almak i\u00e7in **G\u00f6nder** se\u00e7ene\u011fini se\u00e7in.",
+                "title": "{name} i\u00e7in kimlik do\u011frulaman\u0131n s\u00fcresi doldu"
+            },
             "reauth_user_code": {
                 "data": {
                     "user_code": "Kullan\u0131c\u0131 kodu"
@@ -15,6 +16,9 @@
                 "description": "Tuya entegrasyonu art\u0131k geli\u015ftirilmi\u015f bir giri\u015f y\u00f6ntemi kullan\u0131yor. Smart Life veya Tuya Smart hesab\u0131n\u0131zla yeniden \n do\u011frulamas\u0131 \n i\u00e7in kullan\u0131c\u0131 kodunuzu girmeniz gerekiyor. Bu kodu Smart Life uygulamas\u0131nda veya Tuya Smart uygulamas\u0131nda **Ayarlar** > **Hesap ve G\u00fcvenlik** ekran\u0131nda bulabilir ve **Kullan\u0131c\u0131 Kodu** alan\u0131na girebilirsiniz. Kullan\u0131c\u0131 kodu b\u00fcy\u00fck/k\u00fc\u00e7\u00fck harf duyarl\u0131d\u0131r, l\u00fctfen uygulamada g\u00f6sterildi\u011fi gibi tam olarak girin."
             },
             "scan": {
+                "data": {
+                    "QR": "QR kodu"
+                },
                 "description": "Giri\u015f i\u015flemini tamamlamak i\u00e7in Smart Life uygulamas\u0131n\u0131 veya Tuya Smart uygulamas\u0131n\u0131 kullanarak a\u015fa\u011f\u0131daki QR kodunu taray\u0131n. \n \n Uygulamada bu ad\u0131m\u0131 tamamlad\u0131ktan sonra bir sonraki ad\u0131ma ge\u00e7in."
             },
             "user": {
@@ -23,6 +27,11 @@
                 },
                 "description": "Smart Life veya Tuya Smart kullan\u0131c\u0131 kodunuzu girin. \n \n Bu kodu Smart Life uygulamas\u0131nda veya Tuya Smart uygulamas\u0131nda **Ayarlar** > **Hesap ve G\u00fcvenlik** ekran\u0131nda bulabilir ve **Kullan\u0131c\u0131 Kodu** alan\u0131na girebilirsiniz. Kullan\u0131c\u0131 kodu b\u00fcy\u00fck/k\u00fc\u00e7\u00fck harf duyarl\u0131d\u0131r, l\u00fctfen uygulamada g\u00f6sterildi\u011fi gibi tam olarak girin."
             }
+        }
+    },
+    "device": {
+        "channel": {
+            "name": "Kanal {index}"
         }
     },
     "entity": {
@@ -36,6 +45,9 @@
             "carbon_monoxide": {
                 "name": "Karbon monoksit"
             },
+            "coil_freeze": {
+                "name": "Bobin dondurma/\u00e7\u00f6zme"
+            },
             "cover_off": {
                 "name": "Kapak kapal\u0131"
             },
@@ -48,11 +60,26 @@
             "feeding": {
                 "name": "Besleme"
             },
+            "filter_cleaning": {
+                "name": "Filtre temizli\u011fi"
+            },
             "formaldehyde": {
                 "name": "Formaldehit"
             },
+            "high_temp": {
+                "name": "Y\u00fcksek s\u0131cakl\u0131k"
+            },
+            "low_humidity": {
+                "name": "D\u00fc\u015f\u00fck nem"
+            },
+            "low_temp": {
+                "name": "D\u00fc\u015f\u00fck s\u0131cakl\u0131k"
+            },
             "methane": {
                 "name": "Metan"
+            },
+            "motor_fault": {
+                "name": "Motor ar\u0131zas\u0131"
             },
             "pm25": {
                 "name": "PM2.5"
@@ -62,6 +89,9 @@
             },
             "tankfull": {
                 "name": "Depo dolu"
+            },
+            "temp_error": {
+                "name": "S\u0131cakl\u0131k hatas\u0131"
             },
             "tilt": {
                 "name": "E\u011fim"
@@ -169,6 +199,9 @@
             "battery_backup_reserve": {
                 "name": "Pil yedekleme rezervi"
             },
+            "charging_current": {
+                "name": "\u015earj ak\u0131m\u0131"
+            },
             "cloud_recipe": {
                 "name": "Bulut tarifi"
             },
@@ -196,9 +229,6 @@
             "indexed_cook_temperature": {
                 "name": "Pi\u015firme s\u0131cakl\u0131\u011f\u0131 {index}"
             },
-            "indexed_irrigation_duration": {
-                "name": "Sulama s\u00fcresi {index}"
-            },
             "indexed_maximum_brightness": {
                 "name": "Maksimum parlakl\u0131k {index}"
             },
@@ -213,6 +243,9 @@
             },
             "inverter_output_power_limit": {
                 "name": "\u0130nverter \u00e7\u0131k\u0131\u015f g\u00fcc\u00fc s\u0131n\u0131r\u0131"
+            },
+            "irrigation_duration": {
+                "name": "Sulama s\u00fcresi"
             },
             "maximum_brightness": {
                 "name": "Maksimum parlakl\u0131k"
@@ -241,6 +274,9 @@
             "siren_duration": {
                 "name": "Siren s\u00fcresi"
             },
+            "speed": {
+                "name": "H\u0131z"
+            },
             "target_dis_closest": {
                 "name": "En yak\u0131n hedef mesafesi"
             },
@@ -255,6 +291,15 @@
             },
             "time": {
                 "name": "Zaman"
+            },
+            "video_brightness": {
+                "name": "Video parlakl\u0131\u011f\u0131"
+            },
+            "video_contrast": {
+                "name": "Video kontrast\u0131"
+            },
+            "video_sharpness": {
+                "name": "Video netli\u011fi"
             },
             "voice_times": {
                 "name": "Ses s\u00fcreleri"
@@ -300,6 +345,15 @@
             },
             "brightness": {
                 "name": "Parlakl\u0131k"
+            },
+            "charger_work_mode": {
+                "name": "\u015earj modu",
+                "state": {
+                    "charge_energy": "Enerji ile \u015farj",
+                    "charge_now": "\u015eimdi \u015farj et",
+                    "charge_pct": "\u015earj y\u00fczdesi",
+                    "charge_schedule": "Planlanm\u0131\u015f"
+                }
             },
             "concentration": {
                 "name": "Konsantrasyon"
@@ -445,6 +499,15 @@
                     "1": "S\u00fcrekli \u00e7al\u0131\u015fma modu"
                 }
             },
+            "kettle_work_mode": {
+                "name": "\u00c7al\u0131\u015fma modu",
+                "state": {
+                    "boiling_quick": "H\u0131zl\u0131 kaynatma",
+                    "setting_quick": "H\u0131zl\u0131 \u0131s\u0131",
+                    "temp_boiling": "Kaynat\u0131n ve s\u0131cak tutun",
+                    "temp_setting": "Is\u0131t\u0131n ve s\u0131cak tutun"
+                }
+            },
             "led_type": {
                 "name": "I\u015f\u0131k kayna\u011f\u0131 tipi",
                 "state": {
@@ -457,6 +520,7 @@
                 "name": "G\u00f6sterge \u0131\u015f\u0131\u011f\u0131 modu",
                 "state": {
                     "none": "Kapal\u0131",
+                    "on": "A\u00e7\u0131k",
                     "pos": "Ters \u00e7evrilmi\u015f anahtar durumunu belirtin",
                     "relay": "A\u00e7ma/kapama durumunu belirtin"
                 }
@@ -482,19 +546,24 @@
                     "smart": "Ak\u0131ll\u0131"
                 }
             },
+            "pump_mode": {
+                "name": "Mod"
+            },
+            "quick_heat_temperature": {
+                "name": "H\u0131zl\u0131 \u0131s\u0131 s\u0131cakl\u0131\u011f\u0131",
+                "state": {
+                    "100": "100 \u00b0C",
+                    "80": "80 \u00b0C",
+                    "85": "85 \u00b0C",
+                    "90": "90 \u00b0C",
+                    "95": "95 \u00b0C"
+                }
+            },
             "record_mode": {
                 "name": "Kay\u0131t modu",
                 "state": {
                     "1": "Yaln\u0131zca olaylar\u0131 kaydet",
                     "2": "S\u00fcrekli kay\u0131t"
-                }
-            },
-            "relay_status": {
-                "state": {
-                    "off": "Kapal\u0131",
-                    "on": "A\u00e7\u0131k",
-                    "power_off": "Kapal\u0131",
-                    "power_on": "A\u00e7\u0131k"
                 }
             },
             "siren_mode": {
@@ -634,17 +703,39 @@
             "cat_weight": {
                 "name": "Kedi a\u011f\u0131rl\u0131\u011f\u0131"
             },
+            "charger_status": {
+                "name": "Durum",
+                "state": {
+                    "charger_charging": "\u015earj oluyor",
+                    "charger_end": "Bitti",
+                    "charger_fault": "Hata",
+                    "charger_free": "Bo\u015fta",
+                    "charger_free_fault": "Bo\u015fta iken ar\u0131za",
+                    "charger_insert": "Fi\u015fe tak\u0131l\u0131",
+                    "charger_pause": "Durduruldu",
+                    "charger_wait": "Bekliyor"
+                }
+            },
             "cleaning_area": {
                 "name": "Temizleme alan\u0131"
             },
             "cleaning_time": {
                 "name": "Temizlik s\u00fcresi"
             },
+            "coil_temperature": {
+                "name": "Bobin s\u0131cakl\u0131\u011f\u0131"
+            },
+            "compressor_strength": {
+                "name": "Kompres\u00f6r g\u00fcc\u00fc"
+            },
             "concentration_carbon_dioxide": {
                 "name": "Karbondioksit konsantrasyonu"
             },
+            "countdown_end": {
+                "name": "Geri say\u0131m sona erdi"
+            },
             "current": {
-                "name": "Ge\u00e7erli"
+                "name": "Ak\u0131m"
             },
             "current_temperature": {
                 "name": "Mevcut s\u0131cakl\u0131k"
@@ -676,11 +767,17 @@
             "filter_utilization": {
                 "name": "Filtre kullan\u0131m\u0131"
             },
+            "flow_temperature": {
+                "name": "Ak\u0131\u015f s\u0131cakl\u0131\u011f\u0131"
+            },
             "formaldehyde": {
                 "name": "Formaldehit"
             },
             "gas": {
                 "name": "Gaz"
+            },
+            "heat_exchanger_temperature": {
+                "name": "Is\u0131 e\u015fanj\u00f6r\u00fc s\u0131cakl\u0131\u011f\u0131"
             },
             "heat_index_temperature": {
                 "name": "Is\u0131 indeksi"
@@ -703,11 +800,22 @@
             "inverter_output_power": {
                 "name": "\u0130nverter \u00e7\u0131k\u0131\u015f g\u00fcc\u00fc"
             },
+            "irrigation_status": {
+                "name": "Durum",
+                "state": {
+                    "auto": "Otomatik",
+                    "idle": "Bo\u015fta",
+                    "manual": "Manuel"
+                }
+            },
             "last_amount": {
                 "name": "Son miktar"
             },
             "last_operation_duration": {
                 "name": "Son i\u015flem s\u00fcresi"
+            },
+            "last_watering_time": {
+                "name": "Son sulama zaman\u0131"
             },
             "lifetime_battery_charge_energy": {
                 "name": "\u00d6m\u00fcr boyu pil \u015farj enerjisi"
@@ -753,14 +861,32 @@
                     "work": "\u00c7al\u0131\u015f\u0131yor"
                 }
             },
+            "outside_temperature": {
+                "name": "D\u0131\u015f s\u0131cakl\u0131k"
+            },
+            "oxydo_reduction_potential": {
+                "name": "Oksido indirgeme potansiyeli"
+            },
+            "phase_a_apparent_power": {
+                "name": "A Faz\u0131 g\u00f6r\u00fcn\u00fcr g\u00fc\u00e7"
+            },
             "phase_a_current": {
                 "name": "Faz A ak\u0131m\u0131"
             },
             "phase_a_power": {
                 "name": "Faz A g\u00fcc\u00fc"
             },
+            "phase_a_power_factor": {
+                "name": "Faz A g\u00fc\u00e7 fakt\u00f6r\u00fc"
+            },
+            "phase_a_reactive_power": {
+                "name": "A Faz\u0131 reaktif g\u00fcc\u00fc"
+            },
             "phase_a_voltage": {
                 "name": "Faz A voltaj\u0131"
+            },
+            "phase_b_apparent_power": {
+                "name": "Faz B g\u00f6r\u00fcn\u00fcr g\u00fc\u00e7"
             },
             "phase_b_current": {
                 "name": "Faz B ak\u0131m\u0131"
@@ -768,14 +894,29 @@
             "phase_b_power": {
                 "name": "Faz B g\u00fcc\u00fc"
             },
+            "phase_b_power_factor": {
+                "name": "Faz B g\u00fc\u00e7 fakt\u00f6r\u00fc"
+            },
+            "phase_b_reactive_power": {
+                "name": "Faz B reaktif g\u00fcc\u00fc"
+            },
             "phase_b_voltage": {
                 "name": "Faz B voltaj\u0131"
+            },
+            "phase_c_apparent_power": {
+                "name": "Faz C g\u00f6r\u00fcn\u00fcr g\u00fcc\u00fc"
             },
             "phase_c_current": {
                 "name": "Faz C ak\u0131m\u0131"
             },
             "phase_c_power": {
                 "name": "Faz C g\u00fcc\u00fc"
+            },
+            "phase_c_power_factor": {
+                "name": "Faz C g\u00fc\u00e7 fakt\u00f6r\u00fc"
+            },
+            "phase_c_reactive_power": {
+                "name": "C faz\u0131 reaktif g\u00fcc\u00fc"
             },
             "phase_c_voltage": {
                 "name": "Faz C gerilimi"
@@ -798,6 +939,9 @@
             "precipitation_today": {
                 "name": "Bug\u00fcnk\u00fc toplam ya\u011f\u0131\u015f miktar\u0131"
             },
+            "pump_speed": {
+                "name": "H\u0131z"
+            },
             "pump_time": {
                 "name": "Su pompas\u0131 s\u00fcresi"
             },
@@ -809,6 +953,9 @@
             },
             "rolling_brush_life": {
                 "name": "D\u00f6nen f\u0131r\u00e7a \u00f6mr\u00fc"
+            },
+            "session_energy": {
+                "name": "Oturum enerjisi"
             },
             "side_brush_life": {
                 "name": "Yan f\u0131r\u00e7a \u00f6mr\u00fc"
@@ -901,8 +1048,14 @@
                     "level_3": "Tam"
                 }
             },
+            "water_once": {
+                "name": "Oturum suyu kullan\u0131m\u0131"
+            },
             "water_time": {
                 "name": "Su kullan\u0131m s\u00fcresi"
+            },
+            "water_total": {
+                "name": "Toplam su kullan\u0131m\u0131"
             },
             "wind_chill_index_temperature": {
                 "name": "R\u00fczgar so\u011fuklu\u011fu endeksi"
@@ -911,7 +1064,15 @@
                 "name": "R\u00fczgar y\u00f6n\u00fc"
             }
         },
+        "siren": {
+            "siren": {
+                "name": "Siren"
+            }
+        },
         "switch": {
+            "alarm_push_notifications": {
+                "name": "Alarm anl\u0131k bildirimleri"
+            },
             "anion": {
                 "name": "Anyon"
             },
@@ -920,6 +1081,9 @@
             },
             "auto_clean": {
                 "name": "Otomatik temizle"
+            },
+            "auto_siren": {
+                "name": "Otomatik tetiklemeli siren"
             },
             "battery_lock": {
                 "name": "Pil kilidi"
@@ -960,9 +1124,6 @@
             "indexed_alarm": {
                 "name": "Alarm {index}"
             },
-            "indexed_socket": {
-                "name": "Soket {index}"
-            },
             "indexed_switch": {
                 "name": "Anahtar {index}"
             },
@@ -972,8 +1133,14 @@
             "ionizer": {
                 "name": "\u0130yonla\u015ft\u0131r\u0131c\u0131"
             },
+            "keypad_sound": {
+                "name": "Tu\u015f tak\u0131m\u0131 sesi"
+            },
             "motion_alarm": {
                 "name": "Hareket alarm\u0131"
+            },
+            "motion_detection_zone": {
+                "name": "Hareket alg\u0131lama b\u00f6lgesini kullan\u0131n"
             },
             "motion_recording": {
                 "name": "Hareket kayd\u0131"
@@ -1003,7 +1170,7 @@
                 "name": "Oksijen \u00e7ubu\u011fu"
             },
             "plug": {
-                "name": "Fi\u015f"
+                "name": "Priz"
             },
             "power": {
                 "name": "G\u00fc\u00e7"
@@ -1082,9 +1249,6 @@
             }
         },
         "valve": {
-            "indexed_valve": {
-                "name": "Vana {index}"
-            },
             "valve": {
                 "name": "Vana"
             }
@@ -1093,12 +1257,92 @@
     "exceptions": {
         "action_dpcode_not_found": {
             "message": "Cihaz ilgili bir fonksiyon kodu sa\u011flamad\u0131\u011f\u0131ndan i\u015flem ger\u00e7ekle\u015ftirilemiyor (beklenen kodlardan biri \u015fudur: {expected} i\u00e7inde {available})."
+        },
+        "command_rejected": {
+            "message": "Tuya bulutu komutu reddetti."
+        },
+        "device_not_found": {
+            "message": "{device_id} ID'li besleyici bulunamad\u0131."
+        },
+        "device_not_support_meal_plan_function": {
+            "message": "{device_id} ID'li besleyici yemek plan\u0131 i\u015flevini desteklemez."
+        },
+        "device_not_support_meal_plan_status": {
+            "message": "{device_id} ID'li besleyici yemek plan\u0131 durumunu desteklemiyor."
+        },
+        "device_not_tuya_device": {
+            "message": "ID'si {device_id} olan cihaz bir Tuya besleyici de\u011fildir."
+        },
+        "invalid_meal_plan_data": {
+            "message": "Yemek plan\u0131 verileri ayr\u0131\u015ft\u0131r\u0131lamad\u0131."
+        },
+        "send_command_failed": {
+            "message": "Tuya bulutuna komut g\u00f6nderilemedi."
         }
     },
     "issues": {
         "deprecated_entity_new_valve": {
             "description": "Tuya varl\u0131\u011f\u0131 `{entity}` kullan\u0131mdan kald\u0131r\u0131ld\u0131, yeni bir vana varl\u0131\u011f\u0131yla de\u011fi\u015ftirildi. \n L\u00fctfen panolar\u0131n\u0131z\u0131, otomasyonlar\u0131n\u0131z\u0131 ve betiklerinizi g\u00fcncelleyin, ` \u00f6\u011fesini devre d\u0131\u015f\u0131 b\u0131rak\u0131n{entity}` ve bu sorunu d\u00fczeltmek i\u00e7in entegrasyonu yeniden y\u00fckleyin/Home Assistant'\u0131 yeniden ba\u015flat\u0131n.",
             "title": "{name} kullan\u0131mdan kald\u0131r\u0131ld\u0131"
+        }
+    },
+    "selector": {
+        "days_of_week": {
+            "options": {
+                "friday": "Cuma",
+                "monday": "Pazartesi",
+                "saturday": "Cumartesi",
+                "sunday": "Pazar",
+                "thursday": "Per\u015fembe",
+                "tuesday": "Sal\u0131",
+                "wednesday": "\u00c7ar\u015famba"
+            }
+        },
+        "set_feeder_meal_plan": {
+            "fields": {
+                "days": {
+                    "description": "Yemek plan\u0131n\u0131n ge\u00e7erli oldu\u011fu g\u00fcnler.",
+                    "name": "G\u00fcnler"
+                },
+                "enabled": {
+                    "description": "Yemek plan\u0131n\u0131n etkin olup olmad\u0131\u011f\u0131.",
+                    "name": "Etkin"
+                },
+                "portion": {
+                    "description": "Gram cinsinden miktar",
+                    "name": "Porsiyon"
+                },
+                "time": {
+                    "description": "Yeme\u011fin vakti.",
+                    "name": "Zaman"
+                }
+            }
+        }
+    },
+    "services": {
+        "get_feeder_meal_plan": {
+            "description": "Tuya besleyicisinden bir yemek plan\u0131 al\u0131r.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya Yemek Planlay\u0131c\u0131s\u0131.",
+                    "name": "Cihaz"
+                }
+            },
+            "name": "Besleme plan\u0131 verilerini al\u0131n"
+        },
+        "set_feeder_meal_plan": {
+            "description": "Tuya mama kab\u0131na bir yemek plan\u0131 ayarlar.",
+            "fields": {
+                "device_id": {
+                    "description": "Tuya Yemek Planlay\u0131c\u0131s\u0131.",
+                    "name": "Cihaz"
+                },
+                "meal_plan": {
+                    "description": "Ayarlanacak yemek plan\u0131 verileri.",
+                    "name": "Yemek plan\u0131"
+                }
+            },
+            "name": "Besleyici yemek plan\u0131 verilerini ayarla"
         }
     }
 }

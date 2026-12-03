@@ -1,5 +1,10 @@
 {
     "entity": {
+        "binary_sensor": {
+            "carbon_monoxide": {
+                "name": "Kh\u00ed CO"
+            }
+        },
         "cover": {
             "blind": {
                 "name": "R\u00e8m cu\u1ed1n"
@@ -30,18 +35,22 @@
                     "2": "B\u1eadt"
                 }
             },
+            "humidifier_spray_mode": {
+                "state": {
+                    "auto": "T\u01b0\u0323 \u0111\u00f4\u0323ng"
+                }
+            },
             "light_mode": {
                 "state": {
                     "none": "T\u1eaft",
                     "relay": "Cho bi\u1ebft tr\u1ea1ng th\u00e1i b\u1eadt/t\u1eaft c\u00f4ng t\u1eafc"
                 }
             },
-            "relay_status": {
+            "motion_sensitivity": {
                 "state": {
-                    "off": "T\u1eaft",
-                    "on": "B\u1eadt",
-                    "power_off": "T\u1eaft",
-                    "power_on": "B\u1eadt"
+                    "0": "Th\u1ea5p",
+                    "1": "V\u1eeba",
+                    "2": "Cao"
                 }
             },
             "vacuum_cistern": {
@@ -92,6 +101,12 @@
             "power": {
                 "name": "C\u00f4ng su\u1ea5t"
             },
+            "precipitation_intensity": {
+                "name": "C\u01b0\u1eddng \u0111\u1ed9 m\u01b0a"
+            },
+            "smoke_amount": {
+                "name": "L\u01b0\u1ee3ng kh\u00f3i"
+            },
             "sous_vide_status": {
                 "state": {
                     "standby": "Ch\u1edd"
@@ -100,8 +115,19 @@
             "temperature": {
                 "name": "Nhi\u1ec7t \u0111\u1ed9"
             },
+            "voc": {
+                "name": "C\u00e1c h\u1ee3p ch\u1ea5t h\u1eefu c\u01a1 d\u1ec5 bay h\u01a1i"
+            },
             "voltage": {
                 "name": "\u0110i\u1ec7n \u00e1p"
+            },
+            "wind_direction": {
+                "name": "H\u01b0\u1edbng gi\u00f3"
+            }
+        },
+        "siren": {
+            "siren": {
+                "name": "C\u00f2i b\u00e1o \u0111\u1ed9ng"
             }
         },
         "switch": {

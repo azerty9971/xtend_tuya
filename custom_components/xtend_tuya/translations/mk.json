@@ -80,7 +80,8 @@
             },
             "humidifier_spray_mode": {
                 "state": {
-                    "humidity": "\u0412\u043b\u0430\u0436\u043d\u043e\u0441\u0442"
+                    "humidity": "\u0412\u043b\u0430\u0436\u043d\u043e\u0441\u0442",
+                    "sleep": "\u0421\u043f\u0438\u0435\u045a\u0435"
                 }
             },
             "indexed_led_type": {
@@ -103,6 +104,11 @@
                     "low": "\u041d\u0438\u0441\u043a\u043e"
                 }
             },
+            "vacuum_mode": {
+                "state": {
+                    "zone": "\u0417\u043e\u043d\u0430"
+                }
+            },
             "weather_delay": {
                 "state": {
                     "cancel": "\u041e\u0442\u043a\u0430\u0436\u0438"
@@ -110,14 +116,35 @@
             }
         },
         "sensor": {
+            "air_quality": {
+                "name": "\u041a\u0432\u0430\u043b\u0438\u0442\u0435\u0442 \u043d\u0430 \u0432\u043e\u0437\u0434\u0443\u0445\u043e\u0442"
+            },
+            "charger_status": {
+                "state": {
+                    "charger_free": "\u041d\u0435\u0430\u043a\u0442\u0438\u0432\u0435\u043d",
+                    "charger_free_fault": "\u0413\u0440\u0435\u0448\u043a\u0430 \u043f\u0440\u0438 \u043c\u0438\u0440\u0443\u0432\u0430\u045a\u0435",
+                    "charger_pause": "\u041f\u0430\u0443\u0437\u0438\u0440\u0430\u043d\u043e"
+                }
+            },
+            "current_temperature": {
+                "name": "\u041c\u043e\u043c\u0435\u043d\u0442\u0430\u043b\u043d\u0430 \u0442\u0435\u043c\u043f\u0435\u0440\u0430\u0442\u0443\u0440\u0430"
+            },
             "filter_duration": {
                 "name": "\u0412\u0440\u0435\u043c\u0435\u0442\u0440\u0430\u0435\u045a\u0435 \u043d\u0430 \u0444\u0438\u043b\u0442\u0435\u0440\u043e\u0442"
+            },
+            "irrigation_status": {
+                "state": {
+                    "idle": "\u041d\u0435\u0430\u043a\u0442\u0438\u0432\u0435\u043d"
+                }
             },
             "odor_elimination_status": {
                 "name": "\u0421\u0442\u0430\u0442\u0443\u0441",
                 "state": {
                     "charge_done": "\u041f\u043e\u043b\u043d\u0435\u045a\u0435\u0442\u043e \u0435 \u0437\u0430\u0432\u0440\u0448\u0435\u043d\u043e"
                 }
+            },
+            "power": {
+                "name": "\u041c\u043e\u045c\u043d\u043e\u0441\u0442"
             },
             "pump_time": {
                 "name": "\u0412\u0440\u0435\u043c\u0435\u0442\u0440\u0430\u0435\u045a\u0435 \u043d\u0430 \u043f\u0443\u043c\u043f\u0430\u0442\u0430 \u0437\u0430 \u0432\u043e\u0434\u0430"
@@ -145,8 +172,14 @@
             "energy_saving": {
                 "name": "\u0417\u0430\u0448\u0442\u0435\u0434\u0430 \u043d\u0430 \u0435\u043d\u0435\u0440\u0433\u0438\u0458\u0430"
             },
+            "power": {
+                "name": "\u041c\u043e\u045c\u043d\u043e\u0441\u0442"
+            },
             "siren": {
                 "name": "\u0421\u0438\u0440\u0435\u043d\u0430"
+            },
+            "sleep": {
+                "name": "\u0421\u043f\u0438\u0435\u045a\u0435"
             },
             "start": {
                 "name": "\u0421\u0442\u0430\u0440\u0442"

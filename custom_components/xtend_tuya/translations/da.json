@@ -25,17 +25,11 @@
                     "none": "Fra"
                 }
             },
-            "relay_status": {
-                "state": {
-                    "off": "Fra",
-                    "on": "Til",
-                    "power_off": "Fra",
-                    "power_on": "Til"
-                }
-            },
             "vacuum_cistern": {
                 "state": {
                     "closed": "Lukket",
+                    "high": "H\u00f8j",
+                    "low": "Lav",
                     "middle": "Midt"
                 }
             },
@@ -69,6 +63,19 @@
                     "zone": "Zone"
                 }
             }
+        },
+        "sensor": {
+            "illuminance": {
+                "name": "Illuminans"
+            },
+            "power": {
+                "name": "Elektrisk effekt"
+            }
+        }
+    },
+    "issues": {
+        "deprecated_entity_new_valve": {
+            "title": "{name} er udfaset"
         }
     }
 }
