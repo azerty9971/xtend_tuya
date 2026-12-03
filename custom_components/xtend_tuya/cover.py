@@ -12,6 +12,9 @@ from tuya_device_handlers.device_wrapper.common import DPCodeTypeInformationWrap
 from tuya_device_handlers.device_wrapper.cover import (
     CoverInstructionBooleanWrapper,
 )
+from tuya_device_handlers.device_wrapper.extended import (
+    DPCodeInvertedPercentageWrapper,
+)
 from tuya_device_handlers.helpers.homeassistant import TuyaCoverAction
 from tuya_device_handlers.utils import RemapHelper
 from homeassistant.components.cover import (
@@ -170,6 +173,14 @@ COVERS["clkg"] = COVERS["cl"]
 COVERS["qt"] = COVERS["cl"]
 
 
+def get_position_wrapper(
+    description: TuyaCoverEntityDescription,
+) -> type[DPCodeTypeInformationWrapper]:  # type: ignore[type-arg]
+    # HA 2026.12 removed position_wrapper from TuyaCoverEntityDescription,
+    # fall back to the default of tuya_device_handlers like the core does
+    return getattr(description, "position_wrapper", DPCodeInvertedPercentageWrapper)
+
+
 def get_default_definition(
     device: XTDevice,
     *,
@@ -280,7 +291,7 @@ async def async_setup_entry(
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                position_wrapper=description.position_wrapper,
+                                position_wrapper=get_position_wrapper(description),
                                 set_position_dpcode=description.set_position,
                             )
                         )
@@ -309,7 +320,7 @@ async def async_setup_entry(
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                position_wrapper=description.position_wrapper,
+                                position_wrapper=get_position_wrapper(description),
                                 set_position_dpcode=description.set_position,
                             )
                         )
