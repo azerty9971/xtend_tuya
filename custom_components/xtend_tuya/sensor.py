@@ -2355,6 +2355,8 @@ async def async_setup_entry(
 
         async def _async_check_and_add() -> None:
             entities: list[XTEntity] = []
+            if hass_data.manager is None:
+                return
             for device_id in device_map:
                 if device_id in added_lock_sensors:
                     continue

@@ -217,7 +217,7 @@ class XTTextEntity(XTEntity, TextEntity):  # type: ignore
         self._attr_device_info = DeviceInfo(identifiers={(DOMAIN_ORIG, device.id)})
         self._attr_native_max = description.native_max
         self._attr_pattern = description.pattern
-        self.entity_description = description
+        self.entity_description = description # type: ignore
         self.device = device
         self.device_manager = device_manager
         self._dpcode = XTEntity._get_description_dpcode(description)
