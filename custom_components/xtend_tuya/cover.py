@@ -237,7 +237,7 @@ async def async_setup_entry(
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                set_position_dpcode=str(description.set_position),
+                                set_position_dpcode=description.set_position,  # type: ignore
                             )
                         )
                     )
@@ -265,7 +265,7 @@ async def async_setup_entry(
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                set_position_dpcode=str(description.set_position),
+                                set_position_dpcode=description.set_position,  # type: ignore
                             )
                         )
                     )
