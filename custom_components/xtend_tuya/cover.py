@@ -7,10 +7,7 @@ from datetime import datetime, timedelta
 from typing import Any
 from tuya_device_handlers.definition.cover import (
     CoverDefinition,
-)
-from tuya_device_handlers.device_wrapper.common import DPCodeTypeInformationWrapper
-from tuya_device_handlers.device_wrapper.cover import (
-    CoverInstructionBooleanWrapper,
+    get_default_definition,
 )
 from tuya_device_handlers.helpers.homeassistant import TuyaCoverAction
 from tuya_device_handlers.utils import RemapHelper
@@ -35,8 +32,7 @@ from .multi_manager.multi_manager import (
 )
 from .const import (
     TUYA_DISCOVERY_NEW,
-    XTDPCode,  # noqa: F401
-    LOGGER,  # noqa: F401
+    XTDPCode  # noqa: F401,  # noqa: F401
 )
 from .ha_tuya_integration.tuya_integration_imports import (
     TuyaCoverEntity,
@@ -170,45 +166,6 @@ COVERS["clkg"] = COVERS["cl"]
 COVERS["qt"] = COVERS["cl"]
 
 
-def get_default_definition(
-    device: XTDevice,
-    *,
-    current_position_dpcode: str | tuple[str, ...] | None,
-    current_state_dpcode: str | tuple[str, ...] | None,
-    instruction_dpcode: str,
-    set_position_dpcode: str | tuple[str, ...] | None,
-    current_state_wrapper: type[DPCodeTypeInformationWrapper],  # type: ignore[type-arg]
-    instruction_wrapper: type[DPCodeTypeInformationWrapper],  # type: ignore[type-arg]
-    position_wrapper: type[DPCodeTypeInformationWrapper],  # type: ignore[type-arg]
-) -> CoverDefinition | None:
-    if not (
-        instruction_dpcode in device.function
-        or instruction_dpcode in device.status_range
-    ):
-        return None
-
-    return CoverDefinition(
-        current_position_wrapper=position_wrapper.find_dpcode(
-            device, current_position_dpcode
-        ),
-        current_state_wrapper=current_state_wrapper.find_dpcode(
-            device, current_state_dpcode
-        ),
-        instruction_wrapper=instruction_wrapper.find_dpcode(
-            device, instruction_dpcode, prefer_function=True
-        )
-        or CoverInstructionBooleanWrapper.find_dpcode(
-            device, instruction_dpcode, prefer_function=True
-        ),
-        set_position_wrapper=position_wrapper.find_dpcode(
-            device, set_position_dpcode, prefer_function=True
-        ),
-        tilt_position_wrapper=position_wrapper.find_dpcode(
-            device, ("angle_horizontal", "angle_vertical"), prefer_function=True
-        ),
-    )
-
-
 async def async_setup_entry(
     hass: HomeAssistant, entry: XTConfigEntry, async_add_entities: AddEntitiesCallback
 ) -> None:
@@ -280,8 +237,7 @@ async def async_setup_entry(
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                position_wrapper=description.position_wrapper,
-                                set_position_dpcode=description.set_position,
+                                set_position_dpcode=str(description.set_position),
                             )
                         )
                     )
@@ -303,14 +259,13 @@ async def async_setup_entry(
                         )
                         and (
                             definition := get_default_definition(
-                                device,
+                                device=device,
                                 current_position_dpcode=description.current_position,
                                 current_state_dpcode=description.current_state,
                                 current_state_wrapper=description.current_state_wrapper,
                                 instruction_dpcode=description.key,
                                 instruction_wrapper=description.instruction_wrapper,
-                                position_wrapper=description.position_wrapper,
-                                set_position_dpcode=description.set_position,
+                                set_position_dpcode=str(description.set_position),
                             )
                         )
                     )
