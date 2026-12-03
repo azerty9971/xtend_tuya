@@ -292,6 +292,11 @@ BUTTONS: dict[str, tuple[XTButtonEntityDescription, ...]] = {
             key=XTDPCode.CLEAN,
             translation_key="manual_clean",
         ),
+        # smart cat litter box 01C ZY: case-sensitive "Clean" (DP 101)
+        XTButtonEntityDescription(
+            key=XTDPCode.CLEAN_2,
+            translation_key="manual_clean",
+        ),
         # One-click cleanup action (momentary trigger)
         XTButtonEntityDescription(
             key=XTDPCode.CLEANING,
@@ -330,6 +335,14 @@ BUTTONS: dict[str, tuple[XTButtonEntityDescription, ...]] = {
         XTButtonEntityDescription(
             key=XTDPCode.CLEAR_ENERGY,
             translation_key="clear_energy",
+            entity_category=EntityCategory.CONFIG,
+        ),
+    ),
+    # Smart water valve
+    "sfkzq": (
+        XTButtonEntityDescription(
+            key=XTDPCode.WATER_VOLUME_RESET,
+            translation_key="watering_volume_reset",
             entity_category=EntityCategory.CONFIG,
         ),
     ),
