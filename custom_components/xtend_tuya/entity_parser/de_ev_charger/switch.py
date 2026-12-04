@@ -19,6 +19,7 @@ from ...ha_tuya_integration.tuya_integration_imports import (
 )
 from .const import (
     CHARGING_WORK_STATES,
+    DE_EV_CHARGER_CATEGORIES,
     DE_EV_CHARGER_CATEGORY,
     DeEVChargerDPCode,
 )
@@ -83,4 +84,10 @@ DE_EV_CHARGER_SWITCHES: dict[str, tuple[XTSwitchEntityDescription, ...]] = {
             translation_key="qt_ev_charging",
         ),
     ),
+}
+
+# Register the same descriptors for every category the charger may report
+DE_EV_CHARGER_SWITCHES = {
+    category: DE_EV_CHARGER_SWITCHES[DE_EV_CHARGER_CATEGORY]
+    for category in DE_EV_CHARGER_CATEGORIES
 }
