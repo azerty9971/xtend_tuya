@@ -4,6 +4,10 @@ from __future__ import annotations
 from enum import StrEnum
 
 DE_EV_CHARGER_CATEGORY = "qt"
+# Some dé EV chargers (e.g. product id gxrtu5vljdthtd3g) report category "dj"
+# instead of "qt". The descriptors only match devices reporting the vendor
+# specific "x_" DPCodes, so other "dj" devices are not affected.
+DE_EV_CHARGER_CATEGORIES: tuple[str, ...] = (DE_EV_CHARGER_CATEGORY, "dj")
 
 
 class DeEVChargerDPCode(StrEnum):
