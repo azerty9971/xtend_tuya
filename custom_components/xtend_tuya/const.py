@@ -900,6 +900,7 @@ class XTDPCode(StrEnum):
     GRAVITY_INDUCTION = "gravity_induction"
     HAND_UNLOCK_USER = "hand_unlock_user"
     HEART_RATE = "heart_rate"
+    HIJACK = "hijack"
     HISTORY = "History"
     HOLD_SENSITIVITY = "hold_sensitivity"
     HUMIDITY1 = "humidity1"  # Humidity

@@ -763,6 +763,38 @@ class XTEntity(TuyaEntity):
         return return_list
 
     @staticmethod
+    def filter_generic_dpcodes(
+        device: sc.XTDevice,
+        platform: Platform,
+        exclude_descriptors: dict[str, Any] | tuple[dict[str, Any], ...] | None,
+    ) -> list[str]:
+        """Generic dp codes for the platform, minus the codes explicitly
+        described in the given descriptor dict(s) for the device's category.
+
+        Used to not offer a generic (state-holding) entity for a dp that is
+        already exposed as a binary sensor or a stateless event for the
+        category (a latching status flag such as the videolock "hijack"
+        alarm is not controllable).
+        """
+        dp_codes = XTEntity.get_generic_dpcodes_for_this_platform(device, platform)
+        if not exclude_descriptors:
+            return dp_codes
+        if isinstance(exclude_descriptors, dict):
+            exclude_descriptors = (exclude_descriptors,)
+        excluded: set[str] = set()
+        for descriptors in exclude_descriptors:
+            excluded.update(
+                XTEntityDescriptorManager.get_category_keys(
+                    XTEntityDescriptorManager.get_category_descriptors(
+                        descriptors, device.category
+                    )
+                )
+            )
+        if not excluded:
+            return dp_codes
+        return [dpcode for dpcode in dp_codes if dpcode not in excluded]
+
+    @staticmethod
     def get_human_name(technical_name: str) -> str:
         human_name = technical_name
         human_name = human_name.replace("_", " ")
