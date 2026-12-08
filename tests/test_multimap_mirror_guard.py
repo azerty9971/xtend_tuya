@@ -44,8 +44,13 @@ class Device:
 class Map(dict):
     def set_device_key_value(self, device_id, key, value):  # mirror
         if device := self.get(device_id):
-            if hasattr(device, key) and getattr(device, key) != value:
-                if key in DP_ATTRS and is_dp_collapse(getattr(device, key), value):
+            if not hasattr(device, key):
+                return None
+            current_value = getattr(device, key)
+            if current_value is value:
+                return None
+            if isinstance(value, (dict, list, set)) or current_value != value:
+                if key in DP_ATTRS and is_dp_collapse(current_value, value):
                     return None
                 setattr(device, key, value)
 
