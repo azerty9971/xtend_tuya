@@ -670,13 +670,21 @@ class XTDeviceMap(UserDict[str, XTDevice]):
 
     @staticmethod
     def register_device_map(device_map: XTDeviceMap):
-        if device_map not in XTDeviceMap.master_device_map:
+        # Compare by identity: two maps holding the same device ids are equal
+        # (devices compare by id), so "in" would skip every map but the first.
+        if not any(
+            registered_map is device_map
+            for registered_map in XTDeviceMap.master_device_map
+        ):
             XTDeviceMap.master_device_map.append(device_map)
 
     @staticmethod
     def unregister_device_map(device_map: XTDeviceMap):
-        if device_map in XTDeviceMap.master_device_map:
-            XTDeviceMap.master_device_map.remove(device_map)
+        XTDeviceMap.master_device_map = [
+            registered_map
+            for registered_map in XTDeviceMap.master_device_map
+            if registered_map is not device_map
+        ]
 
     @staticmethod
     def set_device_key_value_multimap(device_id: str, key: str, value: Any):
@@ -707,9 +715,21 @@ class XTDeviceMap(UserDict[str, XTDevice]):
         if key in XTDevice.FIELDS_TO_EXCLUDE_FROM_SYNC:
             return None
         if device := self.get(device_id):
-            if hasattr(device, key) and getattr(device, key) != value:
+            if not hasattr(device, key):
+                return None
+            current_value = getattr(device, key)
+            if current_value is value:
+                return None
+            # Mutable containers (status, status_range, function,
+            # local_strategy, ...) have to be the very same object in every
+            # device map: a copy that is merely equal stays behind as soon as
+            # one side is updated, and entities then read stale values.
+            if (
+                isinstance(value, (dict, list, set, UserDict))
+                or current_value != value
+            ):
                 if key in XTDeviceMap._DP_DICT_ATTRS and XTDeviceMap.is_dp_collapse(
-                    getattr(device, key), value
+                    current_value, value
                 ):
                     return None
                 setattr(device, key, value)
