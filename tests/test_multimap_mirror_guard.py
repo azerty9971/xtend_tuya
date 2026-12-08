@@ -38,7 +38,7 @@ class Device:
     def __setattr__(self, attr, value):  # mirror of XTDevice.__setattr__
         object.__setattr__(self, attr, value)
         for m in REGISTRY:
-            m.set_device_key_value(self.id, attr, value)
+            m.set_device_key_value(self.id, attr, value) # type: ignore
 
 
 class Map(dict):

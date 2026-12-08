@@ -32,6 +32,7 @@ from ...ha_tuya_integration.tuya_integration_imports import (
 )
 from .const import (
     CHARGE_MODES,
+    DE_EV_CHARGER_CATEGORIES,
     DE_EV_CHARGER_CATEGORY,
     WORK_ST_DEBUG_STATES,
     WORK_STATES,
@@ -343,4 +344,10 @@ DE_EV_CHARGER_SENSORS: dict[str, tuple[XTSensorEntityDescription, ...]] = {
             wrapper_class=json_field_wrapper("m", value_mapping=CHARGE_MODES),
         ),
     ),
+}
+
+# Register the same descriptors for every category the charger may report
+DE_EV_CHARGER_SENSORS = {
+    category: DE_EV_CHARGER_SENSORS[DE_EV_CHARGER_CATEGORY]
+    for category in DE_EV_CHARGER_CATEGORIES
 }
