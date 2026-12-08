@@ -353,6 +353,12 @@ class XTEntityDescriptorManager:
         ):
             base_dict["translation_key"] = other.translation_key
             base_dict["translation_placeholders"] = other.translation_placeholders
+        # Preserve a parser-specific description when it overrides an existing
+        # generic descriptor; otherwise its custom entity factory would be lost.
+        if type(other) is not real_type and callable(
+            getattr(other, "get_entity_instance", None)
+        ):
+            return type(other)(**base_dict)
         return real_type(**base_dict)
 
     @staticmethod
