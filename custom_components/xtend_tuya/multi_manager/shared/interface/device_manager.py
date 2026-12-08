@@ -232,7 +232,7 @@ class XTDeviceManagerLockManagementInterface(ABC):
     def call_door_open(self, device: shared.XTDevice, api: Any | None = None) -> bool:
         return False
 
-    def get_door_lock_password_ticket(self, device: shared.XTDevice, api: Any | None = None) -> dict[str, Any] | None:
+    def get_door_lock_password_ticket(self, device: shared.XTDevice, api: Any | None = None) -> str | None:
         return None
 
     def create_temporary_password(

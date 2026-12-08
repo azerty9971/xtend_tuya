@@ -5,6 +5,7 @@ from typing import cast, Any, Self
 from dataclasses import dataclass
 from homeassistant.const import EntityCategory, Platform
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.dispatcher import (
     async_dispatcher_connect,
     async_dispatcher_send,
@@ -224,7 +225,7 @@ class XTLockPasscodeActionDPCodeWrapper(TuyaDPCodeWrapper):
     def _convert_value_to_raw_value(self, device: TuyaCustomerDevice, value: bool) -> Any:
         return True
 
-    def get_update_commands(self, device: XTDevice, value: Any) -> list[dict[str, Any]]:
+    def get_update_commands(self, device: TuyaCustomerDevice, value: Any) -> list[dict[str, Any]]:
         LOGGER.info(f"[Tuya Lock Button] Generate Dynamic Passcode pressed for device {device.id}")
         async_dispatcher_send(self.hass, f"xtend_tuya_update_passcode_{device.id}")
         return []

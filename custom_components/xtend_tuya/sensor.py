@@ -38,7 +38,10 @@ from homeassistant.core import (
     HomeAssistant,
     callback,
 )
-from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.dispatcher import (
+    async_dispatcher_connect,
+    async_dispatcher_send,
+)
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.event import (
     async_track_time_change,
@@ -145,6 +148,7 @@ class XTB64ToDateTimeStringWrapper(TuyaDPCodeStringWrapper[datetime]):
         override to provide specific validation.
         """
         raise NotImplementedError
+
 
 class XTElectricityCurrentStringWrapper(TuyaDPCodeStringWrapper[float]):
     """Custom DPCode Wrapper for extracting electricity current from base64."""
@@ -289,7 +293,7 @@ class XTSensorEntityDescription(TuyaSensorEntityDescription, frozen=True):
     # duplicate the entity if handled by another integration
     ignore_other_dp_code_handler: bool = False
 
-    #Skip tuya UoM validation
+    # Skip tuya UoM validation
     skip_uom_validation: bool = False
 
     def get_entity_instance(
@@ -1954,7 +1958,7 @@ SENSORS: dict[str, tuple[XTSensorEntityDescription, ...]] = {
             ignore_other_dp_code_handler=True,
         ),
         XTSensorEntityDescription(
-            key=XTDPCode.SINGLE_WATER_VOLUME,    
+            key=XTDPCode.SINGLE_WATER_VOLUME,
             translation_key="watering_volume",
             device_class=SensorDeviceClass.WATER,
             state_class=SensorStateClass.TOTAL_INCREASING,
@@ -1972,7 +1976,7 @@ SENSORS: dict[str, tuple[XTSensorEntityDescription, ...]] = {
             device_class=SensorDeviceClass.TIMESTAMP,
             native_unit_of_measurement="",
             wrapper_class=(XTB64ToDateTimeStringWrapper,),
-            skip_uom_validation=True
+            skip_uom_validation=True,
         ),
         XTSensorEntityDescription(
             key=XTDPCode.CLOSE_TIME,
@@ -1980,7 +1984,7 @@ SENSORS: dict[str, tuple[XTSensorEntityDescription, ...]] = {
             device_class=SensorDeviceClass.TIMESTAMP,
             native_unit_of_measurement="",
             wrapper_class=(XTB64ToDateTimeStringWrapper,),
-            skip_uom_validation=True
+            skip_uom_validation=True,
         ),
         XTSensorEntityDescription(
             key=XTDPCode.RUN_TASK_STA,
@@ -2164,7 +2168,8 @@ async def async_setup_entry(
         async_add_entities(
             [
                 XTControllableQuotaSensor(
-                    multi_manager.controllable_quota, entry.title or multi_manager.controllable_quota.hub_id
+                    multi_manager.controllable_quota,
+                    entry.title or multi_manager.controllable_quota.hub_id,
                 )
             ]
         )
@@ -2361,19 +2366,28 @@ async def async_setup_entry(
                 if device_id in added_lock_sensors:
                     continue
                 if device := hass_data.manager.device_map.get(device_id):
-                    should_add = await XTEventLoopProtector.execute_out_of_event_loop_and_return(
-                        XTLockDynamicPasscodeSensor.should_entity_be_added, device, hass_data.manager
+                    should_add = (
+                        await XTEventLoopProtector.execute_out_of_event_loop_and_return(
+                            XTLockDynamicPasscodeSensor.should_entity_be_added,
+                            device,
+                            hass_data.manager,
+                        )
                     )
                     if should_add:
                         added_lock_sensors.add(device_id)
-                        main_sensor = XTLockDynamicPasscodeSensor(device, hass_data.manager)
+                        main_sensor = XTLockDynamicPasscodeSensor(
+                            device, hass_data.manager
+                        )
                         entities.append(main_sensor)
-                        entities.append(XTLockDynamicPasscodeExpiresAtSensor(device, hass_data.manager, main_sensor))
+                        entities.append(
+                            XTLockDynamicPasscodeExpiresAtSensor(
+                                device, hass_data.manager, main_sensor
+                            )
+                        )
             if entities:
                 async_add_entities(entities)
 
         hass.async_create_task(_async_check_and_add())
-
 
     hass_data.manager.register_device_descriptors(this_platform, supported_descriptors)
     async_discover_device([*hass_data.manager.device_map])
@@ -2381,7 +2395,6 @@ async def async_setup_entry(
     entry.async_on_unload(
         async_dispatcher_connect(hass, TUYA_DISCOVERY_NEW, async_discover_device)
     )
-
 
 
 # Some Bluetooth devices without a hub always report as offline in the Tuya cloud
@@ -2392,10 +2405,10 @@ FORCE_ALWAYS_ONLINE_BY_DEVICE_ID: set[str] = {
     "bfa469yud5ajx1w8",  # SGS01
 }
 FORCE_ALWAYS_ONLINE_BY_PID: set[str] = {
-    "gvygg3m8",          # SGS01 product ID
+    "gvygg3m8",  # SGS01 product ID
 }
 FORCE_ALWAYS_ONLINE_BY_CATEGORY: set[str] = {
-    "zwjcy",             # SGS01 category
+    "zwjcy",  # SGS01 category
 }
 
 
@@ -2495,9 +2508,8 @@ class XTSensorEntity(XTEntity, TuyaSensorEntity, RestoreSensor):  # type: ignore
             in (SensorStateClass.TOTAL, SensorStateClass.TOTAL_INCREASING)
         ):
             dpcode = getattr(self._dpcode_wrapper, "dpcode", None)
-            return (
-                dpcode is not None
-                and (dpcode in self.device.status or self._restored_data is not None)
+            return dpcode is not None and (
+                dpcode in self.device.status or self._restored_data is not None
             )
 
         return False
@@ -2852,7 +2864,9 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
         # Connect to HA dispatcher for on-demand update requests
         self.async_on_remove(
             async_dispatcher_connect(
-                self.hass, f"xtend_tuya_update_passcode_{self.device.id}", self._async_fetch_passcode_callback
+                self.hass,
+                f"xtend_tuya_update_passcode_{self.device.id}",
+                self._async_fetch_passcode_callback,
             )
         )
 
@@ -2863,26 +2877,42 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
     async def async_fetch_passcode(self) -> dict[str, Any] | None:
         """Fetch a new 5-minute dynamic passcode from Tuya Cloud API on demand."""
         try:
-            if account := self.device_manager.get_account_by_name(MESSAGE_SOURCE_TUYA_IOT):
+            if account := self.device_manager.get_account_by_name(
+                MESSAGE_SOURCE_TUYA_IOT
+            ):
                 target = account
-                if not hasattr(target, "get_dynamic_password") and hasattr(account, "iot_account") and account.iot_account:
+                if (
+                    not hasattr(target, "get_dynamic_password")
+                    and hasattr(account, "iot_account")
+                    and account.iot_account
+                ):
                     target = getattr(account.iot_account, "device_manager", account)
 
                 if hasattr(target, "get_dynamic_password"):
-                    res = await XTEventLoopProtector.execute_out_of_event_loop_and_return(
-                        target.get_dynamic_password, self.device
+                    res = (
+                        await XTEventLoopProtector.execute_out_of_event_loop_and_return(
+                            target.get_dynamic_password, self.device
+                        )
                     )
                     if res and isinstance(res, dict) and res.get("dynamic_password"):
                         self._passcode = res.get("dynamic_password", None)
                         self._valid_until = res.get("valid_until", None)
-                        LOGGER.info(f"[Tuya Lock Passcode Sensor] Passcode fetched on demand for {self.entity_id}: {self._passcode}")
+                        LOGGER.info(
+                            f"[Tuya Lock Passcode Sensor] Passcode fetched on demand for {self.entity_id}: {self._passcode}"
+                        )
 
                         now_ts = int(time.time())
-                        delay = max(1, self._valid_until - now_ts) if self._valid_until else 300
+                        delay = (
+                            max(1, self._valid_until - now_ts)
+                            if self._valid_until
+                            else 300
+                        )
 
                         if self._unsub_timer:
                             self._unsub_timer()
-                        self._unsub_timer = async_call_later(self.hass, delay, self._async_clear_passcode)
+                        self._unsub_timer = async_call_later(
+                            self.hass, delay, self._async_clear_passcode
+                        )
 
                         self.hass.bus.async_fire(
                             "xtend_tuya_dynamic_passcode_generated",
@@ -2896,16 +2926,27 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
                         )
 
                         self.async_write_ha_state()
-                        async_dispatcher_send(self.hass, f"xtend_tuya_passcode_changed_{self.device.id}")
+                        async_dispatcher_send(
+                            self.hass, f"xtend_tuya_passcode_changed_{self.device.id}"
+                        )
                         return res
                     else:
-                        LOGGER.warning(f"[Tuya Lock Passcode Sensor] Could not retrieve passcode for device {self.device.id}, res={res}")
+                        LOGGER.warning(
+                            f"[Tuya Lock Passcode Sensor] Could not retrieve passcode for device {self.device.id}, res={res}"
+                        )
                 else:
-                    LOGGER.error(f"[Tuya Lock Passcode Sensor] Account does not have get_dynamic_password method")
+                    LOGGER.error(
+                        f"[Tuya Lock Passcode Sensor] Account does not have get_dynamic_password method"
+                    )
             else:
-                LOGGER.error(f"[Tuya Lock Passcode Sensor] Could not find account {MESSAGE_SOURCE_TUYA_IOT}")
+                LOGGER.error(
+                    f"[Tuya Lock Passcode Sensor] Could not find account {MESSAGE_SOURCE_TUYA_IOT}"
+                )
         except Exception as e:
-            LOGGER.error(f"[Tuya Lock Passcode Sensor] Exception in async_fetch_passcode: {e}", exc_info=True)
+            LOGGER.error(
+                f"[Tuya Lock Passcode Sensor] Exception in async_fetch_passcode: {e}",
+                exc_info=True,
+            )
         return None
 
     @callback
@@ -2914,7 +2955,9 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
         self._passcode = None
         self._valid_until = None
         self._unsub_timer = None
-        LOGGER.info(f"[Tuya Lock Passcode Sensor] Dynamic passcode expired for {self.entity_id}, state reset to expired.")
+        LOGGER.info(
+            f"[Tuya Lock Passcode Sensor] Dynamic passcode expired for {self.entity_id}, state reset to expired."
+        )
         self.hass.bus.async_fire(
             "xtend_tuya_dynamic_passcode_expired",
             {
@@ -2923,7 +2966,9 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
             },
         )
         self.async_write_ha_state()
-        async_dispatcher_send(self.hass, f"xtend_tuya_passcode_changed_{self.device.id}")
+        async_dispatcher_send(
+            self.hass, f"xtend_tuya_passcode_changed_{self.device.id}"
+        )
 
     @property
     def native_value(self) -> str | None:
@@ -2936,7 +2981,9 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
     @property
     def extra_state_attributes(self) -> dict[str, Any]:
         now_ts = int(time.time())
-        has_valid_code = self._passcode is not None and (self._valid_until is not None and self._valid_until > now_ts)
+        has_valid_code = self._passcode is not None and (
+            self._valid_until is not None and self._valid_until > now_ts
+        )
         valid_until = self._valid_until if has_valid_code else None
         remaining = max(0, valid_until - now_ts) if valid_until else 0
         expires_at_iso = (
@@ -2955,14 +3002,31 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
     def should_entity_be_added(device: XTDevice, device_manager: MultiManager) -> bool:
         """Check if lock device supports dynamic passcodes."""
         is_lock = device.category in ("ms", "jtmspro", "videolock", "jtmsbh") or any(
-            dp in device.status for dp in ("lock_motor_state", "unlock_password", "unlock_method_create", "accessory_lock", "open_close")
+            dp in device.status
+            for dp in (
+                "lock_motor_state",
+                "unlock_password",
+                "unlock_method_create",
+                "accessory_lock",
+                "open_close",
+            )
         )
         if not is_lock:
             return False
 
         has_passcode_cap = any(
-            dp in device.status for dp in ("unlock_password", "unlock_method_create", "temp_password", "dynamic_password", "password_unlock_user")
-        ) or bool(getattr(device, "local_key", None) or (hasattr(device, "status") and device.status.get("local_key")))
+            dp in device.status
+            for dp in (
+                "unlock_password",
+                "unlock_method_create",
+                "temp_password",
+                "dynamic_password",
+                "password_unlock_user",
+            )
+        ) or bool(
+            getattr(device, "local_key", None)
+            or (hasattr(device, "status") and device.status.get("local_key"))
+        )
 
         return has_passcode_cap
 
@@ -2975,7 +3039,12 @@ class XTLockDynamicPasscodeExpiresAtSensor(XTEntity, RestoreSensor):  # type: ig
     _attr_entity_registry_enabled_default = False
     _attr_device_class = SensorDeviceClass.TIMESTAMP
 
-    def __init__(self, device: XTDevice, device_manager: MultiManager, main_sensor: XTLockDynamicPasscodeSensor) -> None:
+    def __init__(
+        self,
+        device: XTDevice,
+        device_manager: MultiManager,
+        main_sensor: XTLockDynamicPasscodeSensor,
+    ) -> None:
         description = SensorEntityDescription(
             key="dynamic_passcode_expires_at",
             name="Dynamic Passcode Expiration Time",
@@ -2997,7 +3066,9 @@ class XTLockDynamicPasscodeExpiresAtSensor(XTEntity, RestoreSensor):  # type: ig
         await super().async_added_to_hass()
         self.async_on_remove(
             async_dispatcher_connect(
-                self.hass, f"xtend_tuya_passcode_changed_{self.device.id}", self._async_update_state
+                self.hass,
+                f"xtend_tuya_passcode_changed_{self.device.id}",
+                self._async_update_state,
             )
         )
 
@@ -3012,9 +3083,3 @@ class XTLockDynamicPasscodeExpiresAtSensor(XTEntity, RestoreSensor):  # type: ig
             if self._main_sensor._valid_until > now_ts:
                 return datetime.fromtimestamp(self._main_sensor._valid_until, UTC)
         return None
-
-
-
-
-
-

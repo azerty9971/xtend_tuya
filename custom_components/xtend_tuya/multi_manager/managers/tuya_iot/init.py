@@ -734,20 +734,20 @@ class XTTuyaIOTDeviceManagerInterface(XTDeviceManagerInterface):
     def call_door_operate(
         self, device: XTDevice, open: str | bool, api: XTIOTOpenAPI | None = None
     ) -> bool:
-        if self.iot_account is None:
+        if self.iot_account is None or api is None:
             return False
         return self.iot_account.device_manager.call_door_operate(device, open, api)
 
     def call_door_open(
         self, device: XTDevice, api: XTIOTOpenAPI | None = None
     ) -> bool:
-        if self.iot_account is None:
+        if self.iot_account is None or api is None:
             return False
         return self.iot_account.device_manager.call_door_open(device, api)
 
     def get_door_lock_password_ticket(
         self, device: XTDevice, api: XTIOTOpenAPI | None = None
-    ) -> dict[str, Any] | None:
+    ) -> str | None:
         if self.iot_account is None:
             return None
         return self.iot_account.device_manager.get_door_lock_password_ticket(device, api)

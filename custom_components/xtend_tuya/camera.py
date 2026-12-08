@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import functools
 import time
+from datetime import datetime
 from typing import Any, Callable, cast
 from webrtc_models import (
     RTCIceCandidateInit,
@@ -52,10 +53,7 @@ from .entity import (
     XTEntity,
     XTEntityDescriptorManager,
 )
-from .multi_manager.shared.threading import (
-    XTEventLoopProtector
-)
-
+from .multi_manager.shared.threading import XTEventLoopProtector
 
 # All descriptions can be found here:
 # https://developer.tuya.com/en/docs/iot/standarddescription?id=K9i5ql6waswzq
@@ -84,7 +82,10 @@ async def async_setup_entry(
         return
 
     supported_descriptors, externally_managed_descriptors = cast(
-        tuple[dict[str, TuyaCameraEntityDescription], dict[str, TuyaCameraEntityDescription]],
+        tuple[
+            dict[str, TuyaCameraEntityDescription],
+            dict[str, TuyaCameraEntityDescription],
+        ],
         XTEntityDescriptorManager.get_platform_descriptors(
             CAMERAS,
             entry.runtime_data.multi_manager,
@@ -137,7 +138,7 @@ async def async_setup_entry(
                                 hass=hass,
                                 webrtc_config=entity.webrtc_configuration,
                                 stream_quality=XTWebRTCStreamQuality.LOW_QUALITY,
-                                raw_webrtc_config=entity.raw_webrtc_config
+                                raw_webrtc_config=entity.raw_webrtc_config,
                             )
                         )
 
@@ -184,7 +185,7 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
         hass: HomeAssistant,
         webrtc_config: WebRTCClientConfiguration | None = None,
         stream_quality: XTWebRTCStreamQuality = XTWebRTCStreamQuality.HIGH_QUALITY,
-        raw_webrtc_config: dict[str, Any] | None = None
+        raw_webrtc_config: dict[str, Any] | None = None,
     ) -> None:
         """Init XT Camera."""
         super(XTCameraEntity, self).__init__(
@@ -375,17 +376,11 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
     @callback
     def close_webrtc_session(self, session_id: str) -> None:
         """Close the session."""
-        if (
-            self.wait_for_candidates
-            and self.wait_for_candidates_session == session_id
-        ):
+        if self.wait_for_candidates and self.wait_for_candidates_session == session_id:
             self.wait_for_candidates()
             self.wait_for_candidates = None
             self.wait_for_candidates_session = None
-        if (
-            self.wait_for_resolution
-            and self.wait_for_resolution_session == session_id
-        ):
+        if self.wait_for_resolution and self.wait_for_resolution_session == session_id:
             self.wait_for_resolution()
             self.wait_for_resolution = None
             self.wait_for_resolution_session = None
@@ -418,8 +413,12 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
     ) -> None:
         """Handle a WebRTC candidate."""
         if self.iot_manager is not None and session_id in self._tuya_sessions:
-            return await XTEventLoopProtector.execute_out_of_event_loop_and_return(self.iot_manager.async_on_webrtc_candidate, 
-                session_id, candidate, self.device, report_non_sense=False
+            return await XTEventLoopProtector.execute_out_of_event_loop_and_return(
+                self.iot_manager.async_on_webrtc_candidate,
+                session_id,
+                candidate,
+                self.device,
+                report_non_sense=False,
             )
         return await super().async_on_webrtc_candidate(session_id, candidate)
 
@@ -496,10 +495,19 @@ class XTCameraEntity(XTEntity, TuyaCameraEntity):
     def _schedule_stream_source_refresh(self) -> None:
         if self._stream_refresh_unsub is None:
             self._stream_refresh_unsub = async_call_later(
-                self._hass,
-                STREAM_SOURCE_REFRESH_INTERVAL,
-                HassJob(self._refresh_stream_source, cancel_on_shutdown=True),
+                hass=self._hass,
+                delay=float(STREAM_SOURCE_REFRESH_INTERVAL),
+                action=HassJob(
+                    self._async_schedule_stream_source_refresh,
+                    job_type=HassJobType.Coroutinefunction,
+                    cancel_on_shutdown=True,
+                ),
             )
+
+    async def _async_schedule_stream_source_refresh(
+        self, _now: datetime
+    ) -> None:
+        await self._refresh_stream_source(False)
 
     async def _refresh_stream_source(self, force: bool = False) -> None:
         self._stream_refresh_unsub = None
