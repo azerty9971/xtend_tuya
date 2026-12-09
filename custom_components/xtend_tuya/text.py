@@ -33,6 +33,12 @@ from .entity import (
     XTEntityDescriptorManager,
 )
 from . import week_program_codec
+from .light_scene_codec import (
+    LIGHT_SCENE_CATEGORIES,
+    NAME_MAX_LENGTH,
+    load_scene_library,
+    store_scene_library,
+)
 
 
 @dataclass(frozen=True)
@@ -103,11 +109,42 @@ WEEK_PROGRAM_TEXTS: tuple[XTTextEntityDescription, ...] = (
     _week_program_description(XTDPCode.WEEK_PROGRAM_13_7, "week_program_sunday"),
 )
 
+@dataclass(frozen=True)
+class XTLightSceneNameTextEntityDescription(XTTextEntityDescription):
+    """Describes the text naming the current scene of a pixel light."""
+
+    def get_entity_instance(
+        self,
+        device: XTDevice,
+        device_manager: MultiManager,
+        description: XTTextEntityDescription,
+    ) -> XTTextEntity:
+        return XTLightSceneNameTextEntity(
+            device=device,
+            device_manager=device_manager,
+            description=XTLightSceneNameTextEntityDescription(**description.__dict__),
+        )
+
+
+LIGHT_SCENE_TEXTS: tuple[XTTextEntityDescription, ...] = (
+    XTLightSceneNameTextEntityDescription(
+        key=XTDPCode.DREAMLIGHT_SCENE_MODE,
+        translation_key="light_scene_name",
+        icon="mdi:rename",
+        entity_category=EntityCategory.CONFIG,
+        native_max=NAME_MAX_LENGTH,
+    ),
+)
+
 TEXTS: dict[str, tuple[XTTextEntityDescription, ...]] = {
     CROSS_CATEGORY_DEVICE_DESCRIPTOR: (),
     # Thermostat
     "wk": (*WEEK_PROGRAM_TEXTS,),
 }
+
+# Pixel light scenes, only added to the devices reporting the scene DP
+for _category in LIGHT_SCENE_CATEGORIES:
+    TEXTS[_category] = (*TEXTS.get(_category, ()), *LIGHT_SCENE_TEXTS)
 
 
 async def async_setup_entry(
@@ -266,3 +303,38 @@ class XTTextEntity(XTEntity, TextEntity):  # type: ignore
         return XTTextEntity(
             device, device_manager, XTTextEntityDescription(**description.__dict__)
         )
+
+
+class XTLightSceneNameTextEntity(XTTextEntity):
+    """Name of the scene a pixel light is playing.
+
+    The name is only kept in Home Assistant (nothing is sent to the device),
+    it is the label of the scene in the scene select of the same device.
+    """
+
+    @property
+    def native_value(self) -> str | None:  # type: ignore
+        """Return the name given to the current scene."""
+        library = load_scene_library(self.device_manager, self.device.id, self._dpcode)
+        return library.name_for(self.device.status.get(self._dpcode))
+
+    async def async_set_value(self, value: str) -> None:
+        """Name the current scene, an empty value restores its default label."""
+        current = self.device.status.get(self._dpcode)
+        library = load_scene_library(self.device_manager, self.device.id, self._dpcode)
+        if library.name_for(current) is None:
+            raise ServiceValidationError(
+                f"{self.device.name} doesn't report a scene to name"
+            )
+        # Keep the scene itself too, in case the select hasn't stored it yet
+        learned = library.learn(current)
+        if library.rename(current, value) or learned:
+            store_scene_library(
+                self.device_manager, self.device.id, self._dpcode, library
+            )
+            await self.device_manager.storage_manager.save_store()
+        # Refresh the scene select of the device, its option label changed
+        self.device_manager.multi_device_listener.update_device(
+            self.device, [self._dpcode]
+        )
+        self.async_write_ha_state()

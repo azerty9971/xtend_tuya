@@ -1,14 +1,17 @@
 """Support for Tuya select."""
 
 from __future__ import annotations
-from typing import cast, Self
+from typing import Any, cast, Self
 from dataclasses import dataclass
 from tuya_device_handlers.definition.select import (
     SelectDefinition,
     get_default_definition,
 )
+from homeassistant.components.select import SelectEntity
 from homeassistant.const import EntityCategory, Platform
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .util import (
@@ -21,6 +24,7 @@ from .multi_manager.multi_manager import (
 )
 from .const import (
     CROSS_CATEGORY_DEVICE_DESCRIPTOR,
+    DOMAIN_ORIG,
     TUYA_DISCOVERY_NEW,
     XTDPCode,
     XTMultiManagerPostSetupCallbackPriority,
@@ -36,6 +40,12 @@ from .ha_tuya_integration.tuya_integration_imports import (
     TuyaCustomerDevice,
     TuyaDPCodeTypeInformationWrapper,
     TuyaEnumTypeInformation,
+)
+from .light_scene_codec import (
+    LIGHT_SCENE_CATEGORIES,
+    SceneLibrary,
+    load_scene_library,
+    store_scene_library,
 )
 
 class XTEnumWithFixedValuesTypeInformation(TuyaEnumTypeInformation):
@@ -112,6 +122,13 @@ def xt_get_default_definition(
     device: TuyaCustomerDevice,
     description: TuyaSelectEntityDescription,
 ) -> SelectDefinition | None:
+    if isinstance(description, XTLightSceneSelectEntityDescription):
+        # The scene DP is a raw value, not an enum: the definition only tells
+        # the discovery that the device has the DP, the entity doesn't use it
+        if wrapper := XTDPCodeEnumWrapperWithFixedOptions.find_dpcode(device=device, dpcodes=description.key, prefer_function=True):
+            wrapper.set_fixed_options([])
+            return SelectDefinition(select_wrapper=wrapper)
+        return None
     definition = get_default_definition(device=device, dpcode=description.key)
     if definition is None and description.options is not None:
         if wrapper := XTDPCodeEnumWrapperWithFixedOptions.find_dpcode(device=device, dpcodes=description.key, prefer_function=True):
@@ -146,6 +163,32 @@ class XTSelectEntityDescription(TuyaSelectEntityDescription):
             definition=definition,
         )
 
+
+@dataclass(frozen=True)
+class XTLightSceneSelectEntityDescription(XTSelectEntityDescription):
+    """Describe the scene select of a pixel light (dreamlight_scene_mode)."""
+
+    def get_entity_instance(  # type: ignore
+        self,
+        device: XTDevice,
+        device_manager: MultiManager,
+        description: XTSelectEntityDescription,
+        definition: SelectDefinition,
+    ) -> XTLightSceneSelectEntity:
+        return XTLightSceneSelectEntity(
+            device=device,
+            device_manager=device_manager,
+            description=XTLightSceneSelectEntityDescription(**description.__dict__),
+        )
+
+
+LIGHT_SCENE_SELECTS: tuple[XTSelectEntityDescription, ...] = (
+    XTLightSceneSelectEntityDescription(
+        key=XTDPCode.DREAMLIGHT_SCENE_MODE,
+        translation_key="light_scene",
+        icon="mdi:palette",
+    ),
+)
 
 TEMPERATURE_SELECTS: tuple[XTSelectEntityDescription, ...] = (
     XTSelectEntityDescription(
@@ -346,6 +389,10 @@ SELECTS: dict[str, tuple[XTSelectEntityDescription, ...]] = {
 # Lock duplicates
 SELECTS["videolock"] = SELECTS["jtmspro"]
 SELECTS["jtmsbh"] = SELECTS["jtmspro"]
+
+# Pixel light scenes, only added to the devices reporting the scene DP
+for _category in LIGHT_SCENE_CATEGORIES:
+    SELECTS[_category] = (*SELECTS.get(_category, ()), *LIGHT_SCENE_SELECTS)
 
 
 async def async_setup_entry(
@@ -555,3 +602,84 @@ class XTSelectEntity(XTEntity, TuyaSelectEntity):
             )
         else:
             await super().async_select_option(option)
+
+
+class XTLightSceneSelectEntity(XTEntity, SelectEntity):  # type: ignore
+    """Scene select of a pixel light.
+
+    The scene DP holds one whole scene (see light_scene_codec), the options
+    are the built-in scenes plus every scene the device has reported.
+    """
+
+    entity_description: XTLightSceneSelectEntityDescription
+
+    def __init__(
+        self,
+        device: XTDevice,
+        device_manager: MultiManager,
+        description: XTLightSceneSelectEntityDescription,
+    ) -> None:
+        """Init XT light scene select."""
+        super().__init__(
+            device=device,
+            device_manager=device_manager,
+            description=description,
+        )
+        # Set explicitly so we don't depend on the TuyaEntity constructor
+        # signature of the installed Home Assistant version.
+        self._attr_unique_id = f"tuya.{device.id}{description.key}"
+        self._attr_device_info = DeviceInfo(identifiers={(DOMAIN_ORIG, device.id)})
+        self.entity_description = description  # type: ignore
+        self.device = device
+        self.device_manager = device_manager
+        self._dpcode = XTEntity._get_description_dpcode(description)
+
+    def _get_library(self) -> SceneLibrary:
+        """Return the scenes of the device, remembering the one it reports."""
+        library = load_scene_library(self.device_manager, self.device.id, self._dpcode)
+        if library.learn(self.device.status.get(self._dpcode)):
+            store_scene_library(
+                self.device_manager, self.device.id, self._dpcode, library
+            )
+            if self.hass is not None:
+                self.hass.async_create_task(
+                    self.device_manager.storage_manager.save_store()
+                )
+        return library
+
+    @property
+    def options(self) -> list[str]:  # type: ignore
+        """Return the available scenes."""
+        return self._get_library().options()
+
+    @property
+    def current_option(self) -> str | None:  # type: ignore
+        """Return the scene held by the device."""
+        return self._get_library().option_for(self.device.status.get(self._dpcode))
+
+    async def async_select_option(self, option: str) -> None:
+        """Play the selected scene."""
+        payload = self._get_library().payload_for(option)
+        if payload is None:
+            raise ServiceValidationError(f"Unknown scene: {option}")
+        commands: list[dict[str, Any]] = []
+        work_mode = self.device.status.get(XTDPCode.WORK_MODE)
+        if work_mode is not None and work_mode != "scene":
+            # The scene is only shown while the light is in scene mode
+            commands.append({"code": XTDPCode.WORK_MODE, "value": "scene"})
+        commands.append({"code": self._dpcode, "value": payload})
+        try:
+            result = await self.hass.async_add_executor_job(
+                self.device_manager.send_commands, self.device.id, commands
+            )
+        except Exception as err:
+            raise HomeAssistantError(
+                f"Failed to send {self._dpcode} to {self.device.name}: {err}"
+            ) from err
+        if result is False:
+            raise HomeAssistantError(
+                f"Failed to send {self._dpcode} to {self.device.name}"
+            )
+        # Optimistic update, the device confirms through MQTT afterwards
+        self.device.status[self._dpcode] = payload
+        self.async_write_ha_state()

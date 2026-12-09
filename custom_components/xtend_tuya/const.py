@@ -882,6 +882,7 @@ class XTDPCode(StrEnum):
     DOORBELL = "doorbell"
     DOORBELL_VOLUME = "doorbell_volume"
     DP_TIME_CLEAR_FLAG = "dp_time_clear_flag"  # scheduled clean flag (dp106)
+    DREAMLIGHT_SCENE_MODE = "dreamlight_scene_mode"  # Pixel light scene (raw)
     ECO = "eco"
     ELECTRIC = "electric"
     ELECTRIC_THIS_MONTH = "electric_this_month"
