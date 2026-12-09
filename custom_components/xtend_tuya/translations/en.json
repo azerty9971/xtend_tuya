@@ -1459,6 +1459,17 @@
             "xt_generic_select": {
                 "name": "{name}"
             },
+            "light_scene": {
+                "name": "Scene",
+                "state": {
+                    "thanksgiving": "Thanksgiving",
+                    "sea_dream": "Sea dream",
+                    "cool_summer": "Cool summer",
+                    "forest_day": "Forest day",
+                    "summer_idyll": "Summer idyll",
+                    "football_day": "Football day"
+                }
+            },
             "basic_anti_flicker": {
                 "name": "Anti-flicker",
                 "state": {
@@ -3499,6 +3510,9 @@
             },
             "week_program_sunday": {
                 "name": "Week program Sunday"
+            },
+            "light_scene_name": {
+                "name": "Scene name"
             }
         },
         "time": {
