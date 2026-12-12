@@ -82,11 +82,15 @@ class FakeMultiManager:
 
 
 class FakePublishResult:
-    def __init__(self, rc: int = 0) -> None:
+    def __init__(self, rc: int = 0, published: bool = True) -> None:
         self.rc = rc
+        self.published = published
 
-    def wait_for_publish(self, timeout: int) -> bool:
-        return True
+    def wait_for_publish(self, timeout: int) -> None:
+        pass
+
+    def is_published(self) -> bool:
+        return self.published
 
 
 class FakeMQClient:
@@ -144,8 +148,8 @@ class FakeIPCManager:
     def get_from(self) -> str:
         return "abc123"
 
-    def publish_to_ipc_mqtt(self, topic: str, msg: str, device_id: str = "") -> None:
-        self.mq.client.published.append((topic, msg))
+    report_message = XTIOTIPCManager.report_message
+    publish_to_ipc_mqtt = XTIOTIPCManager.publish_to_ipc_mqtt
 
 
 def make_manager(api: FakeAPI | None = None) -> tuple[XTIOTWebRTCManager, FakeIPCManager]:
@@ -201,6 +205,92 @@ def test_close_unknown_session_warns_and_publishes_nothing():
     assert ipc.mq.client.published == []
     assert manager.open_device_sessions == {}
     assert ipc.multi_manager.device_watcher.warnings()
+
+
+def test_failed_disconnect_keeps_original_route_until_stale_close_succeeds():
+    manager, ipc = make_manager(api=FakeAPI(result={"moto_id": "other"}))
+    original = ("old", make_config(manager, "original"))
+    manager.open_device_sessions[DEVICE_ID] = original
+    ipc.mq.client.connected = False
+    manager.on_webrtc_close_session("old", FakeDevice())
+    assert manager.open_device_sessions[DEVICE_ID] is original
+    assert not ipc.mq.client.published
+
+    ipc.mq.client.connected = True
+    manager.close_stale_session(FakeDevice())
+    assert DEVICE_ID not in manager.open_device_sessions
+    topic, message = last_published_message(ipc)
+    assert topic == f"tuya/ipc/{DEVICE_ID}/original/out"
+    assert message["data"]["header"]["sessionid"] == "old"
+    assert ipc.api.calls == 0
+
+
+def test_incomplete_disconnect_blocks_replacement_offer():
+    manager, ipc = make_manager()
+    original = ("old", make_config(manager, "original"))
+    manager.open_device_sessions[DEVICE_ID] = original
+    ipc.mq.client.publish = lambda **kwargs: FakePublishResult(published=False)
+    errors = []
+    quality = XTWebRTCStreamQuality.HIGH_QUALITY
+    asyncio.run(
+        manager.async_handle_async_webrtc_offer(
+            "unused", "new", errors.append, FakeDevice(), FakeHass(), quality
+        )
+    )
+    manager.set_resolution("new", quality, FakeDevice())
+    manager.on_webrtc_close_session("new", FakeDevice())
+    assert manager.open_device_sessions[DEVICE_ID] is original
+    assert ipc.api.calls == 0
+    assert len(errors) == 1 and errors[0].code == "webrtc_disconnect_failed"
+
+
+def test_close_does_not_forget_a_session_replaced_during_publish():
+    manager, ipc = make_manager()
+    manager.open_device_sessions[DEVICE_ID] = ("old", make_config(manager, "original"))
+    replacement = ("new", make_config(manager, "replacement"))
+
+    def replace_session(**kwargs):
+        manager.open_device_sessions[DEVICE_ID] = replacement
+        return FakePublishResult()
+
+    ipc.mq.client.publish = replace_session
+    manager.on_webrtc_close_session("old", FakeDevice())
+    assert manager.open_device_sessions[DEVICE_ID] is replacement
+
+
+def test_cancel_replacement_during_disconnect_does_not_start_an_offer():
+    manager, ipc = make_manager()
+    manager.open_device_sessions[DEVICE_ID] = ("old", make_config(manager, "original"))
+    quality = XTWebRTCStreamQuality.HIGH_QUALITY
+    errors = []
+
+    def cancel_replacement(**kwargs):
+        manager.set_resolution("new", quality, FakeDevice())
+        manager.on_webrtc_close_session("new", FakeDevice())
+        return FakePublishResult()
+
+    ipc.mq.client.publish = cancel_replacement
+    asyncio.run(
+        manager.async_handle_async_webrtc_offer(
+            "unused", "new", errors.append, FakeDevice(), FakeHass(), quality
+        )
+    )
+    assert manager.open_device_sessions == {}
+    assert ipc.api.calls == 0
+    assert not errors
+
+
+def test_missing_topic_and_publish_error_keep_session():
+    manager, ipc = make_manager()
+    original = ("old", make_config(manager, "original"))
+    manager.open_device_sessions[DEVICE_ID] = original
+    ipc.mq.mq_config.sink_topic = {}
+    manager.close_stale_session(FakeDevice())
+    assert manager.open_device_sessions[DEVICE_ID] is original
+    ipc.mq.mq_config.sink_topic = {"stream": SINK_TOPIC}
+    ipc.mq.client.publish_rc = 2
+    manager.close_stale_session(FakeDevice())
+    assert manager.open_device_sessions[DEVICE_ID] is original
 
 
 def test_close_stale_session_releases_previous_session():
