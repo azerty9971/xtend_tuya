@@ -674,11 +674,23 @@
                     }
                 }
             },
+            "hijack_alarm": {
+                "name": "Hijack alarm"
+            },
             "lock_record": {
                 "name": "Lock record"
             },
             "lockout_alarm": {
-                "name": "Lockout alarm"
+                "name": "Lockout alarm",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "alarm_reminder": "Alarm",
+                            "door_open": "Door open",
+                            "suspicious_presence": "Suspicious presence"
+                        }
+                    }
+                }
             },
             "numbered_button": {
                 "name": "Button {button_number}",
