@@ -59,6 +59,7 @@ class XTIOTWebRTCSession:
     offer_candidate: list[str]
     hass: HomeAssistant | None
     offer_sent: bool = False
+    offer_blocked: bool = False
     answer_received: bool = False
     modes: dict[str, str]
     offer_codec_manager: XTIOTWebRTCCodecManager | None = None
@@ -171,7 +172,10 @@ class XTIOTWebRTCManager:
     def set_resolution(
         self, session_id: str, resolution: XTWebRTCStreamQuality, device: XTDevice
     ) -> None:
-        self.report_message(f"{self.sdp_exchange[session_id]}")
+        session = self.get_webrtc_session(session_id)
+        if session is None or session.offer_blocked:
+            return
+        self.report_message(f"{session}")
         resolution_payload = self.format_resolution(session_id, resolution, device)
         self.send_to_ipc_mqtt(session_id, device, json.dumps(resolution_payload))
 
@@ -593,7 +597,23 @@ class XTIOTWebRTCManager:
         # one was not closed properly (HA restart, closed browser tab, missed
         # close event), release it before starting a new one, otherwise the
         # device will ignore the new offer.
-        self.close_stale_session(device)
+        if device.id in self.open_device_sessions:
+            # The entity may run its delayed resolution callback while we wait.
+            session_data.offer_blocked = True
+            released = await XTEventLoopProtector.execute_out_of_event_loop_and_return(
+                self.close_stale_session, device
+            )
+            if self.get_webrtc_session(session_id) is not session_data:
+                return  # The new subscription was cancelled during the wait.
+            if not released:
+                send_message(
+                    WebRTCError(
+                        code="webrtc_disconnect_failed",
+                        message="Could not publish disconnect for the previous WebRTC session",
+                    )
+                )
+                return
+            session_data.offer_blocked = False
         webrtc_config = await self.async_get_config(device.id, session_id)
         if webrtc_config is not None:
             self.open_device_sessions[device.id] = (session_id, webrtc_config)
@@ -665,18 +685,16 @@ class XTIOTWebRTCManager:
             except Exception:
                 pass
 
-    def close_stale_session(self, device: XTDevice) -> None:
+    def close_stale_session(self, device: XTDevice) -> bool:
         open_session = self.open_device_sessions.get(device.id)
         if open_session is None:
-            return
+            return True
         old_session_id, _ = open_session
         self.report_message(
             f"Closing stale WebRTC session {old_session_id=} before a new offer (device supports a single stream session)",
             device_id=device.id,
         )
-        if payload := self.format_close_session(old_session_id, device):
-            self.send_to_ipc_mqtt(old_session_id, device, json.dumps(payload))
-        self.open_device_sessions.pop(device.id, None)
+        return self._publish_disconnect(old_session_id, device)
 
     async def async_on_webrtc_candidate(
         self, session_id: str, candidate: RTCIceCandidateInit, device: XTDevice
@@ -701,24 +719,36 @@ class XTIOTWebRTCManager:
                 self.send_to_ipc_mqtt(session_id, device, json.dumps(payload))
 
     def on_webrtc_close_session(self, session_id: str, device: XTDevice) -> None:
+        session = self.get_webrtc_session(session_id)
+        if session is not None and session.offer_blocked:
+            self.sdp_exchange.pop(session_id, None)
+            return
         self.report_message(
             f"Close WebRTC session requested: {session_id=} device={device.id}",
             device_id=device.id,
         )
-        was_open = False
-        if open_session := self.open_device_sessions.get(device.id):
-            was_open = open_session[0] == session_id
-        if payload := self.format_close_session(session_id, device):
-            self.send_to_ipc_mqtt(session_id, device, json.dumps(payload))
-        else:
+        self._publish_disconnect(session_id, device)
+
+    def _publish_disconnect(self, session_id: str, device: XTDevice) -> bool:
+        open_session = self.open_device_sessions.get(device.id)
+        payload = self.format_close_session(session_id, device)
+        if not payload:
             self.report_message(
                 f"Close WebRTC session: no disconnect sent for {session_id=} (no config available)",
                 device_id=device.id,
                 method="warning",
             )
-        if was_open:
+            return False
+        if not self.send_to_ipc_mqtt(session_id, device, json.dumps(payload)):
+            return False
+        # A late close must not remove a replacement session while MQTT was busy.
+        if (
+            open_session is not None
+            and open_session[0] == session_id
+            and self.open_device_sessions.get(device.id) is open_session
+        ):
             self.open_device_sessions.pop(device.id, None)
-        return None
+        return device.id not in self.open_device_sessions
 
     def get_candidates_from_offer(self, session_id: str, offer_sdp: str) -> str:
         session_data = self.get_webrtc_session(session_id)
@@ -975,25 +1005,25 @@ class XTIOTWebRTCManager:
             }
         return None
 
-    def send_to_ipc_mqtt(self, session_id: str, device: XTDevice, payload: str):
+    def send_to_ipc_mqtt(self, session_id: str, device: XTDevice, payload: str) -> bool:
         webrtc_config = self._resolve_session_config(session_id, device.id)
-        if (
-            self.ipc_manager.mq.mq_config is None
-            or self.ipc_manager.mq.mq_config.sink_topic is None
-            or webrtc_config is None
-        ):
+        mq_config = self.ipc_manager.mq.mq_config
+        if mq_config is None or not mq_config.sink_topic or webrtc_config is None:
             self.report_message(
-                f"send_to_ipc_mqtt skipped for {session_id=}: mq_config_present={self.ipc_manager.mq.mq_config is not None} sink_topic_present={self.ipc_manager.mq.mq_config.sink_topic is not None if self.ipc_manager.mq.mq_config is not None else False} webrtc_config_present={webrtc_config is not None}",
+                f"send_to_ipc_mqtt skipped for {session_id=}: mq_config_present={mq_config is not None} sink_topic_present={bool(mq_config and mq_config.sink_topic)} webrtc_config_present={webrtc_config is not None}",
                 device_id=device.id,
                 method="warning",
             )
-            return None
-        for topic in self.ipc_manager.mq.mq_config.sink_topic.values():
+            return False
+        published = True
+        for topic in mq_config.sink_topic.values():
             topic = topic.replace("{device_id}", device.id)
             topic = topic.replace(
                 "moto_id", webrtc_config.get("moto_id", "!!!MOTO_ID_NOT_FOUND!!!")
             )
-            self.ipc_manager.publish_to_ipc_mqtt(topic, payload, device_id=device.id)
+            if not self.ipc_manager.publish_to_ipc_mqtt(topic, payload, device_id=device.id):
+                published = False
+        return published
 
 
 class XTIOTWebRTCCodecManager:

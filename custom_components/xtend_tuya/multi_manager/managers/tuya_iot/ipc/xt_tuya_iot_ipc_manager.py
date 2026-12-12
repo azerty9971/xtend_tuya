@@ -53,30 +53,41 @@ class XTIOTIPCManager:  # noqa: F811
         topic: str,
         msg: str,
         device_id: str = XTDeviceWatcherSpecialDevice.NOT_LINKED_TO_A_DEVICE,
-    ):
-        if self.mq.client is None:
+    ) -> bool:
+        """Return local publish completion, not acknowledgement by the device."""
+        client = self.mq.client
+        if client is None:
             self.report_message(
                 f"IPC MQTT publish DROPPED, client is None (MQTT thread is not running): topic={topic}",
                 device_id=device_id,
                 method="warning",
             )
-            return
-        if self.mq.client.is_connected() is False:
+            return False
+        if not client.is_connected():
             self.report_message(
                 f"IPC MQTT publish DROPPED, client is not connected: topic={topic}",
                 device_id=device_id,
                 method="warning",
             )
-            return
-        publish_result = self.mq.client.publish(topic=topic, payload=msg)
+            return False
+        publish_result = client.publish(topic=topic, payload=msg)
         if publish_result.rc != 0:
             self.report_message(
                 f"IPC MQTT publish FAILED with rc={publish_result.rc}: topic={topic}",
                 device_id=device_id,
                 method="warning",
             )
-            return
+            return False
         publish_result.wait_for_publish(10)
+        # Paho also returns normally when the wait times out.
+        if not publish_result.is_published():
+            self.report_message(
+                "IPC MQTT publish did not complete within 10 seconds",
+                device_id=device_id,
+                method="warning",
+            )
+            return False
+        return True
 
     def refresh_mq(self):
         self.mq.stop()
