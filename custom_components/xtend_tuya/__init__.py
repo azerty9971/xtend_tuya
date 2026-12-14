@@ -4,8 +4,10 @@ from __future__ import annotations
 import logging
 import asyncio
 from datetime import datetime
+import requests
 from homeassistant.config_entries import ConfigEntry, ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.helpers.device_registry import (
     DeviceEntryDisabler,
@@ -110,7 +112,19 @@ async def async_setup_entry(hass: HomeAssistant, entry: XTConfigEntry) -> bool:
 
     # Get all devices from Tuya
     last_time = datetime.now()
-    await multi_manager.mm_update_device_cache()
+    try:
+        await multi_manager.mm_update_device_cache()
+    except (requests.exceptions.ConnectionError, requests.exceptions.Timeout) as err:
+        # setup_entry already started the MQTT clients and the watchdog. Stop them,
+        # otherwise each retry would leave another set running.
+        # Like in async_unload_entry, don't call unload(): it revokes the session.
+        await XTEventLoopProtector.execute_out_of_event_loop_and_return(
+            multi_manager.mq.stop
+        )
+        multi_manager.remove_device_listeners()
+        raise ConfigEntryNotReady(
+            f"Network error while loading the Tuya devices: {err}"
+        ) from err
     multi_manager.device_watcher.report_message(
         XTDeviceWatcherSpecialDevice.NOT_LINKED_TO_A_DEVICE,
         f"Xtended Tuya {entry.title} {datetime.now() - last_time} for update_device_cache",
