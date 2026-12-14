@@ -142,6 +142,89 @@ class XTB64ToDateTimeStringWrapper(TuyaDPCodeStringWrapper[datetime]):
         """
         raise NotImplementedError
 
+def _parse_15byte_electricity(
+    raw_value: Any,
+) -> tuple[float, float, float, float, float] | None:
+    """Parse 15-byte 3-phase dlq payload: W, var, pf, mA, V."""
+    if not isinstance(raw_value, str):
+        return None
+    try:
+        raw = base64.b64decode(raw_value)
+    except Exception:
+        return None
+    if len(raw) != 15:
+        return None
+    power_w = float(int.from_bytes(raw[0:4], "big"))
+    reactive_var = float(int.from_bytes(raw[4:8], "big"))
+    pf = round(int.from_bytes(raw[8:10], "big") / 1000.0, 3)
+    current_ma = float(int.from_bytes(raw[10:13], "big"))
+    voltage_v = round(int.from_bytes(raw[13:15], "big") / 10.0, 1)
+    return (power_w, reactive_var, pf, current_ma, voltage_v)
+
+
+class XTElectricityCurrentRawWrapper(ElectricityCurrentRawWrapper):
+    """Raw wrapper supporting both 8-byte and 15-byte phase payloads."""
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[3]
+        return super().read_device_status(device)
+
+
+class XTElectricityPowerRawWrapper(ElectricityPowerRawWrapper):
+    """Raw wrapper supporting both 8-byte and 15-byte phase payloads."""
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[0]
+        return super().read_device_status(device)
+
+
+class XTElectricityVoltageRawWrapper(ElectricityVoltageRawWrapper):
+    """Raw wrapper supporting both 8-byte and 15-byte phase payloads."""
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[4]
+        return super().read_device_status(device)
+
+
+class XTElectricityReactivePowerRawWrapper(ElectricityPowerRawWrapper):
+    """Extract reactive power (var) from 15-byte phase payload."""
+
+    native_unit = "var"
+    suggested_unit = "kvar"
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[1]
+        return None
+
+
+class XTElectricityApparentPowerRawWrapper(ElectricityPowerRawWrapper):
+    """Extract apparent power (VA) from 15-byte phase payload."""
+
+    native_unit = "VA"
+    suggested_unit = "kVA"
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return round(parsed[4] * (parsed[3] / 1000.0), 2)
+        return None
+
+
+class XTElectricityPowerFactorRawWrapper(ElectricityPowerRawWrapper):
+    """Extract power factor (cos phi) from 15-byte phase payload."""
+
+    native_unit = None
+    suggested_unit = None
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[2]
+        return None
+
+
 class XTElectricityCurrentStringWrapper(TuyaDPCodeStringWrapper[float]):
     """Custom DPCode Wrapper for extracting electricity current from base64."""
 
@@ -150,7 +233,10 @@ class XTElectricityCurrentStringWrapper(TuyaDPCodeStringWrapper[float]):
 
     def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
         """Read the device value for the dpcode."""
-        if (raw_value := self._read_dpcode_value(device)) is None or (
+        raw_value = self._read_dpcode_value(device)
+        if (parsed := _parse_15byte_electricity(raw_value)) is not None:
+            return parsed[3]
+        if raw_value is None or (
             value := ElectricityData.from_bytes(base64.b64decode(raw_value))
         ) is None:
             return None
@@ -165,7 +251,10 @@ class XTElectricityPowerStringWrapper(TuyaDPCodeStringWrapper[float]):
 
     def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
         """Read the device value for the dpcode."""
-        if (raw_value := self._read_dpcode_value(device)) is None or (
+        raw_value = self._read_dpcode_value(device)
+        if (parsed := _parse_15byte_electricity(raw_value)) is not None:
+            return parsed[0]
+        if raw_value is None or (
             value := ElectricityData.from_bytes(base64.b64decode(raw_value))
         ) is None:
             return None
@@ -179,25 +268,64 @@ class XTElectricityVoltageStringWrapper(TuyaDPCodeStringWrapper[float]):
 
     def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
         """Read the device value for the dpcode."""
-        if (raw_value := self._read_dpcode_value(device)) is None or (
+        raw_value = self._read_dpcode_value(device)
+        if (parsed := _parse_15byte_electricity(raw_value)) is not None:
+            return parsed[4]
+        if raw_value is None or (
             value := ElectricityData.from_bytes(base64.b64decode(raw_value))
         ) is None:
             return None
         return value.voltage
 
 
+class XTElectricityReactivePowerStringWrapper(TuyaDPCodeStringWrapper[float]):
+    """Extract reactive power (var) from 15-byte phase payload."""
+
+    native_unit = "var"
+    suggested_unit = "kvar"
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[1]
+        return None
+
+
+class XTElectricityApparentPowerStringWrapper(TuyaDPCodeStringWrapper[float]):
+    """Extract apparent power (VA) from 15-byte phase payload."""
+
+    native_unit = "VA"
+    suggested_unit = "kVA"
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return round(parsed[4] * (parsed[3] / 1000.0), 2)
+        return None
+
+
+class XTElectricityPowerFactorStringWrapper(TuyaDPCodeStringWrapper[float]):
+    """Extract power factor (cos phi) from 15-byte phase payload."""
+
+    native_unit = None
+    suggested_unit = None
+
+    def read_device_status(self, device: TuyaCustomerDevice) -> float | None:
+        if (parsed := _parse_15byte_electricity(self._read_dpcode_value(device))) is not None:
+            return parsed[2]
+        return None
+
+
 CURRENT_WRAPPER = (
-    ElectricityCurrentRawWrapper,
+    XTElectricityCurrentRawWrapper,
     ElectricityCurrentJsonWrapper,
     XTElectricityCurrentStringWrapper,
 )
 POWER_WRAPPER = (
-    ElectricityPowerRawWrapper,
+    XTElectricityPowerRawWrapper,
     ElectricityPowerJsonWrapper,
     XTElectricityPowerStringWrapper,
 )
 VOLTAGE_WRAPPER = (
-    ElectricityVoltageRawWrapper,
+    XTElectricityVoltageRawWrapper,
     ElectricityVoltageJsonWrapper,
     XTElectricityVoltageStringWrapper,
 )
@@ -1366,6 +1494,78 @@ ELECTRICITY_SENSORS: tuple[XTSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.VOLTAGE,
         state_class=SensorStateClass.MEASUREMENT,
         wrapper_class=VOLTAGE_WRAPPER,
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_A}reactivepower",
+        dpcode=XTDPCode.PHASE_A,
+        translation_key="phase_a_reactive_power",
+        device_class=SensorDeviceClass.REACTIVE_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityReactivePowerRawWrapper, XTElectricityReactivePowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_A}apparentpower",
+        dpcode=XTDPCode.PHASE_A,
+        translation_key="phase_a_apparent_power",
+        device_class=SensorDeviceClass.APPARENT_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityApparentPowerRawWrapper, XTElectricityApparentPowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_A}powerfactor",
+        dpcode=XTDPCode.PHASE_A,
+        translation_key="phase_a_power_factor",
+        device_class=SensorDeviceClass.POWER_FACTOR,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityPowerFactorRawWrapper, XTElectricityPowerFactorStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_B}reactivepower",
+        dpcode=XTDPCode.PHASE_B,
+        translation_key="phase_b_reactive_power",
+        device_class=SensorDeviceClass.REACTIVE_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityReactivePowerRawWrapper, XTElectricityReactivePowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_B}apparentpower",
+        dpcode=XTDPCode.PHASE_B,
+        translation_key="phase_b_apparent_power",
+        device_class=SensorDeviceClass.APPARENT_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityApparentPowerRawWrapper, XTElectricityApparentPowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_B}powerfactor",
+        dpcode=XTDPCode.PHASE_B,
+        translation_key="phase_b_power_factor",
+        device_class=SensorDeviceClass.POWER_FACTOR,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityPowerFactorRawWrapper, XTElectricityPowerFactorStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_C}reactivepower",
+        dpcode=XTDPCode.PHASE_C,
+        translation_key="phase_c_reactive_power",
+        device_class=SensorDeviceClass.REACTIVE_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityReactivePowerRawWrapper, XTElectricityReactivePowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_C}apparentpower",
+        dpcode=XTDPCode.PHASE_C,
+        translation_key="phase_c_apparent_power",
+        device_class=SensorDeviceClass.APPARENT_POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityApparentPowerRawWrapper, XTElectricityApparentPowerStringWrapper),
+    ),
+    XTSensorEntityDescription(
+        key=f"{XTDPCode.PHASE_C}powerfactor",
+        dpcode=XTDPCode.PHASE_C,
+        translation_key="phase_c_power_factor",
+        device_class=SensorDeviceClass.POWER_FACTOR,
+        state_class=SensorStateClass.MEASUREMENT,
+        wrapper_class=(XTElectricityPowerFactorRawWrapper, XTElectricityPowerFactorStringWrapper),
     ),
     XTSensorEntityDescription(
         key=XTDPCode.POWERFACTORA,
