@@ -185,10 +185,13 @@ class XTSharingAPI(CustomerApi):
         ret = response.json()
 
         if not ret.get("success"):
+            # Tuya's cloud intermittently rejects valid requests with
+            # 1108 "uri path invalid"; the same request succeeds when resent.
             if (
-                ret.get("code", 0) == "-9999999"
+                str(ret.get("code", 0)) in ("-9999999", "1108")
                 and attempt_number < XT_RETRY_FAILED_CALLS_NUMBER
             ):
+                time.sleep(0.5 * (attempt_number + 1))
                 return self.__request(
                     method=method,
                     path=path,
