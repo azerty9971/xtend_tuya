@@ -245,10 +245,17 @@ class TuyaOpenAPI:
         response = self.get("/v2.0/cloud/space/child")
         if response.get("success", False):
             return True
-        else:
-            logger.error(
-                f"Test API validity failed: AuthType: {self.auth_type} <=> {response}"
+        # Some accounts get 40001902 ("invalid parameter") for this call even
+        # though login succeeded and every other OpenAPI call works. Treating
+        # it as a failure disabled the whole Tuya IoT source for them.
+        if str(response.get("code")) == "40001902":
+            logger.warning(
+                f"Test API validity returned 40001902, continuing anyway: AuthType: {self.auth_type} <=> {response}"
             )
+            return True
+        logger.error(
+            f"Test API validity failed: AuthType: {self.auth_type} <=> {response}"
+        )
         return False
 
     def connect(
