@@ -19,13 +19,17 @@ TUYA_LOGGER = logger
 FILTER_LIST = [
     "access_token",
     "client_id",
+    "dynamicPassword",
+    "dynamic_password",
     "ip",
     "lat",
     "link_id",
     "local_key",
     "lon",
     "password",
+    "random_password",
     "refresh_token",
+    "ticket_key",
     "uid",
 ]
 

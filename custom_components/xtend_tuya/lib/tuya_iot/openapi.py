@@ -366,10 +366,16 @@ class TuyaOpenAPI:
         elif self.token_info.is_reconnecting() is True and no_loop is False:
             wait_time = 0.2
             loop_pass = 0
+            max_passes = 75
             logger.debug("Already connecting to tuya cloud, wait for it to finish.")
-            while self.token_info.is_reconnecting() is True:
+            while self.token_info.is_reconnecting() is True and loop_pass < max_passes:
                 time.sleep(wait_time)
                 loop_pass += 1
+            if self.token_info.is_reconnecting() is True:
+                logger.warning(
+                    "Timed out waiting for tuya cloud reconnection; resetting reconnecting flag."
+                )
+                self.token_info.set_reconnecting(is_connecting=False)
             if self.token_info.is_valid() is False:
                 return self.reconnect(no_loop=True)
             logger.debug(

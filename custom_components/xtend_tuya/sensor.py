@@ -2898,7 +2898,7 @@ class XTLockDynamicPasscodeSensor(XTEntity, RestoreSensor):  # type: ignore
                         self._passcode = res.get("dynamic_password", None)
                         self._valid_until = res.get("valid_until", None)
                         LOGGER.info(
-                            f"[Tuya Lock Passcode Sensor] Passcode fetched on demand for {self.entity_id}: {self._passcode}"
+                            f"[Tuya Lock Passcode Sensor] Passcode fetched on demand for {self.entity_id}"
                         )
 
                         now_ts = int(time.time())
