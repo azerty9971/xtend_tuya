@@ -165,6 +165,34 @@ def test_request_with_list_result_still_returns_the_response():
         assert request("GET", "/v1.0/devices", first_pass=first_pass)["result"] == payload["result"]
 
 
+def test_request_logs_mask_lock_credentials_but_return_them():
+    api = _make_api(non_user_specific=False)
+    lock_secrets = ("48151623", "TICKET-KEY-SECRET")
+    payload = {
+        "success": True,
+        "t": 0,
+        "result": {"dynamic_password": "48151623", "ticket_key": "TICKET-KEY-SECRET", "ticket_id": "t-1"},
+    }
+
+    class _Response:
+        ok = True
+
+        @staticmethod
+        def json():
+            return {**payload, "result": dict(payload["result"])}
+
+    api.session.request = lambda *args, **kwargs: _Response()
+    api.token_info.update_token(dict(TOKEN_RESPONSE))
+    handler = _capture()
+    request = getattr(api, "_TuyaOpenAPI__request")
+    for first_pass in (True, False):
+        assert request("GET", "/v1.0/devices/lock-1/door-lock/dynamic-password", first_pass=first_pass)["result"] == payload["result"]
+    joined = "\n".join(handler.messages)
+    assert "t-1" in joined
+    for secret in lock_secrets:
+        assert secret not in joined, f"{secret} leaked into the log"
+
+
 def test_failed_connect_error_message_has_no_tokens():
     api = _make_api(non_user_specific=True)
     failed = {"success": False, "result": {"access_token": "AT-SECRET"}}
@@ -187,5 +215,6 @@ if __name__ == "__main__":
     test_request_logs_do_not_contain_body_or_response_secrets()
     test_filter_logger_masks_at_any_depth_and_never_raises()
     test_request_with_list_result_still_returns_the_response()
+    test_request_logs_mask_lock_credentials_but_return_them()
     test_failed_connect_error_message_has_no_tokens()
     print("ok")

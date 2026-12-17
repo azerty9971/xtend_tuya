@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 import datetime
 import time
+from ....lib.tuya_iot.openlogging import filter_logger
 from ....lib.tuya_iot import (
     TuyaDeviceManager,
 )
@@ -1042,7 +1043,7 @@ class XTIOTDeviceManager(TuyaDeviceManager):
             ticket = api_to_use.post(f"/v1.0/devices/{device.id}/door-lock/password-ticket")
             self.multi_manager.device_watcher.report_message(
                 device.id,
-                f"API remote unlock ticket: {ticket}",
+                f"API remote unlock ticket: {filter_logger(ticket)}",
                 XTDeviceWatcherCategory.IOT_API,
             )
             if ticket.get("success", False):
@@ -1052,7 +1053,7 @@ class XTIOTDeviceManager(TuyaDeviceManager):
                     return ticket_id
 
             LOGGER.warning(
-                f"[Tuya Lock Ticket] Failed to obtain password ticket for device {device.id}. Response: {ticket}"
+                f"[Tuya Lock Ticket] Failed to obtain password ticket for device {device.id}. Response: {filter_logger(ticket)}"
             )
         except Exception as e:
             LOGGER.error(
@@ -1172,7 +1173,7 @@ class XTIOTDeviceManager(TuyaDeviceManager):
             ticket = api_to_use.post(f"/v1.0/devices/{device.id}/door-lock/password-ticket")
             self.multi_manager.device_watcher.report_message(
                 device.id,
-                f"API remote unlock ticket: {ticket}",
+                f"API remote unlock ticket: {filter_logger(ticket)}",
                 XTDeviceWatcherCategory.IOT_API,
             )
             if ticket.get("success", False):
@@ -1255,18 +1256,18 @@ class XTIOTDeviceManager(TuyaDeviceManager):
                 )
                 self.multi_manager.device_watcher.report_message(
                     device.id,
-                    f"API create_temporary_password result (/v1.0/devices/door-lock/temp-password): {res}",
+                    f"API create_temporary_password result (/v1.0/devices/door-lock/temp-password): {filter_logger(res)}",
                     XTDeviceWatcherCategory.IOT_API,
                 )
 
                 if res.get("success", False):
                     LOGGER.info(
-                        f"[Tuya Temp Password] Successfully created temporary password '{name}' for device {device.id}. Result: {res.get('result')}"
+                        f"[Tuya Temp Password] Successfully created temporary password '{name}' for device {device.id}. Result: {filter_logger(res.get('result'))}"
                     )
                     break
                 else:
                     LOGGER.warning(
-                        f"[Tuya Temp Password] Attempt with API {api_to_use} failed for device {device.id}. Response: {res}"
+                        f"[Tuya Temp Password] Attempt with API {api_to_use} failed for device {device.id}. Response: {filter_logger(res)}"
                     )
             except Exception as e:
                 LOGGER.error(
@@ -1302,7 +1303,7 @@ class XTIOTDeviceManager(TuyaDeviceManager):
         for api_to_use in apis_to_try:
             try:
                 res = api_to_use.get(f"/v1.0/devices/{device.id}/door-lock/temp-passwords")
-                LOGGER.info(f"[Tuya Temp Password] GET temp-passwords response for device {device.id}: {res}")
+                LOGGER.debug(f"[Tuya Temp Password] GET temp-passwords response for device {device.id}: {filter_logger(res)}")
                 if res and res.get("success", False):
                     return res.get("result", [])
             except Exception as e:
