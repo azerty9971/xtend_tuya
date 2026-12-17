@@ -7,8 +7,6 @@ from __future__ import annotations
 import json
 import datetime
 import time
-import hashlib
-import hmac
 from ....lib.tuya_iot import (
     TuyaDeviceManager,
 )
@@ -1375,7 +1373,7 @@ class XTIOTDeviceManager(TuyaDeviceManager):
         device: XTDevice,
         api: XTIOTOpenAPI | None = None,
     ) -> dict[str, Any] | None:
-        """Get or calculate 8-digit 5-minute dynamic password for lock with 0-API local cache."""
+        """Get the 8-digit 5-minute dynamic password from the Tuya cloud, cached per window."""
         now_ts = int(time.time())
         current_window = now_ts // 300
         window_end = (current_window + 1) * 300
@@ -1410,7 +1408,9 @@ class XTIOTDeviceManager(TuyaDeviceManager):
         for endpoint in endpoints:
             try:
                 res = api_to_use.get(endpoint)
-                LOGGER.info(f"[Tuya Lock Passcode] GET {endpoint} response: {res}")
+                LOGGER.debug(
+                    f"[Tuya Lock Passcode] GET {endpoint} response: {self._redact_passcode_response(res)}"
+                )
                 if res and res.get("success", False):
                     result = res.get("result", {})
                     passcode = None
@@ -1418,68 +1418,54 @@ class XTIOTDeviceManager(TuyaDeviceManager):
                     if isinstance(result, (str, int)):
                         passcode = f"{int(result):08d}" if str(result).isdigit() else str(result)
                     elif isinstance(result, dict):
-                        raw_code = (
-                            result.get("dynamic_password")
-                            or result.get("dynamicPassword")
-                            or result.get("password")
-                            or result.get("code")
-                            or result.get("random_password")
+                        raw_code = next(
+                            (result[key] for key in self._PASSCODE_RESULT_KEYS if result.get(key)),
+                            None,
                         )
                         if raw_code is not None:
                             passcode = f"{int(raw_code):08d}" if str(raw_code).isdigit() else str(raw_code)
 
                     if passcode:
-                        LOGGER.info(f"[Tuya Lock Passcode] Cloud API succeeded for {device.id}: {passcode}")
+                        LOGGER.debug(f"[Tuya Lock Passcode] Cloud API returned a passcode for {device.id}")
                         self._passcode_cache[cache_key] = {"window": current_window, "dynamic_password": passcode}
                         return {
                             "dynamic_password": passcode,
                             "valid_until": window_end,
                         }
                 else:
-                    errors_log.append(f"{endpoint} -> {res}")
+                    errors_log.append(f"{endpoint} -> {self._redact_passcode_response(res)}")
             except Exception as e:
                 errors_log.append(f"{endpoint} exception -> {e}")
 
-        # 2. Fallback to local calculation if Cloud API endpoints fail
-        local_key = getattr(device, "local_key", "") or ""
-        if not local_key and hasattr(device, "status") and isinstance(device.status, dict):
-            local_key = device.status.get("local_key", "")
-        if local_key:
-            code = self._calculate_offline_dynamic_passcode(local_key, device.id)
-            if code:
-                LOGGER.warning(f"[Tuya Lock Passcode] Cloud API failed ({errors_log}), falling back to local calculation for {device.id}: {code}")
-                self._passcode_cache[cache_key] = {"window": current_window, "dynamic_password": code}
-                return {
-                    "dynamic_password": code,
-                    "valid_until": window_end,
-                }
-
+        # Never fall back to a locally derived code: the lock would not accept it.
         LOGGER.error(
             f"[Tuya Lock Passcode] Failed to obtain passcode for {device.id}. "
-            f"Has local_key: {bool(local_key)}. Ticket ID: {ticket_id}. Cloud API responses: {errors_log}"
+            f"Has ticket: {bool(ticket_id)}. Cloud API responses: {errors_log}"
         )
         return None
 
+    _PASSCODE_RESULT_KEYS = (
+        "dynamic_password",
+        "dynamicPassword",
+        "password",
+        "code",
+        "random_password",
+    )
 
-
-    @staticmethod
-    def _calculate_offline_dynamic_passcode(local_key: str, device_id: str) -> str | None:
-        """Calculate Tuya 8-digit 5-minute offline dynamic passcode."""
-        try:
-            now_ts = int(time.time())
-            window = now_ts // 300
-            key_bytes = local_key.encode("utf-8")
-            msg_bytes = f"{device_id}_{window}".encode("utf-8")
-            digest = hmac.new(key_bytes, msg_bytes, hashlib.sha256).digest()
-            offset = digest[-1] & 0x0F
-            code_num = (
-                ((digest[offset] & 0x7F) << 24)
-                | ((digest[offset + 1] & 0xFF) << 16)
-                | ((digest[offset + 2] & 0xFF) << 8)
-                | (digest[offset + 3] & 0xFF)
-            )
-            return f"{code_num % 100000000:08d}"
-        except Exception:
-            return None
+    @classmethod
+    def _redact_passcode_response(cls, res: Any) -> Any:
+        """Return a copy of a dynamic password response without the passcode."""
+        if not isinstance(res, dict):
+            return res
+        redacted = dict(res)
+        result = redacted.get("result")
+        if isinstance(result, dict):
+            redacted["result"] = {
+                key: "***" if key in cls._PASSCODE_RESULT_KEYS else value
+                for key, value in result.items()
+            }
+        elif isinstance(result, (str, int)) and result != "":
+            redacted["result"] = "***"
+        return redacted
 
 

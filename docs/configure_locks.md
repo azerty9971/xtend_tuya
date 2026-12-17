@@ -86,7 +86,7 @@ Xtend Tuya allows creating, listing, and deleting temporary passcodes as well as
      * `password_id`: The ID of the temporary password to delete (retrieved via `get_temporary_passwords`).
 
 4. **Get Dynamic Passcode (`xtend_tuya.get_dynamic_passcode`)**
-   * *Purpose:* Fetches or calculates the 8-digit offline dynamic passcode valid for the current 5-minute window.
+   * *Purpose:* Fetches the 8-digit dynamic passcode from the Tuya cloud for the current 5-minute window. It fails instead of returning a locally derived code when the cloud is unreachable.
    * *Parameters:*
      * `device`: Select your target Tuya smart lock device.
 
