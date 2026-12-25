@@ -31,6 +31,10 @@ from ....const import (
 )
 
 
+# Rejected logins in a row, each with new credentials, before giving up on a queue
+MAX_REJECTED_LOGINS = 3
+
+
 class XTIOTTuyaMQConfig(TuyaMQConfig):
     pass
 
@@ -51,6 +55,7 @@ class XTIOTOpenMQ(TuyaOpenMQ):
             link_id=link_id,
         )
         self.manager = manager
+        self._rejected_logins = 0
 
     def _on_connect(
         self,
@@ -61,6 +66,7 @@ class XTIOTOpenMQ(TuyaOpenMQ):
         properties: mqtt_Properties | None = None,
     ):
         if rc == 0:
+            self._rejected_logins = 0
             for key, value in self.mq_config.source_topic.items():
                 error, mid = mqttc.subscribe(value)
                 if self.manager is not None and error:
@@ -70,6 +76,19 @@ class XTIOTOpenMQ(TuyaOpenMQ):
                         XTDeviceWatcherCategory.MQTT,
                     )
         elif rc == 135:  # Not authorized
+            mq_config: TuyaMQConfig = user_data["mqConfig"]
+            if mq_config.marked_invalid:
+                # paho reconnected on its own with credentials already counted
+                return
+            self._rejected_logins += 1
+            if self._rejected_logins < MAX_REJECTED_LOGINS:
+                # Credentials can be refused right after a network outage, run()
+                # fetches new ones when they are marked invalid
+                mq_config.mark_invalid()
+                LOGGER.warning(
+                    f"[{self.class_id} MQTT] connect failed with rc={rc}, retrying with new credentials"
+                )
+                return
             LOGGER.error(
                 f"[{self.class_id} MQTT] connect failed with rc={rc}, killing this MQTT queue"
             )
