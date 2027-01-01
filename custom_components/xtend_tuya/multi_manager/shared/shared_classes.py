@@ -240,6 +240,11 @@ class XTDevice(TuyaDevice):
     function: dict[str, XTDeviceFunction]
     status_range: dict[str, XTDeviceStatusRange]
     force_open_api: Optional[bool] = False
+    # Set by TUYA_QUIRKS_REGISTRY.initialise_device_quirk() during device
+    # cache update (HA 2027.1 / tuya-device-handlers 2027.1.0 reads
+    # `device.quirk` unconditionally in type_information.find_dpcode).
+    # None means: no quirk applies to this device.
+    quirk: Any | None = None
     device_source_priority: int | None = None
     force_compatibility: bool = (
         False  # Force the device functions/status_range/state to remain untouched after merging
@@ -254,6 +259,8 @@ class XTDevice(TuyaDevice):
         "device_source_priority",
         "original_device",
         "source",
+        "quirk",
+        "sdk_device",
     ]
 
     class XTDevicePreference(StrEnum):
@@ -323,9 +330,30 @@ class XTDevice(TuyaDevice):
         self.status = {}
         self.function = {}  # type: ignore
         self.status_range = {}  # type: ignore
+        self.quirk = None
         self.device_preference = {}
         self.device_map: XTDeviceMap | None = None
         super().__init__(**kwargs)
+
+    @property
+    def sdk_device(self) -> XTDevice:
+        """The underlying tuya_sharing CustomerDevice.
+
+        HA 2027.1's Tuya entity code accesses ``device.sdk_device``
+        (e.g. ``device.sdk_device.online`` / ``.set_up``). XTDevice *is*
+        the CustomerDevice (it subclasses it), so this is the device
+        itself. A property (not an instance attribute) avoids a
+        self-reference in __dict__ (deepcopy / multi-map alignment).
+        """
+        return self
+
+    @sdk_device.setter
+    def sdk_device(self, value: Any) -> None:
+        # XTDevice is its own SDK device: assignments (e.g. an
+        # ``sdk_device`` key carried in ``**device.__dict__`` by
+        # from_compatible_device) are discarded instead of shadowing
+        # the property with an instance attribute.
+        return None
 
     def __repr__(self) -> str:
         function_str = "Functions:\r\n"
@@ -425,6 +453,8 @@ class XTDevice(TuyaDevice):
             new_device.function = device.function
         if hasattr(device, "status_range"):
             new_device.status_range = device.status_range
+        if hasattr(device, "quirk"):
+            new_device.quirk = device.quirk
 
         return new_device
 
