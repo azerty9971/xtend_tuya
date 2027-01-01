@@ -247,11 +247,29 @@ class MultiManager(TuyaManager):
         # Now let's aggregate all of these devices into a single
         # "All functionnality" device
         self._merge_devices_from_multiple_sources()
+        # HA 2027.1: tuya-device-handlers 2027.1.0 reads `device.quirk`
+        # unconditionally, so initialise it like HA core does on device
+        # registration (home-assistant/core#168897). Guarded so older
+        # tuya-device-handlers versions without the registry keep working:
+        # XTDevice.quirk then simply stays None and nothing changes.
+        try:
+            from tuya_device_handlers import TUYA_QUIRKS_REGISTRY
+        except ImportError:
+            TUYA_QUIRKS_REGISTRY = None  # type: ignore[no-redef]
         for device in self.device_map.values():
             # Applied twice because some parts at the end of apply_fix would change values of previous calls
             CloudFixes.apply_fixes(device, self)
             CloudFixes.apply_fixes(device, self)
             CloudFixes.apply_post_init_fixes(device, self)
+            if TUYA_QUIRKS_REGISTRY is not None:
+                try:
+                    TUYA_QUIRKS_REGISTRY.initialise_device_quirk(device)
+                except Exception:  # noqa: BLE001 - quirk init must never break setup
+                    LOGGER.debug(
+                        "Could not initialise quirk for device %s",
+                        device.id,
+                        exc_info=True,
+                    )
             self._add_dpcodes_supported_by_all_devices(device)
 
             # Don't allow changes to DPCodes after the global initialization
