@@ -2448,6 +2448,20 @@ class XTSensorEntity(XTEntity, TuyaSensorEntity, RestoreSensor):  # type: ignore
             definition=definition,
         )
 
+        # Some devices report a usually numeric DP as an Enum (e.g. "battery"
+        # with "empty"/"low"/"high"/"full"). Home Assistant rejects text states
+        # on numeric sensors, so expose these DPs as enum sensors instead.
+        if (
+            isinstance(definition.sensor_wrapper, TuyaDPCodeEnumWrapper)
+            and description.native_value is None
+            and description.device_class not in (None, SensorDeviceClass.ENUM)
+        ):
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = definition.sensor_wrapper.options
+            self._attr_state_class = None
+            self._attr_native_unit_of_measurement = None
+            self._attr_suggested_unit_of_measurement = None
+
         self.device = device
         self.device_manager = device_manager
         self.entity_description = description  # type: ignore
